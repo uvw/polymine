@@ -638,7 +638,8 @@ builds do. WKWebView sends a pinch as WebKit gesture events instead, since wry
 leaves `allowsMagnification` off. Letting one side stop at its limit while the
 other carries on keeps the ratio between the screen's and the minimum's. The
 scale is measured from the frame when the input began, so turning back within
-one gesture restores the ratio.
+one gesture restores the ratio. A mouse wheel notch resizes by 4%: at 10% each
+notch jumps too far.
 
 **Alternatives:** a modifier for the wheel; anchoring at the pointer or a corner
 instead of the center; fixed 25% steps; and stopping both sides as soon as
