@@ -294,7 +294,7 @@ alike. Shape, not neighbor count, sets the difficulty, and the rating tells
 players what they're choosing. At Professional, the assistant wins 64% of square
 games and 2% on Rosettes.
 
-**Alternatives:** a mine density per tiling from a per-neighbor formula.
+**Alternatives:** a mine density per tiling that rises with the neighbor count.
 
 ## 15. Right-click restart, and when a game pauses
 

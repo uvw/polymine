@@ -132,9 +132,10 @@ in. No theme editor UI for now.
       falls on a loss.
    2. **First themes:** a neon-noir CRT theme with an original name (not after a
       game's trademark), and a geometric, trippy one.
-   3. **Desktop refraction experiment.** A shader sees only what the app draws,
-      so refracting the desktop and windows behind Polymine needs a capture
-      stream of what's under the window.
+   3. **Desktop refraction experiment.** An opt-in idea for Glass: refract the
+      desktop behind the window, as real glass would. A shader sees only what
+      the app draws, so refracting the desktop and windows behind Polymine needs
+      a capture stream of what's under the window.
       1. **macOS:** ScreenCaptureKit streams the window's footprint with a
          filter that excludes Polymine's own window. The player grants Screen
          Recording, and macOS shows its capture indicator.
