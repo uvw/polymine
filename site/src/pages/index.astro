@@ -1,0 +1,201 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import {
+  BASE,
+  HOMEBREW,
+  LATEST_RELEASE,
+  REPO,
+  SITE,
+  docPages,
+  pageTitle,
+  themeCount,
+  tilingCount,
+  version,
+} from "../pages.ts";
+import demo from "../../../docs/media/demo.gif";
+import "../styles/landing.css";
+
+const url = `${SITE}${BASE}`;
+const card = `${url}assets/social-preview.png`;
+const cardAlt =
+  "The Polymine icon and the line: Minesweeper on many tilings, with an assistant that plays for real. Beside it, a professional game on hexagons.";
+const title = "Polymine: minesweeper on many tilings for Windows and macOS";
+const description = `Free minesweeper on ${tilingCount} tilings, from hexagons to kites and snub squares, with an assistant that hints or plays the whole game. For Windows and macOS.`;
+const demoAlt = "The assistant clears a professional game on hexagons in the Rupture theme";
+
+const softwareApplication = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Polymine",
+  description:
+    "Minesweeper on many tilings, with an assistant that can hint or play the whole game.",
+  url,
+  image: card,
+  screenshot: `${SITE}${demo.src}`,
+  applicationCategory: "GameApplication",
+  operatingSystem: "Windows, macOS",
+  softwareVersion: version,
+  downloadUrl: LATEST_RELEASE,
+  license: ["https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0"],
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  sameAs: REPO,
+};
+
+const docs = Object.entries(docPages).map(([path, page]) => ({
+  title: pageTitle(path),
+  href: `${BASE}${page.slug}/`,
+  description: page.description,
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href={`${BASE}sitemap-index.xml`} />
+
+    <link rel="icon" href={`${BASE}assets/icon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${BASE}assets/favicon-32.png`} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${BASE}assets/apple-touch-icon.png`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Polymine" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={card} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplication)} />
+
+    {/* The theme picked on a docs page applies here too, before the first paint. */}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("starlight-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <SiteHeader variant="home" />
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <h1 id="hero-title">Minesweeper on many tilings</h1>
+        <p class="lead">
+          Polymine is a desktop game for Windows and macOS. Play on {tilingCount} tilings, from squares
+          and hexagons to herringbone bricks, kites, pentagon florets, and snub squares, with an assistant
+          that can hint or play the whole game.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href={LATEST_RELEASE}>Download Polymine</a>
+          <a class="button" href={`${BASE}download/`}>Download and install guide</a>
+        </div>
+        <p class="homebrew">
+          On macOS with Homebrew: <code>{HOMEBREW}</code>
+        </p>
+        <p class="fine">
+          Version {version}. Free and open source. The builds aren't signed yet, so Windows and macOS
+          warn on first launch: <a href={`${BASE}download/#opening-an-unsigned-build`}
+            >how to open the app anyway</a
+          >.
+        </p>
+        <img
+          class="demo"
+          src={demo.src}
+          width={demo.width}
+          height={demo.height}
+          alt={demoAlt}
+          fetchpriority="high"
+        />
+      </section>
+
+      <section id="features" class="section wrap" aria-labelledby="features-title">
+        <h2 id="features-title">Features</h2>
+        <ul class="features">
+          <li>
+            <h3>{tilingCount} tilings</h3>
+            <p>
+              Cells count as neighbors when they share an edge or a corner, so a triangle has 12
+              neighbors and a Cairo pentagon has seven.
+            </p>
+          </li>
+          <li>
+            <h3>Four levels and custom boards</h3>
+            <p>
+              Beginner, Amateur, Professional, and Crazy set the mine density, and each tiling adds a
+              complexity from 1 to 5. The first click is never a mine.
+            </p>
+          </li>
+          <li>
+            <h3>An assistant</h3>
+            <p>
+              It shows the next safe move or plays the game itself. A move it calls certain is always
+              right.
+            </p>
+          </li>
+          <li>
+            <h3>Statistics and champions</h3>
+            <p>
+              Records per tiling and level. Assisted and custom games don't count toward them.
+            </p>
+          </li>
+          <li>
+            <h3>{themeCount} built-in themes</h3>
+            <p>
+              A native look on Windows 11 and macOS that follows light or dark mode, and
+              <a href={`${BASE}creating-a-theme/`}>themes you make</a> as folders of CSS variables.
+            </p>
+          </li>
+          <li>
+            <h3>Made to be accessible</h3>
+            <p>
+              A color filter for deuteranopia, protanopia, or tritanopia, keyboard play with screen
+              reader announcements, zoom, and reduced motion.
+            </p>
+          </li>
+          <li>
+            <h3>A command line</h3>
+            <p>
+              <a href={`${BASE}cli/`}><code>polymine-cli</code></a> plays from a terminal or a coding agent
+              and shares your history across machines through a GitHub gist.
+            </p>
+          </li>
+        </ul>
+        <p><a href={`${BASE}features/`}>Every feature and key</a></p>
+      </section>
+
+      <section id="docs" class="section wrap" aria-labelledby="docs-title">
+        <h2 id="docs-title">Docs</h2>
+        <ul class="docs">
+          {
+            docs.map((doc) => (
+              <li>
+                <a href={doc.href}>{doc.title}</a>
+                <p>{doc.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+
+    <SiteFooter variant="home" />
+  </body>
+</html>
