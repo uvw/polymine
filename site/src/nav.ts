@@ -20,4 +20,5 @@ export const footerLinks: NavLink[] = [
   { label: "Report a problem", href: `${REPO}/issues` },
   { label: "Security", href: `${REPO}/security/policy` },
   { label: "Contributing", href: `${REPO}/blob/main/CONTRIBUTING.md` },
+  { label: "Design", href: `${BASE}design/` },
 ];

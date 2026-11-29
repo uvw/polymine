@@ -21,14 +21,14 @@ once, under the reader it's written for.
 
 ## Contributors
 
-| Document                                           | What it covers                                                   |
-| -------------------------------------------------- | ---------------------------------------------------------------- |
-| [Contributing](../CONTRIBUTING.md)                 | Setup, the project layout, the checks, and the rules for changes |
-| [Design](design.md)                                | How Polymine works: engine, app shell, chrome, themes, and input |
-| [Decisions](decisions.md)                          | Each settled choice, why, and the alternatives                   |
-| [How theming works](themes/how-theming-works.md)   | The theme code: loading, checks, rendering, and the color filter |
-| [Architecture diagram](architecture/overview.html) | An interactive map of the components and the flows between them  |
-| [App icon](icons/README.md)                        | The icon and how it follows the theme                            |
+| Document                                         | What it covers                                                   |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| [Contributing](../CONTRIBUTING.md)               | Setup, the project layout, the checks, and the rules for changes |
+| [Design](design.md)                              | How Polymine works: engine, app shell, chrome, themes, and input |
+| [Decisions](decisions.md)                        | Each settled choice, why, and the alternatives                   |
+| [How theming works](themes/how-theming-works.md) | The theme code: loading, checks, rendering, and the color filter |
+| [Design diagram](architecture/overview.html)     | An interactive map of the components and the flows between them  |
+| [App icon](icons/README.md)                      | The icon and how it follows the theme                            |
 
 ## Coding agents
 
