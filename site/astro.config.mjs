@@ -7,7 +7,7 @@ import { BASE, REPO, SITE } from "./src/pages.ts";
 
 const card = `${SITE}${BASE}assets/social-preview.png`;
 const cardAlt =
-  "The Polymine icon and the line: Minesweeper on many tilings, with an assistant that plays for real. Beside it, a professional game on hexagons.";
+  "The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons.";
 
 export default defineConfig({
   site: SITE,
@@ -30,7 +30,7 @@ export default defineConfig({
     starlight({
       title: "Polymine",
       description:
-        "Polymine is minesweeper on many tilings for Windows and macOS, with an assistant that can hint or play the whole game.",
+        "Polymine is minesweeper on hexagons, kites, florets, and other tilings for Windows and macOS, with an assistant that can hint or play the whole game.",
       titleDelimiter: "·",
       favicon: "/assets/icon.svg",
       disable404Route: true,

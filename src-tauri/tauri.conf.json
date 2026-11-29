@@ -45,7 +45,7 @@
     "active": true,
     "targets": "all",
     "category": "PuzzleGame",
-    "shortDescription": "Minesweeper on many tilings",
+    "shortDescription": "Minesweeper on hexagons, kites, and other tilings",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

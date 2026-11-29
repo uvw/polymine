@@ -18,10 +18,10 @@ import "../styles/landing.css";
 const url = `${SITE}${BASE}`;
 const card = `${url}assets/social-preview.png`;
 const cardAlt =
-  "The Polymine icon and the line: Minesweeper on many tilings, with an assistant that plays for real. Beside it, a professional game on hexagons.";
-const title = "Polymine: minesweeper on many tilings for Windows and macOS";
+  "The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons.";
+const title = "Polymine: squares were just the beginning";
 const description =
-  "Free minesweeper on many tilings, from hexagons to kites and snub squares, with an assistant that hints or plays the whole game. For Windows and macOS.";
+  "Free minesweeper on hexagons, kites, florets, and other tilings, with an assistant that hints or plays the whole game. For Windows and macOS.";
 const demoAlt = "The assistant clears a professional game on hexagons in the Rupture theme";
 
 const softwareApplication = {
@@ -29,7 +29,7 @@ const softwareApplication = {
   "@type": "SoftwareApplication",
   name: "Polymine",
   description:
-    "Minesweeper on many tilings, with an assistant that can hint or play the whole game.",
+    "Minesweeper on hexagons, kites, florets, and other tilings, with an assistant that can hint or play the whole game.",
   url,
   image: card,
   screenshot: `${SITE}${demo.src}`,
@@ -104,11 +104,11 @@ const docs = [
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
-        <h1 id="hero-title">Minesweeper on many tilings</h1>
+        <h1 id="hero-title">Squares were just the beginning</h1>
+        <p class="subtitle">Hexagons, kites, florets, and mines.</p>
         <p class="lead">
-          Polymine is a desktop game for Windows and macOS. Play on squares, hexagons, herringbone
-          bricks, kites, pentagon florets, snub squares, and more, with an assistant that can hint or
-          play the whole game.
+          Polymine is minesweeper for Windows and macOS, with an assistant that can hint or play the
+          whole game.
         </p>
         <div class="actions">
           <a class="button button-primary" href={LATEST_RELEASE}>Download Polymine</a>
@@ -137,7 +137,7 @@ const docs = [
         <h2 id="features-title">Features</h2>
         <ul class="features">
           <li>
-            <h3>Many tilings</h3>
+            <h3>Tilings</h3>
             <p>
               Cells count as neighbors when they share an edge or a corner, so a triangle has 12
               neighbors and a Cairo pentagon has seven.

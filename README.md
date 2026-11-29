@@ -1,8 +1,9 @@
 # Polymine
 
-Minesweeper on many tilings, with an assistant that can hint or play the whole
-game. Polymine is a desktop game for Windows and macOS, built with Rust, Tauri,
-and Svelte.
+**Squares were just the beginning.** Hexagons, kites, florets, and mines.
+
+Polymine is minesweeper for Windows and macOS, with an assistant that can hint
+or play the whole game. It's built with Rust, Tauri, and Svelte.
 
 ![The assistant clears a professional game on hexagons in the Rupture theme](docs/media/demo.gif)
 

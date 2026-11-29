@@ -2,12 +2,12 @@
 
 ## Summary
 
-Polymine is minesweeper on many tilings, with an assistant that can hint or
-play. It is a desktop app for Windows and macOS. It has the classic levels,
-smart click, the assistant, statistics with a champions table, built-in themes,
-themes players make, and a color filter for color vision deficiency. The window
-looks native on each platform. It follows the system's light or dark mode and
-uses Mica on Windows 11 and vibrancy on macOS.
+Polymine is minesweeper on hexagons, kites, florets, and other tilings, with an
+assistant that can hint or play. It is a desktop app for Windows and macOS. It
+has the classic levels, smart click, the assistant, statistics with a champions
+table, built-in themes, themes players make, and a color filter for color vision
+deficiency. The window looks native on each platform. It follows the system's
+light or dark mode and uses Mica on Windows 11 and vibrancy on macOS.
 
 This file describes how Polymine works today. The reasons behind each choice are
 in [decisions.md](decisions.md), and open work is in the GitHub issues and
