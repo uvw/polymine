@@ -96,12 +96,6 @@ h1 {
   color: var(--on-accent);
 }
 
-.homebrew code {
-  padding: 0.15rem 0.4rem;
-  border-radius: 6px;
-  background: var(--surface);
-}
-
 .fine {
   color: var(--dim);
   font-size: 0.9375rem;

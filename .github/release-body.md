@@ -1,15 +1,21 @@
 ## Downloads
 
-- **macOS, Apple silicon (M1 and later):** `Polymine_VERSION_aarch64.dmg`
-- **macOS, Intel:** `Polymine_VERSION_x64.dmg`
-- **Windows:** `Polymine_VERSION_x64-setup.exe`
+- **Windows:**
+  [Polymine_VERSION_x64-setup.exe](https://github.com/uvw/polymine/releases/download/vVERSION/Polymine_VERSION_x64-setup.exe)
+- **Windows, portable:**
+  [Polymine_VERSION_x64_portable.zip](https://github.com/uvw/polymine/releases/download/vVERSION/Polymine_VERSION_x64_portable.zip).
+  Unzip anywhere and run `Polymine.exe`; settings and games stay in the `data`
+  folder beside it.
+- **macOS, Apple silicon (M1 and later):**
+  [Polymine_VERSION_aarch64.dmg](https://github.com/uvw/polymine/releases/download/vVERSION/Polymine_VERSION_aarch64.dmg)
+- **macOS, Intel:**
+  [Polymine_VERSION_x64.dmg](https://github.com/uvw/polymine/releases/download/vVERSION/Polymine_VERSION_x64.dmg)
 - **macOS, with Homebrew:** `brew install --cask uvw/tap/polymine`, which also
   puts `polymine-cli` on your `PATH`.
-- **Windows, portable:** `Polymine_VERSION_x64_portable.zip`. Unzip anywhere and
-  run `Polymine.exe`; settings and games stay in the `data` folder beside it.
 
-`checksums.txt` lists each file's SHA-256, and each file carries a build
-provenance attestation: `gh attestation verify <file> --repo uvw/polymine`.
+[checksums.txt](https://github.com/uvw/polymine/releases/download/vVERSION/checksums.txt)
+lists each file's SHA-256, and each file carries a build provenance attestation:
+`gh attestation verify <file> --repo uvw/polymine`.
 
 ## Opening an unsigned build
 

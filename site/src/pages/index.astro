@@ -3,12 +3,12 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import {
   BASE,
-  HOMEBREW,
   LATEST_RELEASE,
   REPO,
   SITE,
   docPages,
   pageTitle,
+  releaseFile,
   version,
 } from "../pages.ts";
 import demo from "../../../docs/media/demo.gif";
@@ -114,8 +114,11 @@ const docs = [
           <a class="button button-primary" href={LATEST_RELEASE}>Download Polymine</a>
           <a class="button" href={`${BASE}download/`}>Download and install guide</a>
         </div>
-        <p class="homebrew">
-          On macOS with Homebrew: <code>{HOMEBREW}</code>
+        <p class="platforms">
+          Windows: <a href={releaseFile("Polymine_VERSION_x64-setup.exe")}>installer</a> or
+          <a href={releaseFile("Polymine_VERSION_x64_portable.zip")}>portable zip</a>. macOS:
+          <a href={releaseFile("Polymine_VERSION_aarch64.dmg")}>Apple silicon</a> or
+          <a href={releaseFile("Polymine_VERSION_x64.dmg")}>Intel</a>.
         </p>
         <p class="fine">
           Version {version}. Free and open source. The builds aren't signed yet, so Windows and macOS
