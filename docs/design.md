@@ -703,9 +703,21 @@ setting is `system` or a code. `system` takes the first of the browser's
 preferred languages that has a file, by full tag and then by base language.
 English is the fallback for any key a file lacks.
 
+A string that counts something has one key per plural form, named for the forms
+`Intl.PluralRules` gives: `_one` and `_other` in English, and `_few`, `_many`,
+`_two`, or `_zero` where a language uses them. The code asks for the base key
+with a `count`, and `t()` picks the form. Every number `t()` fills in comes out
+in the UI language's digits and separators. Each string is a whole sentence: the
+code never glues translated pieces together, so a language can order the words
+its own way.
+
 Strings already on screen don't switch, so `main.ts` sets the language before
 the app mounts, and changing it reloads the window. Tests keep literal text out
-of components and every key the code asks for in `en.json`.
+of components and every key the code asks for in `en.json`. They also check that
+each language file has every English string, the same placeholders, and every
+plural form its language uses. Development builds list a pseudo-language,
+`qps-ploc`, with accented and padded text, for spotting strings that skip `t()`
+and layouts that clip longer languages.
 
 ## Themes
 

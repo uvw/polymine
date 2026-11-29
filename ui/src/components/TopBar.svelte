@@ -2,7 +2,7 @@
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { fade } from "svelte/transition";
   import type { Rules } from "../lib/bindings";
-  import { formatClock, formatDuration, formatPercent } from "../lib/format";
+  import { formatClock, formatDuration, formatNumber, formatPercent } from "../lib/format";
   import { game } from "../lib/game.svelte";
   import { t } from "../lib/i18n";
   import { LEVELS, TILINGS } from "../lib/menu";
@@ -67,7 +67,7 @@
         return {
           id,
           label: t(`tiling.${id}`),
-          ...(complexity ? { description: t("picker.complexity", { n: complexity }) } : {}),
+          ...(complexity ? { description: t("picker.complexity", { n: complexity, max: 5 }) } : {}),
           checked: game.tiling === id,
           onSelect: () => void game.newGame(id),
         };
@@ -150,7 +150,9 @@
   ]);
 
   const over = $derived(game.gameOver);
-  const newGameTitle = $derived(`${t("bar.newGame")} (${shortcut("N", { mod: true })})`);
+  const newGameTitle = $derived(
+    t("bar.withShortcut", { label: t("bar.newGame"), shortcut: shortcut("N", { mod: true }) }),
+  );
   const resultDelay = $derived(
     prefersReducedMotion() ? 0 : over?.record.outcome === "won" ? 400 : 900,
   );
@@ -159,7 +161,9 @@
 <header class="toolbar" data-tauri-drag-region={drag}>
   <div class="start" data-tauri-drag-region={drag}>
     <MenuButton entries={pickerEntries} label={t("picker.label")}>
-      <span class="picker-text">{t(`tiling.${game.tiling}`)} · {t(`level.${game.level}`)}</span>
+      <span class="picker-text">
+        {t("format.pair", { first: t(`tiling.${game.tiling}`), second: t(`level.${game.level}`) })}
+      </span>
       <Icon name="chevron" size={14} />
       {#snippet tile(id)}
         {#if id.startsWith(LEVEL_PREFIX)}
@@ -208,7 +212,7 @@
         hoverIcon="restart"
         action={t("bar.newGame")}
         label={t("bar.flagsLeft")}
-        value={game.counters.minesLeft}
+        value={formatNumber(game.counters.minesLeft)}
         title={newGameTitle}
         negative={game.counters.minesLeft < 0}
         onclick={() => void game.newGame()}
@@ -219,7 +223,10 @@
         action={game.paused ? t("bar.resume") : t("bar.pause")}
         label={t("bar.time")}
         value={formatClock(game.elapsedSeconds * 1000)}
-        title={`${game.paused ? t("bar.resume") : t("bar.pause")} (P)`}
+        title={t("bar.withShortcut", {
+          label: game.paused ? t("bar.resume") : t("bar.pause"),
+          shortcut: "P",
+        })}
         disabled={game.status !== "playing"}
         accent={game.paused}
         onclick={() => void game.togglePause()}
@@ -230,7 +237,7 @@
   <div class="end" data-tauri-drag-region={drag}>
     <button
       class="icon"
-      title={`${t("bar.hint")} (H)`}
+      title={t("bar.withShortcut", { label: t("bar.hint"), shortcut: "H" })}
       aria-label={t("bar.hint")}
       onclick={() => game.showHint()}
     >
@@ -239,7 +246,7 @@
     <button
       class="icon"
       class:active={game.autoplay}
-      title={`${t("bar.autoplay")} (B)`}
+      title={t("bar.withShortcut", { label: t("bar.autoplay"), shortcut: "B" })}
       aria-label={t("bar.autoplay")}
       aria-pressed={game.autoplay}
       onclick={() => game.toggleAutoplay()}

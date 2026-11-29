@@ -1,4 +1,5 @@
 import type { Platform } from "./bindings";
+import { t } from "./i18n";
 
 /** Unknown until startup applies the shell's environment. */
 let current = $state<Platform | null>(null);
@@ -22,7 +23,7 @@ export function platform(): Platform | null {
  */
 export function shortcut(key: string, options: { mod?: boolean } = {}): string {
   if (!options.mod) return key;
-  return current === "macos" ? `⌘${key}` : `Ctrl+${key}`;
+  return current === "macos" ? `⌘${key}` : t("shortcut.ctrl", { key });
 }
 
 export function prefersReducedMotion(): boolean {
