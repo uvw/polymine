@@ -6,6 +6,9 @@ ui/src/lib/bindings
 package-lock.json
 Cargo.lock
 
+# Astro's generated types for the website
+site/.astro
+
 # Vendored license text, copied verbatim into the third-party notices
 hack/notices
 

@@ -11,6 +11,9 @@ export default ts.config(
       "coverage/",
       "src-tauri/",
       "ui/src/lib/bindings/",
+      // The website's build output and Astro's generated types.
+      "site/dist/",
+      "site/.astro/",
       ".playwright-mcp/",
       // Git ignores these local folders, but flat-config ESLint doesn't read .gitignore.
       "docs/local/",

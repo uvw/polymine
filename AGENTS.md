@@ -24,6 +24,7 @@ what an agent needs on top of them.
 | The Windows installer or a Windows release  | `docs/windows.md`                                                  |
 | How a release is made                       | `docs/releasing.md`                                                |
 | Which components talk to which              | `docs/architecture/overview.html`                                  |
+| The website, and how docs become its pages  | `site/`, then `site/src/pages.ts`                                  |
 
 ## The player's data
 
@@ -136,6 +137,13 @@ Prettier.
     only physical exceptions.
 15. **Prettier wraps Markdown at 80 columns.** Run `npx prettier --write` on a
     doc after editing it instead of wrapping by hand.
+16. **The player docs are also website pages.** The site build turns relative
+    links in the files `site/src/pages.ts` lists into site pages or GitHub
+    links. A renamed heading changes its anchor on both, and a README section
+    the site publishes, or a relative path outside the repository, fails the
+    build when it goes missing.
+17. **Never edit the `gh-pages` branch.** The Pages workflow replaces its whole
+    tree on each publish. Change `site/` or the docs instead.
 
 ## Maintaining this file
 
