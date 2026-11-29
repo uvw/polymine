@@ -710,6 +710,11 @@ in the UI language's digits and separators. Each string is a whole sentence: the
 code never glues translated pieces together, so a language can order the words
 its own way.
 
+A command that fails sends the UI an `ErrorReply`: a code, the values its
+sentence names, and the English message. `errorText()` in `ui/src/lib/errors.ts`
+turns the code into a sentence from `error.code.<code>` and logs the English.
+The Rust messages stay English, since only the log and `polymine-cli` show them.
+
 Strings already on screen don't switch, so `main.ts` sets the language before
 the app mounts, and changing it reloads the window. Tests keep literal text out
 of components and every key the code asks for in `en.json`. They also check that

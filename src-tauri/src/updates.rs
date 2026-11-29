@@ -21,7 +21,7 @@ use tauri::{AppHandle, Emitter, State};
 use tauri_plugin_updater::{Update, Updater, UpdaterExt};
 
 use crate::app::App;
-use crate::error::AppError;
+use crate::error::{AppError, UpdateProblem};
 use crate::guard;
 use crate::links;
 
@@ -217,28 +217,21 @@ pub fn release_notes_url(version: &str) -> Option<String> {
     plain.then(|| format!("{RELEASES}{version}"))
 }
 
-/// An updater error in words for the player.
-fn plain(error: &tauri_plugin_updater::Error) -> String {
+/// What went wrong with an updater error, in the terms the player can act on.
+fn plain(error: &tauri_plugin_updater::Error) -> UpdateProblem {
     use tauri_plugin_updater::Error;
     match error {
-        Error::Reqwest(_) | Error::Network(_) => {
-            "Polymine couldn't reach GitHub; check the connection and try again".to_owned()
-        }
+        Error::Reqwest(_) | Error::Network(_) => UpdateProblem::Offline,
         Error::ReleaseNotFound
         | Error::Serialization(_)
         | Error::TargetNotFound(_)
-        | Error::TargetsNotFound(_) => {
-            "GitHub has no update information for this copy of Polymine yet; try again later"
-                .to_owned()
-        }
+        | Error::TargetsNotFound(_) => UpdateProblem::NoInfo,
         Error::Minisign(_)
         | Error::Base64(_)
         | Error::SignatureUtf8(_)
         | Error::SignedVersionMismatch { .. }
-        | Error::MissingSignedVersion => {
-            "the download didn't match its signature, so nothing was installed".to_owned()
-        }
-        other => other.to_string(),
+        | Error::MissingSignedVersion => UpdateProblem::BadSignature,
+        other => UpdateProblem::Other(other.to_string()),
     }
 }
 
@@ -536,15 +529,18 @@ mod tests {
     }
 
     #[test]
-    fn updater_errors_read_as_plain_words() {
+    fn updater_errors_sort_into_problems_the_player_can_act_on() {
         use tauri_plugin_updater::Error;
         let offline = plain(&Error::Network("connection refused".into()));
-        assert!(offline.contains("couldn't reach GitHub"), "{offline}");
+        assert!(matches!(offline, UpdateProblem::Offline), "{offline:?}");
         let missing = plain(&Error::ReleaseNotFound);
-        assert!(missing.contains("no update information"), "{missing}");
+        assert!(matches!(missing, UpdateProblem::NoInfo), "{missing:?}");
         let tampered = plain(&Error::MissingSignedVersion);
-        assert!(tampered.contains("signature"), "{tampered}");
+        assert!(
+            matches!(tampered, UpdateProblem::BadSignature),
+            "{tampered:?}"
+        );
         let other = plain(&Error::UnsupportedOs);
-        assert!(other.contains("Unsupported OS"), "{other}");
+        assert!(other.to_string().contains("Unsupported OS"), "{other}");
     }
 }

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { errorReply } from "../test/fixtures";
 import type { UpdateInfo, UpdateProgress } from "./bindings";
 
 const api = vi.hoisted(() => ({
@@ -81,11 +82,13 @@ describe("UpdateStore", () => {
     await store.check();
     expect(store.status).toEqual({ kind: "available", version: "1.4.0" });
 
-    api.checkForUpdate.mockRejectedValueOnce("could not check for updates: offline");
+    api.checkForUpdate.mockRejectedValueOnce(
+      errorReply("updateOffline", "could not check for updates: Polymine couldn't reach GitHub"),
+    );
     await store.check();
     expect(store.status).toEqual({
       kind: "failed",
-      message: "could not check for updates: offline",
+      message: "Polymine couldn't reach GitHub. Check the connection and try again.",
     });
   });
 
@@ -107,13 +110,15 @@ describe("UpdateStore", () => {
 
   it("shows why an install failed and lets the player try again", async () => {
     api.checkForUpdate.mockResolvedValue(release);
-    api.installUpdate.mockRejectedValueOnce("could not install the update: disk full");
+    api.installUpdate.mockRejectedValueOnce(
+      errorReply("updateFailed", "could not install the update: disk full"),
+    );
     const store = new UpdateStore();
     await store.start(true);
     await store.install();
     expect(store.installation).toEqual({
       kind: "failed",
-      message: "could not install the update: disk full",
+      message: "The update ran into a problem. The log has the details.",
     });
     expect(stopProgress).toHaveBeenCalled();
     expect(console.warn).toHaveBeenCalled();

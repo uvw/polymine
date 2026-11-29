@@ -305,6 +305,21 @@ export type Environment_Serialize = {
 	updates: boolean,
 };
 
+export type ErrorCode = "boardSize" | "mineCount" | "mineLayout" | "invalidCell" | "saveFailed" | "theme" | "noThemesFolder" | "openFolder" | "saveName" | "noSave" | "nothingToSave" | "noSavesFolder" | "updatesOff" | "updateOffline" | "updateNoInfo" | "updateBadSignature" | "updateFailed" | "noUpdate" | "updateBusy" | "openLink" | "internal";
+
+export type ErrorParam = number | string;
+
+/**
+ *  What the UI receives for a failed command: a code it turns into a sentence
+ *  in the player's language, the values that sentence names, and the English
+ *  message, which goes to the log.
+ */
+export type ErrorReply = {
+	code: ErrorCode,
+	params: { [key in string]: ErrorParam },
+	detail: string,
+};
+
 /**
  *  A change made from outside the window: one action to animate, a new game
  *  or state the window should reload, or a theme it should read again.

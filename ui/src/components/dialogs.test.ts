@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SaveInfo } from "../lib/bindings";
-import { emptyStats, settings, snapshot } from "../test/fixtures";
+import { emptyStats, errorReply, settings, snapshot } from "../test/fixtures";
 
 const api = vi.hoisted(() => ({
   getStats: vi.fn(),
@@ -153,10 +153,14 @@ describe("SettingsDialog", () => {
     await user.click(check);
     expect(await screen.findByText("Polymine 1.4.0 is available.")).toBeInTheDocument();
 
-    api.checkForUpdate.mockRejectedValueOnce("could not check for updates: offline");
+    api.checkForUpdate.mockRejectedValueOnce(
+      errorReply("updateOffline", "could not check for updates: Polymine couldn't reach GitHub"),
+    );
     await user.click(check);
     expect(
-      await screen.findByText("The check didn't finish: could not check for updates: offline"),
+      await screen.findByText(
+        "The check didn't finish: Polymine couldn't reach GitHub. Check the connection and try again.",
+      ),
     ).toBeInTheDocument();
   });
 

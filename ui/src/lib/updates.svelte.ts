@@ -1,5 +1,6 @@
 import { api } from "./api";
 import type { UpdateInfo, UpdateProgress } from "./bindings";
+import { errorText } from "./errors";
 
 /** A check for updates the player started from Settings. */
 export type CheckStatus =
@@ -54,7 +55,7 @@ export class UpdateStore {
       this.found(update);
       this.status = update ? { kind: "available", version: update.version } : { kind: "upToDate" };
     } catch (error) {
-      this.status = { kind: "failed", message: String(error) };
+      this.status = { kind: "failed", message: errorText(error) };
     }
   }
 
@@ -71,7 +72,7 @@ export class UpdateStore {
       await api.installUpdate();
     } catch (error) {
       console.warn("the update did not install", error);
-      this.installation = { kind: "failed", message: String(error) };
+      this.installation = { kind: "failed", message: errorText(error) };
     } finally {
       stop();
     }

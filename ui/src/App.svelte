@@ -14,6 +14,7 @@
   import { applyWindowIcon } from "./lib/windowIcon";
   import type { Rules } from "./lib/bindings";
   import { game } from "./lib/game.svelte";
+  import { errorText, isErrorReply } from "./lib/errors";
   import { t } from "./lib/i18n";
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { LEVELS, installMacMenu, type MenuState } from "./lib/menu";
@@ -91,7 +92,9 @@
         });
       }
     } catch (error) {
-      startupError = t("error.startup", { message: String(error) });
+      startupError = t("error.startup", {
+        message: isErrorReply(error) ? errorText(error) : String(error),
+      });
     } finally {
       ready = true;
     }

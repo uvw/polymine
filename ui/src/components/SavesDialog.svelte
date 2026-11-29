@@ -3,6 +3,7 @@
   import type { SaveInfo } from "../lib/bindings";
   import { formatDateTime, formatDuration } from "../lib/format";
   import { game } from "../lib/game.svelte";
+  import { errorText } from "../lib/errors";
   import { t } from "../lib/i18n";
   import { MAX_SAVE_NAME, sameSaveName, saveNameProblem } from "../lib/saves";
   import Modal from "./Modal.svelte";
@@ -47,7 +48,7 @@
     try {
       saves = await api.listSaves();
     } catch (e) {
-      error = t("error.generic", { message: String(e) });
+      error = errorText(e);
     }
   }
 
@@ -77,7 +78,7 @@
     try {
       await api.deleteSave(save.name);
     } catch (e) {
-      error = t("error.generic", { message: String(e) });
+      error = errorText(e);
     }
     await refresh();
   }
