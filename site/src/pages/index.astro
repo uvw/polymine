@@ -14,6 +14,7 @@ import {
   version,
 } from "../pages.ts";
 import demo from "../../../docs/media/demo.gif";
+import { featurePages } from "../featurePages.ts";
 import "../styles/landing.css";
 
 const url = `${SITE}${BASE}`;
@@ -43,11 +44,18 @@ const softwareApplication = {
   sameAs: REPO,
 };
 
-const docs = Object.entries(docPages).map(([path, page]) => ({
-  title: pageTitle(path),
-  href: `${BASE}${page.slug}/`,
-  description: page.description,
-}));
+const docs = [
+  {
+    title: "Features",
+    href: `${BASE}features/`,
+    description: featurePages.map((page) => page.title).join(", "),
+  },
+  ...Object.entries(docPages).map(([path, page]) => ({
+    title: pageTitle(path),
+    href: `${BASE}${page.slug}/`,
+    description: page.description,
+  })),
+];
 ---
 
 <!doctype html>
@@ -178,7 +186,7 @@ const docs = Object.entries(docPages).map(([path, page]) => ({
             </p>
           </li>
         </ul>
-        <p><a href={`${BASE}features/`}>Every feature and key</a></p>
+        <p><a href={`${BASE}features/`}>Every feature</a></p>
       </section>
 
       <section id="inspiration" class="section wrap" aria-labelledby="inspiration-title">

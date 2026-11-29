@@ -1,0 +1,149 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { core, en, percent, tilings } from "../../features.ts";
+import { BASE, headingSlug } from "../../pages.ts";
+
+const sections = [
+  "The four levels",
+  "Board sizes on every tiling",
+  "Complexity",
+  "Custom boards",
+  "The first click",
+  "Flags, question marks, and smart click",
+  "Winning and losing",
+];
+const squares = tilings.find((t) => t.id === "square");
+if (!squares) throw new Error("The engine has no square tiling");
+const hardest = tilings.reduce((a, b) => (b.complexity > a.complexity ? b : a));
+const board = (b: { cols: number; rows: number; mines: number }) =>
+  `${b.cols} × ${b.rows}, ${b.mines} mines`;
+const size = (b: { cols: number; rows: number; mines: number }) =>
+  `${b.cols} × ${b.rows}, ${b.mines}`;
+---
+
+<FeaturePage slug="levels" sections={sections}>
+  <p>
+    A level sets the board's size and its share of mines. The tiling's shape adds a difficulty of
+    its own, its complexity.
+  </p>
+
+  <Section title="The four levels">
+    <p>
+      The sizes match FastMines on squares. Other tilings get about the same number of cells and the
+      same aspect ratio, and every tiling gets the same mine density.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Level</th>
+          <th>Squares board</th>
+          <th>Mine density</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          core.levels.map((level) => (
+            <tr>
+              <td>{en(`level.${level.id}`)}</td>
+              <td>{board(squares.presets[level.id])}</td>
+              <td>{percent(level.density)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p>Keys 1 to 4 pick the four levels, and 5 opens a custom level.</p>
+  </Section>
+
+  <Section title="Board sizes on every tiling">
+    <p>
+      Each cell gives columns × rows, then mines. Columns and rows count the game's logical cells, which
+      follow each tiling's pattern.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tiling</th>
+          {core.levels.map((level) => <th>{en(`level.${level.id}`)}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          tilings.map((t) => (
+            <tr>
+              <td>
+                <a href={`${BASE}features/tilings/#${headingSlug(t.name)}`}>
+                  {t.name}
+                </a>
+              </td>
+              {core.levels.map((level) => (
+                <td class="board-size">{size(t.presets[level.id])}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section title="Complexity">
+    <p>
+      Each tiling is rated from 1, which plays like squares, to 5. The tiling picker shows the rating
+      as pips under each thumbnail.
+    </p>
+    <p>
+      The rating is measured, not guessed. The assistant plays 400 Amateur and 400 Professional games
+      on each tiling, on the same seeds. Its mean win rate sets the rating, one step up at each of 70%,
+      50%, 35%, and 20%. {squares.name} win {squares.winRate} of the time and rate 1; {hardest.name} win {hardest.winRate} and rate {hardest.complexity}.
+      <a href={`${BASE}features/tilings/#all-tilings`}>Tilings</a> lists every rating.
+    </p>
+  </Section>
+
+  <Section title="Custom boards">
+    <p>
+      A custom level takes any number of columns and rows from {core.sides.min} to {core.sides.max}, on
+      any tiling, and from 1 mine up to one fewer than the cells, since the first click needs a safe
+      cell. The {en("custom.fill")} button sizes the board to the window at the custom level's density,
+      and the {en("settings.fillWindow")} setting does it for every custom game.
+    </p>
+    <p>Custom games don't count toward statistics or champions.</p>
+  </Section>
+
+  <Section title="The first click">
+    <p>
+      Mines are placed on your first click, away from the cell you clicked and its neighbors when the
+      board has room, so the first click is never a mine and usually opens an area.
+    </p>
+    <p>
+      Mines also stay off twin cells when the board has room. Twins are cells with exactly the same
+      neighbors, so no number could tell them apart. Board edges create them on some tilings, such as
+      kites at a corner.
+    </p>
+    <p>
+      Each game has a seed, and the same seed always rebuilds the same board. Opening a cell with no
+      mines around it opens its neighbors in turn.
+    </p>
+  </Section>
+
+  <Section title="Flags, question marks, and smart click">
+    <p>
+      Right click cycles a closed cell through flag, question mark, and clear. Question marks are
+      optional: turn {en("settings.questionMarks")} off in Settings to skip them. No mark can be set before
+      the first click.
+    </p>
+    <p>
+      With {en("settings.smartClick")} on, clicking an open number flags its closed neighbors when they must
+      all be mines, then opens the rest once the flags match. The click that opens a number only flags,
+      so a wrong flag nearby can't lose it. With smart click off, a number opens its neighbors only when
+      its flags already match.
+    </p>
+  </Section>
+
+  <Section title="Winning and losing">
+    <p>
+      You win when every safe cell is open; flags alone never win. A win flags every mine. Opening a mine
+      loses, and the board reveals every mine and wrong flag, starting from the explosion.
+    </p>
+  </Section>
+</FeaturePage>

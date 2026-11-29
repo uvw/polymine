@@ -1,0 +1,100 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { neighborText, tilings } from "../../features.ts";
+import { BASE, headingSlug } from "../../pages.ts";
+
+const sections = ["Neighbors and complexity", "All tilings", ...tilings.map((t) => t.name)];
+const pictureLabel = (name: string, neighbors: number) =>
+  `A small ${name} board. One cell is marked, with its ${neighbors} neighbors shaded.`;
+---
+
+<FeaturePage slug="tilings" sections={sections}>
+  <p>
+    Polymine plays on {tilings.length} tilings. Each picture below is drawn from the game's own geometry:
+    one cell in the accent color, and the cells that count as its neighbors shaded.
+  </p>
+
+  <Section title="Neighbors and complexity">
+    <p>
+      Two cells are neighbors when they share an edge or a corner, so a number on a triangle counts
+      12 cells and a number on a hexagon counts six. Some tilings mix shapes, and their cells have
+      different neighbor counts.
+    </p>
+    <p>
+      Each tiling also has a complexity from 1, which plays like squares, to 5. It comes from how
+      often the assistant wins on that tiling at the same mine density.
+      <a href={`${BASE}features/levels/#complexity`}>Levels and boards</a> explains how it's measured.
+    </p>
+  </Section>
+
+  <Section title="All tilings">
+    <ul class="tiling-grid">
+      {
+        tilings.map((t) => (
+          <li>
+            <a href={`#${headingSlug(t.name)}`}>
+              <span class="tiling-picture" aria-hidden="true" set:html={t.svg} />
+              <span>{t.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>Tiling</th>
+          <th>Neighbors</th>
+          <th>Complexity</th>
+          <th>Assistant wins</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          tilings.map((t) => (
+            <tr>
+              <td>
+                <a href={`#${headingSlug(t.name)}`}>{t.name}</a>
+              </td>
+              <td>{neighborText(t.neighbors)}</td>
+              <td>{t.complexity}</td>
+              <td>{t.winRate}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p>
+      Assistant wins is the assistant's mean win rate over 400 Amateur and 400 Professional games on
+      that tiling.
+    </p>
+  </Section>
+
+  {
+    tilings.map((t) => (
+      <Section title={t.name}>
+        <div
+          class="tiling-picture"
+          role="img"
+          aria-label={pictureLabel(t.name, t.neighbors.at(-1) ?? 0)}
+          set:html={t.svg}
+        />
+        <dl class="facts">
+          <dt>Cells</dt>
+          <dd>{t.cells}</dd>
+          <dt>Neighbors</dt>
+          <dd>{neighborText(t.neighbors)}</dd>
+          <dt>Complexity</dt>
+          <dd>{t.complexity} of 5</dd>
+          <dt>Assistant wins</dt>
+          <dd>{t.winRate}</dd>
+          <dt>Command line</dt>
+          <dd>
+            <code>--tiling {t.id}</code>
+          </dd>
+        </dl>
+      </Section>
+    ))
+  }
+</FeaturePage>

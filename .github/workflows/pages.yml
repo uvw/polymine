@@ -20,6 +20,10 @@ on:
       - "docs/themes/creating-a-theme.md"
       - ".github/release-body.md"
       - ".github/workflows/pages.yml"
+      # The feature pages read these: site/src/features.ts.
+      - "ui/src/themes/*/theme.css"
+      - "ui/src/lib/themes/builtin.ts"
+      - "ui/src/lib/i18n/*.json"
   workflow_call:
   workflow_dispatch:
 

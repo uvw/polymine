@@ -1,0 +1,22 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { featurePages } from "../featurePages.ts";
+import { headingSlug } from "../pages.ts";
+import "../styles/features.css";
+
+interface Props {
+  /** The page's slug in featurePages. */
+  slug: string;
+  /** The page's `##` headings, for the table of contents. Each section's `h2` takes `headingSlug(title)` as its id. */
+  sections: string[];
+}
+
+const { slug, sections } = Astro.props;
+const page = featurePages.find((p) => p.slug === slug);
+if (!page) throw new Error(`featurePages has no ${slug}`);
+const headings = sections.map((text) => ({ depth: 2, slug: headingSlug(text), text }));
+---
+
+<StarlightPage frontmatter={{ title: page.title, description: page.description }} headings={headings}>
+  <slot />
+</StarlightPage>

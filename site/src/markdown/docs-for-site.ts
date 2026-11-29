@@ -2,20 +2,28 @@ import { statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { MdastPluginEntry } from "satteri";
-import { REPO, docPages, headingSlug, pageTitle, pageUrl, repoRoot } from "../pages.ts";
+import {
+  BASE,
+  README_SECTIONS,
+  REPO,
+  docPages,
+  headingSlug,
+  pageTitle,
+  pageUrl,
+  renderedFiles,
+  repoRoot,
+} from "../pages.ts";
 
 const external = /^[a-z][a-z0-9+.-]*:|^\/\/|^#/i;
 
-const publishedFiles = new Map(
-  Object.keys(docPages).map((path) => [join(repoRoot, path), path] as const),
-);
+const publishedFiles = new Set(renderedFiles.map((path) => join(repoRoot, path)));
 
 /**
  * Maps a link in a published file to its address on the site. A link to
- * another published file goes to that page, and a link to any other repository
- * file goes to GitHub. So does a link to a section the site leaves out of a
- * page. The fragment carries over, since the site and GitHub give headings the
- * same anchors.
+ * another published file goes to that page, and a link to a README section a
+ * feature page shows goes there. A link to any other repository file goes to
+ * GitHub. The fragment carries over, since the site and GitHub give headings
+ * the same anchors.
  */
 export function siteLink(url: string, fromFile: string): string {
   if (external.test(url)) return url;
@@ -31,9 +39,11 @@ export function siteLink(url: string, fromFile: string): string {
   }
 
   const page = pageUrl(fromRepo);
-  const sections = docPages[fromRepo]?.sections;
-  const sectionOnSite = !hash || !sections || sections.some((s) => `#${headingSlug(s)}` === hash);
-  if (page && sectionOnSite) return page + hash;
+  if (page) return page + hash;
+  if (fromRepo === "README.md") {
+    const section = Object.entries(README_SECTIONS).find(([s]) => `#${headingSlug(s)}` === hash);
+    if (section) return `${BASE}features/${section[1]}/${hash}`;
+  }
 
   const kind = isDirectory(target) ? "tree" : "blob";
   return `${REPO}/${kind}/main/${fromRepo}${hash}`;
