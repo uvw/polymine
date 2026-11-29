@@ -38,6 +38,24 @@ describe("MenuButton", () => {
     expect(animate).not.toHaveBeenCalled();
   });
 
+  it("lines the flyout up with the trigger's start edge, mirrored right to left", async () => {
+    const trigger = { left: 100, right: 160, bottom: 40 } as DOMRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(trigger);
+    const { user, trigger: button } = setup(entries);
+    await user.click(button);
+    expect(screen.getByRole("menu").style.left).toBe("100px");
+    await user.click(button);
+    document.documentElement.dir = "rtl";
+    try {
+      await user.click(button);
+      const menu = screen.getByRole("menu");
+      expect(menu.style.left).toBe("");
+      expect(menu.style.right).toBe(`${window.innerWidth - 160}px`);
+    } finally {
+      document.documentElement.dir = "ltr";
+    }
+  });
+
   it("opens on click and shows every kind of entry", async () => {
     const { user, trigger } = setup(entries);
     expect(trigger).toHaveAttribute("aria-expanded", "false");

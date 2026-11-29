@@ -130,7 +130,11 @@ Prettier.
 13. **`docs/decisions.md` is a living record.** Rewrite an entry when its rule
     changes. After renumbering, update every `decision N` reference in the repo,
     since a wrong number misleads more than none.
-14. **Prettier wraps Markdown at 80 columns.** Run `npx prettier --write` on a
+14. **Horizontal CSS uses logical properties.** Write `margin-inline-start` or
+    `inset-inline-end`, not `margin-left` or `right`, or right-to-left languages
+    lay the window out backwards. The board and macOS's traffic lights are the
+    only physical exceptions.
+15. **Prettier wraps Markdown at 80 columns.** Run `npx prettier --write` on a
     doc after editing it instead of wrapping by hand.
 
 ## Maintaining this file
