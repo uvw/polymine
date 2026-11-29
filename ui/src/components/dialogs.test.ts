@@ -14,6 +14,7 @@ const api = vi.hoisted(() => ({
   listThemes: vi.fn(() => Promise.resolve({ folder: null, themes: [], skipped: [] })),
   readTheme: vi.fn(),
   openThemesFolder: vi.fn(() => Promise.resolve(null)),
+  openTranslationsIssue: vi.fn(() => Promise.resolve(null)),
   listSaves: vi.fn((): Promise<SaveInfo[]> => Promise.resolve([])),
   deleteSave: vi.fn(() => Promise.resolve(null)),
   checkForUpdate: vi.fn(),
@@ -551,6 +552,21 @@ describe("SettingsDialog", () => {
     expect(select).toHaveValue("system");
     await user.selectOptions(select, "en");
     expect(update).toHaveBeenCalledWith(expect.objectContaining({ language: "en" }));
+  });
+
+  it("says a translation is unreviewed and links to where to correct it", async () => {
+    const user = userEvent.setup();
+    const { pseudo, setLanguage } = await import("../lib/i18n");
+    open();
+    expect(screen.queryByText(/reviewed by a native speaker/)).toBeNull();
+    setLanguage("qps-ploc");
+    try {
+      open();
+      await user.click(screen.getByRole("button", { name: pseudo("Help improve it") }));
+      expect(api.openTranslationsIssue).toHaveBeenCalledOnce();
+    } finally {
+      setLanguage("en");
+    }
   });
 
   it("adds, renames, switches, and removes players", async () => {

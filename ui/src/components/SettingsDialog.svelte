@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick, untrack } from "svelte";
+  import { api } from "../lib/api";
   import type { IdleAction, Settings } from "../lib/bindings";
   import { formatNumber } from "../lib/format";
   import { game } from "../lib/game.svelte";
@@ -115,6 +116,14 @@
     draft.language = code;
     await game.updateSettings($state.snapshot(draft));
     if (resolveLanguage(code) !== language()) location.reload();
+  }
+
+  async function openTranslationsIssue() {
+    try {
+      await api.openTranslationsIssue();
+    } catch (error) {
+      console.warn("could not open the translations issue", error);
+    }
   }
 
   /** The name renames the active player when the field is left, not on every keystroke. */
@@ -290,6 +299,14 @@
                 {/each}
               </select>
             </div>
+            {#if language() !== "en"}
+              <p class="translation-note">
+                {t("settings.translationNote")}
+                <button class="link" onclick={openTranslationsIssue}>
+                  {t("settings.translationHelp")}
+                </button>
+              </p>
+            {/if}
           </div>
 
           <h4 class="setting-heading">{t("settings.rules")}</h4>
@@ -521,5 +538,25 @@
   .setting-row input[type="text"] {
     width: 200px;
     flex: none;
+  }
+
+  .translation-note {
+    margin: 4px 0 0;
+    color: var(--text-dim);
+    font-size: var(--font-caption);
+  }
+
+  /* The issue opens in the browser, so the button reads as a link. */
+  .translation-note button.link {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .translation-note button.link:hover:not(:disabled) {
+    background: none;
+    color: var(--accent-hover);
   }
 </style>

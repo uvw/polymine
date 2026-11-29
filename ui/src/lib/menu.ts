@@ -54,12 +54,34 @@ export const TILINGS: readonly TilingId[] = [
   "squareTriangleHexagon",
 ];
 
+/** The predefined macOS menu items Polymine labels itself. */
+type MacItem =
+  | "Services"
+  | "Hide"
+  | "HideOthers"
+  | "ShowAll"
+  | "Quit"
+  | "Undo"
+  | "Redo"
+  | "Cut"
+  | "Copy"
+  | "Paste"
+  | "SelectAll"
+  | "Minimize"
+  | "Maximize"
+  | "Fullscreen"
+  | "BringAllToFront";
+
 type Predefined = Parameters<typeof PredefinedMenuItem.new>[0] extends { item: infer I } | undefined
   ? I
   : never;
 
 export async function installMacMenu(actions: MenuActions): Promise<(state: MenuState) => void> {
-  const predefined = (item: Predefined) => PredefinedMenuItem.new({ item });
+  // muda labels these in English, so each takes its text from en.json.
+  const predefined = (item: Predefined) =>
+    PredefinedMenuItem.new(
+      item === "Separator" ? { item } : { item, text: t(`menu.mac.${item as MacItem}`) },
+    );
   const item = (text: string, action: () => void, accelerator?: string) =>
     MenuItem.new({ text, action, ...(accelerator ? { accelerator } : {}) });
   const check = (text: string, action: () => void, accelerator?: string) =>
