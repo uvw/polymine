@@ -57,10 +57,13 @@
 
   /** Where the flyout opens, from the trigger's place in the window. */
   let place = $state({ top: 0, left: 0, right: 0 });
+  /** Whether the flyout lines up with the trigger's left edge: its start edge, or its end in a right-to-left language. */
+  let onLeft = $state(true);
 
   function show(focus: "first" | "last" | "none" = "none") {
     const rect = trigger.getBoundingClientRect();
     place = { top: rect.bottom + 4, left: rect.left, right: window.innerWidth - rect.right };
+    onLeft = (align === "start") === (document.documentElement.dir !== "rtl");
     open = true;
     if (focus === "none") return;
     queueMicrotask(() => {
@@ -196,8 +199,8 @@
       class="flyout"
       popover="manual"
       style:top="{place.top}px"
-      style:left={align === "start" ? `${place.left}px` : undefined}
-      style:right={align === "end" ? `${place.right}px` : undefined}
+      style:left={onLeft ? `${place.left}px` : undefined}
+      style:right={onLeft ? undefined : `${place.right}px`}
       role="menu"
       aria-label={label}
       tabindex="-1"
@@ -300,7 +303,7 @@
     border: none;
     border-radius: var(--radius);
     color: var(--text);
-    text-align: left;
+    text-align: start;
   }
 
   .flyout button:hover,

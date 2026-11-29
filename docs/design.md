@@ -715,6 +715,15 @@ sentence names, and the English message. `errorText()` in `ui/src/lib/errors.ts`
 turns the code into a sentence from `error.code.<code>` and logs the English.
 The Rust messages stay English, since only the log and `polymine-cli` show them.
 
+A right-to-left language, such as Arabic, Hebrew, or Persian, mirrors the
+window's content. The CSS places anything horizontal with logical properties,
+such as `margin-inline-start`, and `--inline-sign` in `ui/src/app.css` flips a
+move toward the end, as the Switch knob's. Windows mirrors its caption buttons
+in those languages too, so Polymine's own buttons move to the left with the
+toolbar. macOS keeps its traffic lights on the left, and their space follows
+them. The board stays as it is, since it's geometry, not text. On a keyboard
+layout without Latin letters, the shortcuts read the physical key.
+
 Strings already on screen don't switch, so `main.ts` sets the language before
 the app mounts, and changing it reloads the window. Tests keep literal text out
 of components and every key the code asks for in `en.json`. They also check that

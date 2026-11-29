@@ -8,6 +8,9 @@
 :root {
   color-scheme: light dark;
 
+  /* 1 left to right, -1 right to left: the sign of a move toward inline-end. */
+  --inline-sign: 1;
+
   --text: light-dark(#1a1a1a, #ffffff);
   --text-dim: light-dark(#5c5c5c, #c5c5c5);
   --text-disabled: light-dark(rgba(0, 0, 0, 0.36), rgba(255, 255, 255, 0.36));
@@ -374,4 +377,8 @@ input[type="range"]::-webkit-slider-thumb {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
+}
+
+:root[dir="rtl"] {
+  --inline-sign: -1;
 }
