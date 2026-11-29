@@ -265,7 +265,13 @@
 <style>
   .toolbar {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    /*
+     * Equal sides keep the center on the window's center while they fit. In a
+     * narrow window the end column keeps room for its buttons and the start
+     * column gives way, its picker text ending in an ellipsis, so the buttons
+     * never slide over the timer.
+     */
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
     align-items: center;
     gap: 12px;
     height: var(--toolbar-height);
