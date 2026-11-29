@@ -44,4 +44,5 @@ export const api = {
   installUpdate: commands.installUpdate,
   openReleaseNotes: commands.openReleaseNotes,
   openRepository: commands.openRepository,
+  openTranslationsIssue: commands.openTranslationsIssue,
 };

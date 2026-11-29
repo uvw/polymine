@@ -725,6 +725,13 @@ toolbar. macOS keeps its traffic lights on the left, and their space follows
 them. The board stays as it is, since it's geometry, not text. On a keyboard
 layout without Latin letters, the shortcuts read the physical key.
 
+Outside the window, the Windows installer offers the same languages, with a
+picker that starts on the system's. Tauri has no installer strings of its own
+for Indonesian and Polish, so `src-tauri/windows` holds them. The macOS bundle
+lists the languages in `CFBundleLocalizations`, and the app menu's standard
+items take their labels from `en.json`. In a translated language, Settings says
+the translation hasn't been reviewed and links to issue #7 for corrections.
+
 Strings already on screen don't switch, so `main.ts` sets the language before
 the app mounts, and changing it reloads the window. Tests keep literal text out
 of components and every key the code asks for in `en.json`. They also check that

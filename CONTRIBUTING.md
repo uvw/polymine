@@ -243,6 +243,26 @@ changelog of anything that changes behavior before merging.
    `skills/polymine-cli/SKILL.md` front matter, and add a row to the tiling
    table in `docs/design.md`.
 
+## Adding a language
+
+1. Copy `ui/src/lib/i18n/en.json` to `<code>.json` beside it, named by its BCP
+   47 code, such as `nl` or `pt-PT`, and translate every value. Keep each
+   `{placeholder}` as it is. Set `language.name` to the language's name for
+   itself.
+2. Give each counting string the plural forms the language uses:
+   `new Intl.PluralRules("<code>").resolvedOptions().pluralCategories` lists
+   them, and the tests name any that's missing.
+3. Run `npm test`. The i18n tests check that the file has every English string,
+   the same placeholders, and every plural form.
+4. Add the language to `nsis.languages` in `src-tauri/tauri.windows.conf.json`
+   under its NSIS name. If Tauri has no strings of its own for it, add a file
+   beside `src-tauri/windows/Indonesian.nsh` and list it in
+   `customLanguageFiles`.
+5. Add the code to `CFBundleLocalizations` in `src-tauri/Info.plist`.
+6. Look at the window in the language, including a right-to-left check when its
+   script runs that way: Settings, a dialog, the toolbar at its narrowest, and
+   the board.
+
 ## Adding a theme
 
 A theme is a folder. [How theming works](docs/themes/how-theming-works.md)

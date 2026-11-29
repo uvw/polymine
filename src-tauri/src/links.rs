@@ -10,6 +10,18 @@ use crate::guard;
 /// The project's home on GitHub, from the workspace's `Cargo.toml`.
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 
+/// The issue that collects corrections to the translations.
+pub const TRANSLATIONS_ISSUE: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/7");
+
+/// Opens the issue for translation corrections in the browser.
+#[tauri::command]
+#[specta::specta]
+pub fn open_translations_issue() -> Result<(), AppError> {
+    guard::command("open_translations_issue", || {
+        open_url(TRANSLATIONS_ISSUE).map_err(AppError::OpenLink)
+    })
+}
+
 /// Opens the project's repository in the browser.
 #[tauri::command]
 #[specta::specta]
@@ -45,5 +57,9 @@ mod tests {
     #[test]
     fn the_repository_is_the_projects_github_page() {
         assert_eq!(REPOSITORY, "https://github.com/uvw/polymine");
+        assert_eq!(
+            TRANSLATIONS_ISSUE,
+            "https://github.com/uvw/polymine/issues/7"
+        );
     }
 }
