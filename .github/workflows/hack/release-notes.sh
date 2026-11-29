@@ -194,6 +194,15 @@ write() {
   fi
 }
 
+# prose prints FILE with fenced code blocks and inline code spans blanked, line
+# for line. Code never renders as a link, so naming `data:` or www. there is
+# fine, while the same words in prose are refused.
+prose() {
+  awk '/^ ? ? ?(```|~~~)/ { fence = !fence; print ""; next }
+       fence { print ""; next }
+       { gsub(/`[^`]*`/, ""); print }' "$1"
+}
+
 verify() {
   local file=${1:?usage: release-notes.sh verify FILE} size target
   [[ -f $file && ! -L $file ]] || die "$file is not a regular file"
@@ -206,7 +215,7 @@ verify() {
   ! LC_ALL=C grep -nE '^(#[[:space:]]|#$|=+[[:space:]]*$)' "$file" || die "$file has a title heading"
   ! LC_ALL=C grep -nF '![' "$file" || die "$file has an image"
   ! LC_ALL=C grep -nE '(^|[^A-Za-z0-9_.`/-])@[A-Za-z0-9]' "$file" || die "$file mentions someone"
-  ! LC_ALL=C grep -niE 'www\.|(javascript|vbscript|data|file|mailto):' "$file" || die "$file has a web address"
+  ! prose "$file" | LC_ALL=C grep -niE 'www\.|(javascript|vbscript|data|file|mailto):' || die "$file has a web address"
   # Every URL and link target leads into this repository.
   while IFS= read -r target; do
     [[ $target == "https://github.com/$repo/"* ]] || die "$file links outside $repo: $target"
@@ -352,6 +361,8 @@ NOTES
     'an outside bare URL:See https://example.com.' \
     'a reference link:[x]: https://example.com' \
     'a web address:See www.example.com.' \
+    'a data URL:Open data:text/html,hi in a browser.' \
+    'a script URL beside code:`code` then javascript:alert(1)' \
     'a mention:Thanks to @someone.' \
     'a control character:'$'\x1b''[31mred' \
     'Markdown that fails markdownlint:- **New:** x'$'\n''* **Fixed:** y'; do
@@ -363,6 +374,17 @@ NOTES
   printf '%s\n\nSee [the guide](https://github.com/%s/blob/main/docs/CLI.md) and #78.\n' "$(<"$notes")" "$repo" >"$tmp/ok.md"
   verify "$tmp/ok.md"
   echo "ok   verify passes a link into $repo"
+  cat >"$tmp/code.md" <<'NOTES'
+## TL;DR
+
+- **Fixed:** Glyphs that use `url()`, `@import`, or `data:` URLs are refused.
+
+```text
+www.example.com and file:notes.md
+```
+NOTES
+  verify "$tmp/code.md"
+  echo "ok   verify passes schemes and web addresses inside code"
 
   body "$notes" "$notes_dir/testdata/release-body.txt" >"$tmp/body.md"
   [[ $(grep -c '^## All changes$' "$tmp/body.md") == 1 ]] || die "test: body has no single All changes heading"
