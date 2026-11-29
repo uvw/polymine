@@ -118,10 +118,10 @@
           {@const isNew =
             highlight?.tiling === tiling && highlight.level === level && highlight.rank === i + 1}
           <tr class:gold={i === 0} class:new={isNew} aria-current={isNew ? "true" : undefined}>
-            <td class="num">{i + 1}</td>
+            <td class="num">{formatNumber(i + 1)}</td>
             <td>{entry.player}</td>
             <td class="num">{formatDuration(entry.durationMs)}</td>
-            <td class="num">{entry.clicks}</td>
+            <td class="num">{formatNumber(entry.clicks)}</td>
             <td class="num">{formatDate(entry.finishedAt)}</td>
           </tr>
         {/each}
@@ -145,8 +145,8 @@
         {#each view.players as row (row.player)}
           <tr>
             <td>{row.player}</td>
-            <td class="num">{row.games}</td>
-            <td class="num">{row.wins}</td>
+            <td class="num">{formatNumber(row.games)}</td>
+            <td class="num">{formatNumber(row.wins)}</td>
             <td class="num">{formatPercent((row.wins * 100) / Math.max(1, row.games))}</td>
             <td class="num">{formatPercent(row.avgOpenedPercent)}</td>
             <!-- Time and clicks average over wins only. -->

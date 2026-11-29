@@ -23,7 +23,7 @@
   const problemText = $derived.by(() => {
     switch (problem) {
       case "long":
-        return t("saves.nameLong", { max: MAX_SAVE_NAME });
+        return t("saves.nameLong", { count: MAX_SAVE_NAME });
       case "chars":
         return t("saves.nameChars");
       case "reserved":
@@ -84,7 +84,7 @@
 
   function level(save: SaveInfo): string {
     return save.level === "custom"
-      ? t("saves.custom", { cols: save.cols, rows: save.rows, mines: save.mines })
+      ? t("saves.custom", { cols: save.cols, rows: save.rows, count: save.mines })
       : t(`level.${save.level}`);
   }
 </script>
@@ -140,7 +140,9 @@
           {/if}
           <span class="text">
             <strong>{save.name}</strong>
-            <span class="meta">{t(`tiling.${save.tiling}`)} · {level(save)}</span>
+            <span class="meta">
+              {t("format.pair", { first: t(`tiling.${save.tiling}`), second: level(save) })}
+            </span>
             <span class="meta">
               {t("saves.details", {
                 time: formatDuration(save.elapsedMs),

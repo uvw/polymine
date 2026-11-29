@@ -39,7 +39,7 @@
       <h3>{t("app.title")}</h3>
       {#if version}<p class="dim">{t("about.version", { version })}</p>{/if}
       <p>{t("about.body")}</p>
-      <p class="dim">{t("about.inspired")} {t("about.license")}</p>
+      <p class="dim">{t("about.credits")}</p>
       <p><button class="link" onclick={openRepository}>{t("about.repository")}</button></p>
     </div>
   </div>

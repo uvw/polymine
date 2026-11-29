@@ -3,6 +3,7 @@
   import { fade } from "svelte/transition";
   import { hasShell } from "../lib/api";
   import { BoardView } from "../lib/board/BoardView";
+  import { formatNumber } from "../lib/format";
   import type { Direction } from "../lib/board/navigation";
   import { game } from "../lib/game.svelte";
   import { t } from "../lib/i18n";
@@ -174,7 +175,9 @@
           style:--chip={cssColor(entry.color)}
           style:color={ink(entry.ring ? board.open : entry.color)}
         >
-          {entry.from === entry.to ? entry.from : `${entry.from}–${entry.to}`}
+          {entry.from === entry.to
+            ? formatNumber(entry.from)
+            : `${formatNumber(entry.from)}–${formatNumber(entry.to)}`}
         </span>
       {/each}
     </div>

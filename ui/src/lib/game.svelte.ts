@@ -567,7 +567,12 @@ export class GameStore {
 
   /** Shows a failed backend call to the player for a few seconds. */
   reportError(error: unknown): void {
-    this.error = t("error.generic", { message: String(error) });
+    this.showError(t("error.generic", { message: String(error) }));
+  }
+
+  /** Shows `text`, already a whole sentence, for a few seconds. */
+  private showError(text: string): void {
+    this.error = text;
     clearTimeout(this.errorTimer);
     this.errorTimer = setTimeout(() => (this.error = null), ERROR_MS);
   }
@@ -582,7 +587,7 @@ export class GameStore {
       .catch((error: unknown) => {
         if (error instanceof CallTimeout) {
           console.error(error.message);
-          this.reportError(t("error.noAnswer", { seconds: CALL_TIMEOUT_MS / 1000 }));
+          this.showError(t("error.noAnswer", { count: CALL_TIMEOUT_MS / 1000 }));
         } else {
           this.reportError(error);
         }
@@ -609,7 +614,7 @@ function withTimeout<T>(call: Promise<T>, ms: number): Promise<T> {
 
 function describeSuggestion(s: Suggestion): string {
   if (!s.certain) {
-    const percent = `${Math.round(s.mineProbability * 100)}%`;
+    const percent = formatPercent(s.mineProbability * 100);
     return t(s.exact ? "hint.guess" : "hint.guessEstimate", { percent });
   }
   switch (s.action) {

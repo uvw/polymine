@@ -80,7 +80,7 @@
         aria-describedby={minesOk ? undefined : "mines-error"}
       />
       {#if !minesOk}
-        <small id="mines-error">{t("custom.minesInvalid", { maxMines })}</small>
+        <small id="mines-error">{t("custom.minesInvalid", { count: maxMines })}</small>
       {/if}
     </label>
   </form>
