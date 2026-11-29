@@ -15,8 +15,13 @@ export default defineConfig({
   markdown: {
     processor: satteri({ mdastPlugins: [docsForSite] }),
   },
-  // The published Markdown lives in the repository, outside the project root.
-  vite: { server: { fs: { allow: [".."] } } },
+  vite: {
+    // The published Markdown lives in the repository, outside the project root.
+    server: { fs: { allow: [".."] } },
+    // Every file uses the site's tsconfig. Otherwise a repository file outside site/ gets the app's,
+    // which extends a package only the app installs.
+    tsconfig: "tsconfig.json",
+  },
   integrations: [
     starlight({
       title: "Polymine",
