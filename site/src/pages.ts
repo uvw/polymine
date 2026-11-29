@@ -31,16 +31,6 @@ export const version: string =
   process.env.POLYMINE_RELEASE_VERSION ||
   JSON.parse(readRepoFile(".github/release-please-manifest.json"))["."];
 
-/** A number docs/design.md states once, such as the tiling count. */
-function designCount(pattern: RegExp, what: string): number {
-  const match = readRepoFile("docs/design.md").match(pattern);
-  if (!match) throw new Error(`docs/design.md no longer states the ${what}`);
-  return Number(match[1]);
-}
-
-export const tilingCount = designCount(/Polymine has (\d+) tilings/, "tiling count");
-export const themeCount = designCount(/Polymine has (\d+) built-in themes/, "built-in theme count");
-
 export interface DocPage {
   /** The page's path under the base, without slashes. */
   slug: string;
