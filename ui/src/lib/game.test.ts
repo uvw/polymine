@@ -411,9 +411,7 @@ describe("playing", () => {
     expect(api.secondary).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(1);
     expect(await stuck).toBeUndefined();
-    expect(store.error).toBe(
-      "Something went wrong: Polymine stopped waiting after 60 seconds without an answer.",
-    );
+    expect(store.error).toBe("Polymine stopped waiting after 60 seconds without an answer.");
     expect(logged).toHaveBeenCalledWith(expect.stringContaining("unanswered"));
     await next;
     expect(api.secondary).toHaveBeenCalledWith(1);
