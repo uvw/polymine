@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Polymine architecture</title>
+    <title>Polymine design</title>
     <link rel="icon" href="data:," />
     <meta
       name="description"
@@ -633,7 +633,7 @@
   <body>
     <header class="bar">
       <div>
-        <h1>Polymine architecture</h1>
+        <h1>Polymine design</h1>
         <div class="sub">
           click a box or a flow · see
           <a href="https://github.com/uvw/polymine/blob/main/docs/design.md">docs/design.md</a>
@@ -672,7 +672,7 @@
         id="svg"
         tabindex="0"
         role="group"
-        aria-label="Architecture diagram. Tab moves between boxes, Enter opens one, arrow keys pan, plus and minus zoom."
+        aria-label="Design diagram. Tab moves between boxes, Enter opens one, arrow keys pan, plus and minus zoom."
       >
         <defs>
           <marker
@@ -2247,13 +2247,13 @@
         "w-site": {
           t: "Website",
           m: "site · Astro Starlight",
-          owns: "The player docs as site pages, a landing page, feature pages, and this overview at /architecture/. Built to static files.",
+          owns: "The player docs as site pages, a landing page, feature pages, and this diagram at /design/. Built to static files.",
           files: [
             "site/src/pages.ts",
             "site/src/features.ts",
             "site/src/content.config.ts",
             "site/src/pages/index.astro",
-            "site/src/pages/architecture/index.html.ts",
+            "site/src/pages/design/index.html.ts",
           ],
           rules: [
             "pages.ts lists the repository files the site publishes; relative links between them become site pages or GitHub links.",
@@ -2583,7 +2583,7 @@
           steps: [
             "The site_data example writes the engine's tilings, levels, and pictures into site/src/generated, and CI checks the committed copy.",
             "A push to main that touches the site or a published doc runs pages.yml, and so does the release workflow once a release is published.",
-            "Astro builds the player docs, the feature pages, and this overview into static files, naming the latest published version.",
+            "Astro builds the player docs, the feature pages, and this diagram into static files, naming the latest published version.",
             "The workflow replaces the gh-pages tree with the build, and GitHub Pages serves it.",
           ],
         },
