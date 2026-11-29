@@ -313,6 +313,13 @@
     justify-content: flex-end;
   }
 
+  /* Lets the picker shrink with its column, so its text ellipsizes. */
+  .start > :global(.menu-button),
+  .start > :global(.menu-button > button) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .picker-text {
     white-space: nowrap;
     overflow: hidden;
