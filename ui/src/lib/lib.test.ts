@@ -136,6 +136,13 @@ describe("installMacMenu", () => {
     expect(predefined).toEqual(
       expect.arrayContaining(["Copy", "Paste", "SelectAll", "Quit", "Minimize"]),
     );
+    const labelOf = (item: string) =>
+      menuItems.find((i) => i.kind === "predefined" && i.options.item === item)?.options.text;
+    expect([labelOf("Quit"), labelOf("Maximize"), labelOf("Separator")]).toEqual([
+      "Quit Polymine",
+      "Zoom",
+      undefined,
+    ]);
     const newGame = menuItems.find((i) => i.options.text === "New game");
     expect(newGame?.options.accelerator).toBe("Cmd+N");
     const shortcutOf = (text: string) =>

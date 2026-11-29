@@ -89,6 +89,8 @@ export const commands = {
 	windowInFront: () => __TAURI_INVOKE<boolean>("window_in_front"),
 	/**  Opens the project's repository in the browser. */
 	openRepository: () => __TAURI_INVOKE<null>("open_repository"),
+	/**  Opens the issue for translation corrections in the browser. */
+	openTranslationsIssue: () => __TAURI_INVOKE<null>("open_translations_issue"),
 	/**
 	 *  Sets the macOS Dock icon to `png`, a square PNG of at most 1024 pixels.
 	 *  A failure is logged and leaves the icon as it was. Other platforms have no

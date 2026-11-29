@@ -21,7 +21,32 @@
     "targets": ["nsis"],
     "windows": {
       "nsis": {
-        "installerHooks": "./windows/hooks.nsh"
+        "installerHooks": "./windows/hooks.nsh",
+        "languages": [
+          "English",
+          "Arabic",
+          "SimpChinese",
+          "TradChinese",
+          "Spanish",
+          "Indonesian",
+          "PortugueseBR",
+          "French",
+          "Japanese",
+          "Russian",
+          "German",
+          "Korean",
+          "Italian",
+          "Polish",
+          "Turkish",
+          "Ukrainian",
+          "Hebrew",
+          "Farsi"
+        ],
+        "customLanguageFiles": {
+          "Indonesian": "./windows/Indonesian.nsh",
+          "Polish": "./windows/Polish.nsh"
+        },
+        "displayLanguageSelector": true
       }
     }
   }

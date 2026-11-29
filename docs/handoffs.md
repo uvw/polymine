@@ -170,6 +170,21 @@ message. If you find a bug, fix it in the same change or leave a new item.
         the startup check, and Check for updates still works.
    - **Added:** 2026-11-22, Windows.
 
+8. **The app's languages in the bundle and the menu.**
+   - **What:** `src-tauri/Info.plist` lists the 18 languages in
+     `CFBundleLocalizations`, for Tauri to merge into the app's own, and
+     `ui/src/lib/menu.ts` labels the predefined menu items (Hide, Quit, Zoom,
+     Bring All to Front, and the rest) from `en.json` instead of muda's English.
+     Neither can be checked on Windows.
+   - **Verify:**
+     1. Build the app, then read `Polymine.app/Contents/Info.plist`: it has
+        `CFBundleLocalizations` with all 18 codes.
+     2. With the language set to German in Settings, the app menu reads "Hide
+        Polymine" in German, and the Edit and Window menus do too.
+     3. With macOS itself in a language Polymine has, its own menu items, such
+        as Services, follow it.
+   - **Added:** 2026-11-28, Windows.
+
 ## Linux only
 
 None yet.
