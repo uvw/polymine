@@ -1,6 +1,7 @@
 import { EXPERIMENTAL_THEMES, loadBuiltIns, RENAMED_BUILT_INS } from "./builtin";
 import { defaultColors, resolveTheme, type ColorLookup, type ThemeEnv } from "./resolve";
 import type { BoardTheme, Theme, ThemeEntry } from "./types";
+import { maybeT } from "../i18n";
 
 /** Development builds list the experiments, and so does a build made with `VITE_EXPERIMENTS=1`. */
 const EXPERIMENTS = import.meta.env.DEV || import.meta.env.VITE_EXPERIMENTS === "1";
@@ -10,6 +11,15 @@ export const BUILT_IN_THEMES: readonly ThemeEntry[] = loadBuiltIns().filter(
 );
 
 export const DEFAULT_THEME_ID = "frost";
+
+/**
+ * A theme's description in the UI language. Built-in themes have theirs in the
+ * locale files; a player's theme shows its header's own words.
+ */
+export function themeDescription(entry: ThemeEntry): string {
+  const translated = entry.builtIn ? maybeT(`theme.${entry.id}.description`) : undefined;
+  return translated ?? entry.sheet.meta.description;
+}
 
 /**
  * The theme with this id, or with the id a renamed built-in theme took, or

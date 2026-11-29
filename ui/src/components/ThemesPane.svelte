@@ -6,7 +6,7 @@
   import { game } from "../lib/game.svelte";
   import { t, type MessageKey } from "../lib/i18n";
   import { editorPlacement, type ThemeGroup } from "../lib/themes/builtin";
-  import { findTheme, themeFor } from "../lib/themes/catalog";
+  import { findTheme, themeDescription, themeFor } from "../lib/themes/catalog";
   import { filterTheme } from "../lib/themes/filter";
   import {
     filterThemes,
@@ -136,7 +136,7 @@
         <Icon name="star" size={16} />
       </button>
     </div>
-    <p class="current-line">{current.sheet.meta.description}</p>
+    <p class="current-line">{themeDescription(current)}</p>
     <p class="current-line">{t("settings.themeAuthor", { author: current.sheet.meta.author })}</p>
   </div>
 
@@ -239,7 +239,7 @@
                 </span>
               {/if}
             </span>
-            <span class="line" id="{idPrefix}-line-{theme.id}">{theme.sheet.meta.description}</span>
+            <span class="line" id="{idPrefix}-line-{theme.id}">{themeDescription(theme)}</span>
           </label>
         </div>
       {/each}

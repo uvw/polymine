@@ -136,6 +136,14 @@ export function pick(
   return table[`${key}_${form}`] ?? table[`${key}_other`];
 }
 
+/**
+ * The UI string for a key the code builds at run time, such as a built-in
+ * theme's description, or `undefined` when `en.json` has no such key.
+ */
+export function maybeT(key: string, params?: MessageParams): string | undefined {
+  return key in en ? t(key as MessageKey, params) : undefined;
+}
+
 /** The `{name}` placeholders in `text`. */
 export function placeholders(text: string): Set<string> {
   return new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1] ?? ""));

@@ -9,7 +9,9 @@ import {
   editorPlacement,
   themeGroup,
 } from "./builtin";
-import { BUILT_IN_THEMES } from "./catalog";
+import en from "../i18n/en.json";
+import { BUILT_IN_THEMES, themeDescription } from "./catalog";
+import { themeEntry } from "./entry";
 
 describe("themeGroup", () => {
   it("names only built-in themes as editor themes", () => {
@@ -63,5 +65,22 @@ describe("the Themes page's cards", () => {
     expect(pane).toMatch(/\.card \{[^}]*content-visibility: auto/);
     expect(pane).toMatch(/\.theme:has\(input:focus-visible\) \{[^}]*outline-offset: -\d/);
     expect(pane).toMatch(/\.theme\.on \{[^}]*box-shadow: inset/);
+  });
+});
+
+describe("built-in theme descriptions", () => {
+  it("have keys in en.json that match each theme's header word for word", () => {
+    for (const entry of BUILT_IN_THEMES) {
+      const key = `theme.${entry.id}.description`;
+      expect(en[key as keyof typeof en], key).toBe(entry.sheet.meta.description);
+    }
+  });
+
+  it("come from the locale files, while a player's theme keeps its header's words", () => {
+    const frost = BUILT_IN_THEMES.find((entry) => entry.id === "frost");
+    expect(frost && themeDescription(frost)).toBe(en["theme.frost.description"]);
+    const css =
+      "/* Name: Dusk\n Author: Ann\n Description: Evening colors\n Version: 1\n Format: 1 */ :root {}";
+    expect(themeDescription(themeEntry("frost", css, false))).toBe("Evening colors");
   });
 });
