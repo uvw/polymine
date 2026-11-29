@@ -17,7 +17,7 @@ Include:
 2. Your operating system and its version.
 3. What an attacker could do, and the steps to show it.
 
-These are in scope:
+Report a problem with any of these:
 
 1. **Theme files.** Polymine treats a theme folder as untrusted input: it never
    adds a theme's CSS to the page, loads its SVG files only as images, and keeps
@@ -26,12 +26,12 @@ These are in scope:
 2. **The CLI's local socket.** Each running instance listens on a named pipe on
    Windows, or a Unix socket on macOS and Linux, that only the user who started
    it may open ([CLI](docs/CLI.md)). Another account reaching it, or claiming
-   its name first, is in scope.
+   its name first, is a vulnerability.
 3. **Network access.** `polymine-cli sync` uses the network over HTTPS to GitHub
    hosts on an allowlist. The app's window makes no requests. The installed app
    itself checks GitHub releases for updates, and installs one only when the
-   player asks and its signature matches the key built into the app. An update
-   that installs without a valid signature is in scope.
+   player asks and its signature matches the key built into the app. Making the
+   app install an update that isn't signed with that key is a vulnerability.
 4. **Saved data.** Settings, history, saves, and the files the CLI reads, when a
    crafted file makes Polymine do more than refuse it.
 5. **The installer,** including the folder it adds to `PATH` on Windows.
