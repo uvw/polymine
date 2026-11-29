@@ -48,6 +48,7 @@ impl Themes {
             list.skipped.push(SkippedTheme {
                 id: skipped.id,
                 reason: skipped.reason,
+                problem: skipped.problem,
             });
         }
         list.themes = listing.themes.into_iter().map(ThemeSummary::from).collect();
@@ -88,12 +89,14 @@ pub struct ThemeSummary {
     pub glyphs: Vec<String>,
 }
 
-/// A theme folder that can't be used, and why, in words for the player.
+/// A theme folder that can't be used: the English reason for the log, and the
+/// problem Settings words in the player's language.
 #[derive(Clone, Debug, Serialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
 pub struct SkippedTheme {
     pub id: String,
     pub reason: String,
+    pub problem: polymine_ipc::themes::ThemeProblem,
 }
 
 /// Every file of one theme.

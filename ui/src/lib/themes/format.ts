@@ -247,13 +247,54 @@ export interface ThemeSheet {
   declarations: ReadonlyMap<string, string>;
 }
 
-/** Why a theme can't be used. The message goes to the log as is. */
+/** What a theme breaks, as Settings words it: `theme.problem.<code>` in en.json. */
+export type ThemeCheckCode =
+  | "cssTooLarge"
+  | "cssBackslash"
+  | "noHeader"
+  | "notOneRule"
+  | "missingHeaderField"
+  | "badFormat"
+  | "newerFormat"
+  | "headerFieldTooLong"
+  | "unknownRelaxation"
+  | "unclosedComment"
+  | "unclosedString"
+  | "notADeclaration"
+  | "notACustomProperty"
+  | "nameTooLong"
+  | "systemAccent"
+  | "tooManyVariables"
+  | "noValue"
+  | "valueTooLong"
+  | "brokenQuote"
+  | "badCharacter"
+  | "forbiddenCall"
+  | "callAfterValue"
+  | "unbalancedParentheses";
+
+/**
+ * Why a theme can't be used: a code and values for the sentence Settings shows,
+ * and the English message, which goes to the log.
+ */
 export class ThemeError extends Error {
   override name = "ThemeError";
+
+  constructor(
+    readonly code: ThemeCheckCode,
+    readonly params: Readonly<Record<string, string | number>>,
+    message: string,
+  ) {
+    super(message);
+  }
 }
 
-const fail = (message: string): never => {
-  throw new ThemeError(message);
+const fail = (
+  code: ThemeCheckCode,
+  params: Readonly<Record<string, string | number>>,
+  message: string,
+): never => {
+  throw new ThemeError(code, params, message);
 };
 
 const HEADER_KEYS = ["name", "author", "description", "version", "format"] as const;
@@ -275,16 +316,20 @@ export function parseThemeCss(css: string, builtIn = false): ThemeSheet {
   // UTF-8 never takes fewer bytes than UTF-16 takes units, so the length alone
   // refuses a long file without encoding it.
   if (css.length > LIMITS.cssBytes || new TextEncoder().encode(css).length > LIMITS.cssBytes) {
-    fail(`theme.css is larger than ${LIMITS.cssBytes} bytes`);
+    fail(
+      "cssTooLarge",
+      { limit: LIMITS.cssBytes },
+      `theme.css is larger than ${LIMITS.cssBytes} bytes`,
+    );
   }
-  if (css.includes("\\")) fail("theme.css may not use backslash escapes");
+  if (css.includes("\\")) fail("cssBackslash", {}, "theme.css may not use backslash escapes");
   const text = css.replace(/^\uFEFF/, "");
   const header = /^\s*\/\*([\s\S]*?)\*\//.exec(text);
-  if (!header) fail("theme.css must start with a header comment");
+  if (!header) fail("noHeader", {}, "theme.css must start with a header comment");
   const { meta, relaxed } = parseHeader(header?.[1] ?? "", builtIn);
   const body = stripComments(text.slice(header?.[0].length ?? 0)).trim();
   const rule = /^:root\s*\{([^{}]*)\}$/.exec(body);
-  if (!rule) fail("theme.css must hold one :root { … } rule and nothing else");
+  if (!rule) fail("notOneRule", {}, "theme.css must hold one :root { … } rule and nothing else");
   return { meta, relaxed, declarations: parseDeclarations(rule?.[1] ?? "") };
 }
 
@@ -296,17 +341,31 @@ function parseHeader(comment: string, builtIn: boolean) {
     if (match) fields.set((match[1] ?? "").toLowerCase(), (match[2] ?? "").trim());
   }
   for (const key of HEADER_KEYS) {
-    if (!fields.get(key)) fail(`the header has no ${key[0]?.toUpperCase()}${key.slice(1)} line`);
+    const field = `${key[0]?.toUpperCase()}${key.slice(1)}`;
+    if (!fields.get(key)) fail("missingHeaderField", { field }, `the header has no ${field} line`);
   }
   const format = Number(fields.get("format"));
-  if (!Number.isInteger(format) || format < 1) fail("the header's Format must be a whole number");
+  if (!Number.isInteger(format) || format < 1) {
+    fail("badFormat", {}, "the header's Format must be a whole number");
+  }
   if (format > FORMAT_VERSION) {
-    fail(`the theme needs format ${format}; this build reads ${FORMAT_VERSION}`);
+    fail(
+      "newerFormat",
+      { format, supported: FORMAT_VERSION },
+      `the theme needs format ${format}; this build reads ${FORMAT_VERSION}`,
+    );
   }
   const text = (key: keyof typeof HEADER_LIMITS) => {
     const value = fields.get(key) ?? "";
     const limit = HEADER_LIMITS[key];
-    if (value.length > limit) fail(`the header's ${key} is longer than ${limit} characters`);
+    if (value.length > limit) {
+      const field = `${key[0]?.toUpperCase()}${key.slice(1)}`;
+      fail(
+        "headerFieldTooLong",
+        { field, count: limit },
+        `the header's ${key} is longer than ${limit} characters`,
+      );
+    }
     return value;
   };
   const relaxed = new Set<Relaxation>();
@@ -314,7 +373,9 @@ function parseHeader(comment: string, builtIn: boolean) {
     for (const item of (fields.get("relaxed") ?? "").split(",")) {
       const name = item.trim();
       if (!name) continue;
-      if (!(RELAXATIONS as readonly string[]).includes(name)) fail(`unknown relaxation ${name}`);
+      if (!(RELAXATIONS as readonly string[]).includes(name)) {
+        fail("unknownRelaxation", { name }, `unknown relaxation ${name}`);
+      }
       relaxed.add(name as Relaxation);
     }
   }
@@ -335,12 +396,12 @@ function stripComments(css: string): string {
     const c = css[i] ?? "";
     if (c === "/" && css[i + 1] === "*") {
       const end = css.indexOf("*/", i + 2);
-      if (end < 0) fail("a comment is never closed");
+      if (end < 0) fail("unclosedComment", {}, "a comment is never closed");
       out += " ";
       i = end + 2;
     } else if (c === '"' || c === "'") {
       const end = css.indexOf(c, i + 1);
-      if (end < 0) fail("a quoted string is never closed");
+      if (end < 0) fail("unclosedString", {}, "a quoted string is never closed");
       out += css.slice(i, end + 1);
       i = end + 1;
     } else {
@@ -357,22 +418,34 @@ function parseDeclarations(block: string): Map<string, string> {
     const declaration = part.trim();
     if (!declaration) continue;
     const colon = declaration.indexOf(":");
-    if (colon < 0) fail(`"${declaration.slice(0, 40)}" is not a declaration`);
+    const shown = declaration.slice(0, 40);
+    if (colon < 0) fail("notADeclaration", { text: shown }, `"${shown}" is not a declaration`);
     const name = declaration.slice(0, colon).trim();
     const value = declaration
       .slice(colon + 1)
       .trim()
       .replace(/\s+/g, " ");
-    if (!VARIABLE_NAME.test(name)) fail(`${name.slice(0, 40)} is not a custom property`);
-    if (name.length > LIMITS.nameLength) fail(`${name.slice(0, 40)}… is too long a name`);
-    if (name === SYSTEM_ACCENT) fail(`${SYSTEM_ACCENT} is set by Polymine, not by themes`);
+    const named = name.slice(0, 40);
+    if (!VARIABLE_NAME.test(name)) {
+      fail("notACustomProperty", { name: named }, `${named} is not a custom property`);
+    }
+    if (name.length > LIMITS.nameLength) {
+      fail("nameTooLong", { name: named }, `${named}… is too long a name`);
+    }
+    if (name === SYSTEM_ACCENT) {
+      fail("systemAccent", { name }, `${SYSTEM_ACCENT} is set by Polymine, not by themes`);
+    }
     checkValue(name, value);
     // A later declaration replaces an earlier one, as in CSS.
     declarations.delete(name);
     declarations.set(name, value);
   }
   if (declarations.size > LIMITS.declarations) {
-    fail(`theme.css sets more than ${LIMITS.declarations} variables`);
+    fail(
+      "tooManyVariables",
+      { count: LIMITS.declarations },
+      `theme.css sets more than ${LIMITS.declarations} variables`,
+    );
   }
   return declarations;
 }
@@ -417,23 +490,31 @@ export function forbiddenCall(value: string): string | null {
 
 /** Rejects values that could load a resource or break out of the declaration. */
 function checkValue(name: string, value: string): void {
-  if (!value) fail(`${name} has no value`);
-  if (value.length > LIMITS.valueLength) fail(`${name} is longer than ${LIMITS.valueLength}`);
+  if (!value) fail("noValue", { name }, `${name} has no value`);
+  if (value.length > LIMITS.valueLength) {
+    fail(
+      "valueTooLong",
+      { name, count: LIMITS.valueLength },
+      `${name} is longer than ${LIMITS.valueLength}`,
+    );
+  }
   const unquoted = value.replace(/"[^"\n]*"|'[^'\n]*'/g, '""');
-  if (/["'\n]/.test(unquoted.replace(/""/g, ""))) fail(`${name} has a broken quoted string`);
-  if (/[@{}<>!]/.test(unquoted)) fail(`${name} uses a character values can't hold`);
+  if (/["'\n]/.test(unquoted.replace(/""/g, ""))) {
+    fail("brokenQuote", { name }, `${name} has a broken quoted string`);
+  }
+  if (/[@{}<>!]/.test(unquoted)) {
+    fail("badCharacter", { name }, `${name} uses a character values can't hold`);
+  }
   const call = forbiddenCall(unquoted);
   if (call !== null) {
-    fail(
-      call
-        ? `${name} calls ${call}(), which themes can't use`
-        : `${name} opens a parenthesis right after another value`,
-    );
+    if (call)
+      fail("forbiddenCall", { name, call }, `${name} calls ${call}(), which themes can't use`);
+    fail("callAfterValue", { name }, `${name} opens a parenthesis right after another value`);
   }
   let depth = 0;
   for (const c of unquoted) {
     depth += c === "(" ? 1 : c === ")" ? -1 : 0;
     if (depth < 0) break;
   }
-  if (depth !== 0) fail(`${name} has unbalanced parentheses`);
+  if (depth !== 0) fail("unbalancedParentheses", { name }, `${name} has unbalanced parentheses`);
 }

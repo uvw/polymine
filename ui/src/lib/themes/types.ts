@@ -1,5 +1,13 @@
 import type { Deficiency } from "./color";
-import type { BoardEffect, GlyphName, Relaxation, ThemeMeta, ThemeSheet } from "./format";
+import type { ThemeErrorCode } from "../bindings";
+import type {
+  BoardEffect,
+  GlyphName,
+  Relaxation,
+  ThemeCheckCode,
+  ThemeMeta,
+  ThemeSheet,
+} from "./format";
 
 /** How open cells show their count. */
 export type NumberStyle = "digits" | "colors";
@@ -158,5 +166,17 @@ export interface Theme {
 /** A player theme that didn't load, and why. */
 export interface SkippedTheme {
   id: string;
+  /** The English reason, for the log. */
   reason: string;
+  /** What Settings words in the player's language. */
+  problem: ThemeProblemView;
+}
+
+/**
+ * Why a player's theme didn't load: a folder problem the shell found, a format
+ * problem the UI's check found, or a name a built-in theme already has.
+ */
+export interface ThemeProblemView {
+  code: ThemeErrorCode | ThemeCheckCode | "builtInName";
+  params: Readonly<Record<string, string | number>>;
 }

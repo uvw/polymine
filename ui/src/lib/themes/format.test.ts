@@ -126,4 +126,25 @@ describe("parseThemeCss", () => {
   it("throws ThemeError, so callers can tell a bad theme from a bug", () => {
     expect(() => parseThemeCss("")).toThrow(ThemeError);
   });
+
+  it("gives each failure a code and the values Settings words it with", () => {
+    const caught = (css: string) => {
+      try {
+        parseThemeCss(css);
+      } catch (error) {
+        if (error instanceof ThemeError) return { code: error.code, params: error.params };
+      }
+      return null;
+    };
+    expect(caught("")).toEqual({ code: "noHeader", params: {} });
+    const header = "/* Name: A\n Author: B\n Description: C\n Version: 1\n Format: 1 */";
+    expect(caught(`${header} :root { --board: url(x) }`)).toEqual({
+      code: "forbiddenCall",
+      params: { name: "--board", call: "url" },
+    });
+    expect(caught(`${header} :root { --board: ; }`)).toEqual({
+      code: "noValue",
+      params: { name: "--board" },
+    });
+  });
 });

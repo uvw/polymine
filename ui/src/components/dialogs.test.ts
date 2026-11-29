@@ -470,7 +470,9 @@ describe("SettingsDialog", () => {
     const css =
       "/* Name: Dusk\n Author: Ann\n Description: Evening colors\n Version: 1\n Format: 1 */ :root {}";
     game.library.user = [themeEntry("dusk", css, false, { preview: "data:image/png;base64,AA==" })];
-    game.library.skipped = [{ id: "bad", reason: "it has no theme.css" }];
+    game.library.skipped = [
+      { id: "bad", reason: "it has no theme.css", problem: { code: "missingCss", params: {} } },
+    ];
     vi.spyOn(game, "updateSettings").mockResolvedValue(undefined);
     const reload = vi.spyOn(game, "reloadThemes").mockResolvedValue(undefined);
     const openFolder = vi.spyOn(game, "openThemesFolder").mockResolvedValue(undefined);
@@ -491,7 +493,7 @@ describe("SettingsDialog", () => {
     await user.click(screen.getByRole("button", { name: "Open themes folder" }));
     expect(openFolder).toHaveBeenCalled();
     expect(screen.getByRole("list", { name: "Themes that didn't load" })).toHaveTextContent(
-      "bad didn't load: it has no theme.css",
+      "bad didn't load: The folder has no theme.css.",
     );
     game.library.user = [];
     game.library.skipped = [];

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { ColorFilter, Settings, ThemeRotation } from "../lib/bindings";
+  import { themeProblemText } from "../lib/errors";
   import { formatNumber } from "../lib/format";
   import { game } from "../lib/game.svelte";
   import { t, type MessageKey } from "../lib/i18n";
@@ -255,7 +256,9 @@
 {#if game.library.skipped.length > 0}
   <ul class="skipped" aria-label={t("settings.skippedThemes")}>
     {#each game.library.skipped as skipped (skipped.id)}
-      <li>{t("settings.themeSkipped", { id: skipped.id, reason: skipped.reason })}</li>
+      <li>
+        {t("settings.themeSkipped", { id: skipped.id, reason: themeProblemText(skipped.problem) })}
+      </li>
     {/each}
   </ul>
 {/if}

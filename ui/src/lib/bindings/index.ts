@@ -452,6 +452,8 @@ export type Point = {
 	y: number,
 };
 
+export type ProblemValue = number | string;
+
 /**  Player options that change how clicks behave. They can change mid-game. */
 export type Rules = {
 	/**
@@ -575,10 +577,14 @@ export type Settings_Serialize = {
 	checkForUpdates: boolean,
 };
 
-/**  A theme folder that can't be used, and why, in words for the player. */
+/**
+ *  A theme folder that can't be used: the English reason for the log, and the
+ *  problem Settings words in the player's language.
+ */
 export type SkippedTheme = {
 	id: string,
 	reason: string,
+	problem: ThemeProblem,
 };
 
 export type StatsView = {
@@ -599,6 +605,8 @@ export type Suggestion = {
 	 */
 	exact: boolean,
 };
+
+export type ThemeErrorCode = "invalidId" | "notFound" | "notAFolder" | "link" | "subfolder" | "notAFile" | "unexpectedFile" | "tooManyFiles" | "tooLarge" | "folderTooLarge" | "missingCss" | "notText" | "notSvg" | "refused" | "outsideReference" | "notPng" | "previewSize" | "changed" | "tooMany" | "unreadable";
 
 /**  Every file of one theme. */
 export type ThemeFiles = ThemeFiles_Serialize;
@@ -641,6 +649,15 @@ export type ThemeList_Serialize = {
 	folder: string | null,
 	themes: ThemeSummary_Serialize[],
 	skipped: SkippedTheme[],
+};
+
+/**
+ *  What the window words a [`ThemeError`] with: a code and the values its
+ *  sentence names.
+ */
+export type ThemeProblem = {
+	code: ThemeErrorCode,
+	params: { [key in string]: ProblemValue },
 };
 
 /**  Which themes a new game may switch to. */
