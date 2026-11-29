@@ -1,0 +1,78 @@
+---
+import { getEntry, render } from "astro:content";
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { en } from "../../features.ts";
+
+const sections = [
+  "Color filter",
+  "Counts shown as colors",
+  "Keys",
+  "Keyboard and screen readers",
+  "Zoom",
+  "Touch",
+  "Reduced motion",
+];
+const keys = await getEntry("readme", "keys");
+if (!keys) throw new Error("The README's Keys section didn't load");
+const { Content: Keys } = await render(keys);
+const filters = ["Deuteranopia", "Protanopia", "Tritanopia"].map((f) => en(`settings.colorFilter${f}`));
+---
+
+<FeaturePage slug="accessibility" sections={sections}>
+  <Section title="Color filter">
+    <p>
+      The {en("settings.colorFilter")} setting on the Themes page shifts the board's colors for
+      color-blind players: {filters.slice(0, -1).join(", ")}, or {filters.at(-1)}. The theme tests check every built-in theme's colors
+      under each filter.
+    </p>
+  </Section>
+
+  <Section title="Counts shown as colors">
+    <p>
+      Pride and Spectrum show counts as colors instead of digits. Counts past 8, which some tilings
+      reach, are rings in the colors of the low counts. A key under the board lists every count the
+      board can reach, and the cell under the pointer or the keyboard focus shows its count as a digit.
+      {en("settings.countKey")} turns the key off for a harder game.
+    </p>
+  </Section>
+
+  <Section title="Keys">
+    <Keys />
+  </Section>
+
+  <Section title="Keyboard and screen readers">
+    <p>
+      Arrow keys or W, A, S, and D move to the neighbor nearest that direction on any tiling, Enter or
+      Space opens, and F flags. The focus ring shows only while you use the keyboard.
+    </p>
+    <p>
+      The board is one widget that screen readers call a minefield, with a label that names its keys.
+      A live region announces the focused cell, hints, and the result. The toolbar's buttons have
+      labels screen readers read, and the window title says {en("window.won")} or {en("window.lost")}
+      after a game.
+    </p>
+  </Section>
+
+  <Section title="Zoom">
+    <p>
+      Plus and minus zoom the cells in and out, star zooms to the largest cells, and slash goes back to
+      the fitted size. The mouse wheel or a trackpad pinch over the board resizes the window, and a board
+      too large for the window scrolls.
+    </p>
+  </Section>
+
+  <Section title="Touch">
+    <p>
+      A tap opens a cell, and holding a finger on it for about half a second flags it. Two fingers
+      spreading or closing zoom.
+    </p>
+  </Section>
+
+  <Section title="Reduced motion">
+    <p>
+      With the system's reduce motion setting on, cells fade in, and the shake, glow, particles,
+      confetti, ripples, hint pulse, and glint are skipped.
+    </p>
+  </Section>
+</FeaturePage>

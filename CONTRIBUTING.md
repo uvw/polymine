@@ -74,6 +74,15 @@ To measure each tiling's complexity rating, using every CPU core:
 cargo run --release -p polymine-core --example complexity -- 400
 ```
 
+To rewrite the tiling data and pictures the website's feature pages read, in
+`site/src/generated`, after changing a tiling, a level, or a complexity rating:
+
+```sh
+cargo run -p polymine-core --example site_data
+```
+
+CI runs it with `--check` and fails when the committed files are out of date.
+
 ## Project layout
 
 | Path                   | Contents                                                                                                                |
@@ -239,7 +248,8 @@ changelog of anything that changes behavior before merging.
    win rate far below similar tilings at low density points to cells no number
    can tell apart.
 5. Rate it: run the `complexity` example and add its rating to
-   `TilingId::complexity`.
+   `TilingId::complexity`. Then run the `site_data` example, which draws the
+   tiling for the website.
 6. Add the `tiling.<id>` string to `en.json` and the id to `TILINGS` in
    `ui/src/lib/menu.ts`.
 7. Add it to `TilingArg` in `crates/polymine-cli/src/cli.rs`; the
@@ -324,7 +334,10 @@ Update a doc in the same change as the code it describes.
    release workflow, and the repository settings they need.
 8. The website publishes the player docs `site/src/pages.ts` lists, so a change
    to one reaches the site when it merges. Write relative links between docs;
-   the site turns them into its own pages or GitHub links.
+   the site turns them into its own pages or GitHub links. The feature pages
+   under `site/src/pages/features` are written for the site alone, and read
+   their numbers and names from the repository: `site/src/features.ts` lists the
+   sources.
 
 Each repeated fact has one home, and other docs link to it instead of copying
 it:

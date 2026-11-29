@@ -1,0 +1,87 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { en } from "../../features.ts";
+import { BASE } from "../../pages.ts";
+
+const sections = [
+  "Hints",
+  "Letting the bot play",
+  "Certain moves and best guesses",
+  "When you're idle",
+  "Bot settings",
+  "Assisted games",
+];
+const quote = (key: string) => `“${en(key)}”`;
+---
+
+<FeaturePage slug="assistant" sections={sections}>
+  <p>
+    The assistant reads the board the way a player can: the open numbers and the total mine count. It
+    never peeks at the mines, and it ignores your flags.
+  </p>
+
+  <Section title="Hints">
+    <p>
+      Press H, or the Hint button in the toolbar, and the assistant marks its next move and says what
+      it is:
+    </p>
+    <ul>
+      <li>{quote("hint.open")}: a cell the numbers prove has no mine.</li>
+      <li>{quote("hint.flag")}: a cell the numbers prove holds one.</li>
+      <li>{quote("hint.unflag")}: a flag on a cell the numbers prove is safe.</li>
+      <li>
+        A best guess, with its mine risk, when no move is certain. The risk is exact, or marked "about"
+        on a board too large to count every layout.
+      </li>
+    </ul>
+  </Section>
+
+  <Section title="Letting the bot play">
+    <p>
+      Press B, or the Bot button, and the assistant plays the game itself, one move at a time. Any click
+      of yours stops it. It first removes any flag it proves wrong, then opens the cells it proves safe,
+      flags the mines it proves, and opens the cell least likely to hold a mine when nothing is certain.
+    </p>
+  </Section>
+
+  <Section title="Certain moves and best guesses">
+    <p>
+      A move the assistant calls certain is always right. It works out every way the remaining mines
+      could lie around the open numbers, so a certainty comes from the rules, never from odds. Tests
+      play complete games on every tiling and check that no certain move is ever wrong.
+    </p>
+    <p>
+      When no move is certain, it picks the cell with the lowest chance of a mine. On a square Beginner
+      board it wins about 96% of games. Harder tilings bring that down, and
+      <a href={`${BASE}features/tilings/#all-tilings`}>Tilings</a> lists its win rate on each.
+    </p>
+  </Section>
+
+  <Section title="When you're idle">
+    <p>
+      The {quote("settings.idle")} setting chooses what happens after you stop playing for a while:
+      {en("settings.idleOff").toLowerCase()}, {en("settings.idleHint").toLowerCase()}, or
+      {en("settings.idleAutoplay").toLowerCase()}. {en("settings.idleSeconds")} sets how long it waits.
+    </p>
+  </Section>
+
+  <Section title="Bot settings">
+    <p>The Bot section of Settings holds:</p>
+    <ul>
+      <li>{en("settings.moveDelay")}: how long the bot waits between moves.</li>
+      <li>
+        {en("settings.stopWhenUncertain")}. When it stops, it says {quote("hint.stopped")}.
+      </li>
+      <li>{en("settings.autostart")}.</li>
+    </ul>
+  </Section>
+
+  <Section title="Assisted games">
+    <p>
+      A game where you took a hint or let the bot play counts as assisted. Assisted games don't count
+      toward <a href={`${BASE}features/statistics/`}>statistics or champions</a>, and neither does a game
+      loaded from a named save.
+    </p>
+  </Section>
+</FeaturePage>

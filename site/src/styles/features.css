@@ -1,0 +1,83 @@
+/* The feature pages. Plain on purpose: a design pass comes later. */
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-cards li {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+}
+
+.feature-cards a {
+  font-weight: 600;
+}
+
+.feature-cards p {
+  margin-top: 0.25rem;
+  color: var(--sl-color-gray-3);
+}
+
+/* The tiling pictures take the page's colors instead of their own. */
+.tiling-picture svg {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  stroke: var(--sl-color-gray-3);
+}
+
+.tiling-picture .cell {
+  fill: var(--sl-color-gray-6);
+}
+
+.tiling-picture .neighbor {
+  fill: var(--sl-color-accent-low);
+}
+
+.tiling-picture .focus {
+  fill: var(--sl-color-accent);
+}
+
+.tiling-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tiling-grid li {
+  margin: 0;
+}
+
+.tiling-grid a {
+  display: grid;
+  gap: 0.25rem;
+  text-decoration: none;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+/* Starlight spaces each element after the first, which would push every dd below its dt. */
+.sl-markdown-content .facts > * {
+  margin: 0;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.board-size {
+  white-space: nowrap;
+}

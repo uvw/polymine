@@ -47,8 +47,6 @@ export interface DocPage {
   /** Replaces the title taken from the file's first heading. */
   title?: string;
   description: string;
-  /** Publishes only these `##` sections of the file, in this order. */
-  sections?: string[];
   /** Markdown shown above the file's own text. */
   intro?: string;
   /** Replaces each VERSION in the file with the released version, as the release workflow does. */
@@ -70,13 +68,6 @@ export const docPages: Record<string, DocPage> = {
     intro: `Get the files from the [latest release](${LATEST_RELEASE}). Polymine ${version} is the current version.`,
     versioned: true,
   },
-  "README.md": {
-    slug: "features",
-    title: "Features",
-    description:
-      "Polymine's tilings, levels, assistant, statistics, themes, color filter, keyboard play, and command line, with every key and where your data lives.",
-    sections: ["Features", "Keys", "Themes", "Command line", "Your data"],
-  },
   "docs/CLI.md": {
     slug: "cli",
     title: "Command line",
@@ -95,6 +86,16 @@ export const docPages: Record<string, DocPage> = {
     releasedOnly: true,
   },
 };
+
+/** The README sections the feature pages show, each with the page that shows it. */
+export const README_SECTIONS: Record<string, string> = {
+  Keys: "accessibility",
+  "Your data": "saves-and-data",
+  "Command line": "command-line",
+};
+
+/** Every file the site renders Markdown from, whole or in sections. */
+export const renderedFiles = [...Object.keys(docPages), "README.md"];
 
 /** The site path of a published file, or undefined for any other file. */
 export function pageUrl(path: string): string | undefined {

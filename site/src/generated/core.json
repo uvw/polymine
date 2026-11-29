@@ -1,0 +1,554 @@
+{
+  "levels": [
+    {
+      "density": 0.13,
+      "id": "beginner"
+    },
+    {
+      "density": 0.16,
+      "id": "amateur"
+    },
+    {
+      "density": 0.19,
+      "id": "professional"
+    },
+    {
+      "density": 0.23,
+      "id": "crazy"
+    }
+  ],
+  "sides": {
+    "max": 200,
+    "min": 3
+  },
+  "tilings": [
+    {
+      "complexity": 1,
+      "id": "square",
+      "neighbors": [
+        8
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 20,
+          "mines": 48,
+          "rows": 15
+        },
+        "beginner": {
+          "cols": 10,
+          "mines": 13,
+          "rows": 10
+        },
+        "crazy": {
+          "cols": 45,
+          "mines": 259,
+          "rows": 25
+        },
+        "professional": {
+          "cols": 30,
+          "mines": 114,
+          "rows": 20
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "offsetSquare",
+      "neighbors": [
+        6
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 20,
+          "mines": 48,
+          "rows": 15
+        },
+        "beginner": {
+          "cols": 10,
+          "mines": 13,
+          "rows": 10
+        },
+        "crazy": {
+          "cols": 45,
+          "mines": 259,
+          "rows": 25
+        },
+        "professional": {
+          "cols": 30,
+          "mines": 114,
+          "rows": 20
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "herringbone",
+      "neighbors": [
+        6
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 20,
+          "mines": 48,
+          "rows": 15
+        },
+        "beginner": {
+          "cols": 10,
+          "mines": 13,
+          "rows": 10
+        },
+        "crazy": {
+          "cols": 45,
+          "mines": 259,
+          "rows": 25
+        },
+        "professional": {
+          "cols": 30,
+          "mines": 114,
+          "rows": 20
+        }
+      }
+    },
+    {
+      "complexity": 3,
+      "id": "pinwheel",
+      "neighbors": [
+        7
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 20,
+          "mines": 48,
+          "rows": 15
+        },
+        "beginner": {
+          "cols": 10,
+          "mines": 13,
+          "rows": 10
+        },
+        "crazy": {
+          "cols": 45,
+          "mines": 259,
+          "rows": 25
+        },
+        "professional": {
+          "cols": 30,
+          "mines": 114,
+          "rows": 20
+        }
+      }
+    },
+    {
+      "complexity": 3,
+      "id": "kite",
+      "neighbors": [
+        9
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 23,
+          "mines": 48,
+          "rows": 13
+        },
+        "beginner": {
+          "cols": 11,
+          "mines": 13,
+          "rows": 9
+        },
+        "crazy": {
+          "cols": 51,
+          "mines": 258,
+          "rows": 22
+        },
+        "professional": {
+          "cols": 33,
+          "mines": 113,
+          "rows": 18
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "trapezoid",
+      "neighbors": [
+        6
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 15,
+          "mines": 48,
+          "rows": 20
+        },
+        "beginner": {
+          "cols": 8,
+          "mines": 14,
+          "rows": 13
+        },
+        "crazy": {
+          "cols": 34,
+          "mines": 258,
+          "rows": 33
+        },
+        "professional": {
+          "cols": 23,
+          "mines": 114,
+          "rows": 26
+        }
+      }
+    },
+    {
+      "complexity": 3,
+      "id": "trapezoidTriangle",
+      "neighbors": [
+        8
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 23,
+          "mines": 48,
+          "rows": 13
+        },
+        "beginner": {
+          "cols": 11,
+          "mines": 13,
+          "rows": 9
+        },
+        "crazy": {
+          "cols": 51,
+          "mines": 258,
+          "rows": 22
+        },
+        "professional": {
+          "cols": 33,
+          "mines": 113,
+          "rows": 18
+        }
+      }
+    },
+    {
+      "complexity": 3,
+      "id": "trapezoidHexagon",
+      "neighbors": [
+        6,
+        10,
+        11
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 27,
+          "mines": 48,
+          "rows": 11
+        },
+        "beginner": {
+          "cols": 13,
+          "mines": 14,
+          "rows": 8
+        },
+        "crazy": {
+          "cols": 59,
+          "mines": 258,
+          "rows": 19
+        },
+        "professional": {
+          "cols": 40,
+          "mines": 114,
+          "rows": 15
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "triangle",
+      "neighbors": [
+        12
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 27,
+          "mines": 48,
+          "rows": 11
+        },
+        "beginner": {
+          "cols": 13,
+          "mines": 14,
+          "rows": 8
+        },
+        "crazy": {
+          "cols": 59,
+          "mines": 258,
+          "rows": 19
+        },
+        "professional": {
+          "cols": 40,
+          "mines": 114,
+          "rows": 15
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "offsetTriangle",
+      "neighbors": [
+        8
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 27,
+          "mines": 48,
+          "rows": 11
+        },
+        "beginner": {
+          "cols": 13,
+          "mines": 14,
+          "rows": 8
+        },
+        "crazy": {
+          "cols": 59,
+          "mines": 258,
+          "rows": 19
+        },
+        "professional": {
+          "cols": 40,
+          "mines": 114,
+          "rows": 15
+        }
+      }
+    },
+    {
+      "complexity": 4,
+      "id": "rightTriangle",
+      "neighbors": [
+        14
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 20,
+          "mines": 48,
+          "rows": 15
+        },
+        "beginner": {
+          "cols": 10,
+          "mines": 13,
+          "rows": 10
+        },
+        "crazy": {
+          "cols": 45,
+          "mines": 259,
+          "rows": 25
+        },
+        "professional": {
+          "cols": 30,
+          "mines": 114,
+          "rows": 20
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "obtuseTriangle",
+      "neighbors": [
+        12
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 27,
+          "mines": 48,
+          "rows": 11
+        },
+        "beginner": {
+          "cols": 13,
+          "mines": 14,
+          "rows": 8
+        },
+        "crazy": {
+          "cols": 59,
+          "mines": 258,
+          "rows": 19
+        },
+        "professional": {
+          "cols": 40,
+          "mines": 114,
+          "rows": 15
+        }
+      }
+    },
+    {
+      "complexity": 2,
+      "id": "cairo",
+      "neighbors": [
+        7
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 27,
+          "mines": 48,
+          "rows": 11
+        },
+        "beginner": {
+          "cols": 14,
+          "mines": 13,
+          "rows": 7
+        },
+        "crazy": {
+          "cols": 63,
+          "mines": 261,
+          "rows": 18
+        },
+        "professional": {
+          "cols": 43,
+          "mines": 114,
+          "rows": 14
+        }
+      }
+    },
+    {
+      "complexity": 3,
+      "id": "floret",
+      "neighbors": [
+        8
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 23,
+          "mines": 48,
+          "rows": 13
+        },
+        "beginner": {
+          "cols": 11,
+          "mines": 13,
+          "rows": 9
+        },
+        "crazy": {
+          "cols": 51,
+          "mines": 258,
+          "rows": 22
+        },
+        "professional": {
+          "cols": 33,
+          "mines": 113,
+          "rows": 18
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "hexagon",
+      "neighbors": [
+        6
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 19,
+          "mines": 49,
+          "rows": 16
+        },
+        "beginner": {
+          "cols": 9,
+          "mines": 13,
+          "rows": 11
+        },
+        "crazy": {
+          "cols": 42,
+          "mines": 261,
+          "rows": 27
+        },
+        "professional": {
+          "cols": 29,
+          "mines": 116,
+          "rows": 21
+        }
+      }
+    },
+    {
+      "complexity": 1,
+      "id": "snubSquare",
+      "neighbors": [
+        9,
+        12
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 17,
+          "mines": 49,
+          "rows": 18
+        },
+        "beginner": {
+          "cols": 8,
+          "mines": 12,
+          "rows": 12
+        },
+        "crazy": {
+          "cols": 36,
+          "mines": 257,
+          "rows": 31
+        },
+        "professional": {
+          "cols": 25,
+          "mines": 114,
+          "rows": 24
+        }
+      }
+    },
+    {
+      "complexity": 2,
+      "id": "squareTriangle",
+      "neighbors": [
+        9,
+        12
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 30,
+          "mines": 48,
+          "rows": 10
+        },
+        "beginner": {
+          "cols": 17,
+          "mines": 13,
+          "rows": 6
+        },
+        "crazy": {
+          "cols": 70,
+          "mines": 258,
+          "rows": 16
+        },
+        "professional": {
+          "cols": 46,
+          "mines": 114,
+          "rows": 13
+        }
+      }
+    },
+    {
+      "complexity": 5,
+      "id": "squareTriangleHexagon",
+      "neighbors": [
+        6,
+        8,
+        12
+      ],
+      "presets": {
+        "amateur": {
+          "cols": 23,
+          "mines": 48,
+          "rows": 13
+        },
+        "beginner": {
+          "cols": 11,
+          "mines": 13,
+          "rows": 9
+        },
+        "crazy": {
+          "cols": 51,
+          "mines": 258,
+          "rows": 22
+        },
+        "professional": {
+          "cols": 33,
+          "mines": 113,
+          "rows": 18
+        }
+      }
+    }
+  ]
+}
