@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.3.0](https://github.com/uvw/polymine/compare/v0.2.0...v0.3.0) (2026-11-29)
+
+
+### Features
+
+* **app:** install and label the app in every language it speaks ([#53](https://github.com/uvw/polymine/issues/53)) ([3f3c641](https://github.com/uvw/polymine/commit/3f3c6410d2f8ba5227a19a4ec756e298fd5ee5af))
+* **ui:** mirror the window for right-to-left languages ([#50](https://github.com/uvw/polymine/issues/50)) ([427e055](https://github.com/uvw/polymine/commit/427e0550148c934dc5141f0c6a4a8e8a9cd987d4))
+* **ui:** plural forms, localized numbers, and whole sentences for translation ([#46](https://github.com/uvw/polymine/issues/46)) ([958c9f8](https://github.com/uvw/polymine/commit/958c9f80f1e1a5028efd7e9c717719ecf5affe20))
+* **ui:** translate polymine into 17 languages ([#54](https://github.com/uvw/polymine/issues/54)) ([82d9de4](https://github.com/uvw/polymine/commit/82d9de42e0c5578e731e2a9363f0468c5f166d13))
+
+
+### Bug fixes
+
+* **app:** send errors to the UI as codes it words in the player's language ([#48](https://github.com/uvw/polymine/issues/48)) ([6b76bdf](https://github.com/uvw/polymine/commit/6b76bdfbbc8b0d97b0e19710b8b6638b2ea99daf))
+* **deps:** bump tauri from 2.12.6 to 2.12.7 in the tauri group across 1 directory ([#57](https://github.com/uvw/polymine/issues/57)) ([feeb265](https://github.com/uvw/polymine/commit/feeb2654b6a6ada4089c055e0984e6375381ccde))
+* **deps:** bump the cargo group across 1 directory with 2 updates ([#59](https://github.com/uvw/polymine/issues/59)) ([abac84d](https://github.com/uvw/polymine/commit/abac84de9ad81957cffc84be7dd70e9556d1904a))
+* **themes:** word the reasons a theme didn't load in the player's language ([#49](https://github.com/uvw/polymine/issues/49)) ([172f32a](https://github.com/uvw/polymine/commit/172f32a86ada15dca77cc36be80f94b3f691c80a))
+* **ui:** keep the toolbar's buttons off the timer in a narrow window ([#56](https://github.com/uvw/polymine/issues/56)) ([6de8216](https://github.com/uvw/polymine/commit/6de82167738d35508b8d6c10c4acc6de302a6945))
+* **ui:** make room for longer translated text ([#51](https://github.com/uvw/polymine/issues/51)) ([380acfc](https://github.com/uvw/polymine/commit/380acfcb36dcd3ab6e47203bf9e82f1c583127a7))
+
 ## [0.2.0](https://github.com/uvw/polymine/compare/v0.1.1...v0.2.0) (2026-11-24)
 
 ### Features
