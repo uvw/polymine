@@ -3946,7 +3946,7 @@ Used by:
 - tauri-runtime-wry 2.12.5: https://crates.io/crates/tauri-runtime-wry/2.12.5
 - tauri-runtime 2.12.4: https://crates.io/crates/tauri-runtime/2.12.4
 - tauri-utils 2.10.4: https://crates.io/crates/tauri-utils/2.10.4
-- tauri 2.12.6: https://crates.io/crates/tauri/2.12.6
+- tauri 2.12.7: https://crates.io/crates/tauri/2.12.7
 
 MIT License
 
