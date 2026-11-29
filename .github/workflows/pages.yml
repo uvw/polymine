@@ -3,7 +3,9 @@ name: Pages
 # Builds the website from site/ and the repository files it publishes, and
 # pushes the output to the gh-pages branch, which GitHub Pages serves ("Deploy
 # from a branch: gh-pages"). Nobody edits gh-pages by hand: each run replaces
-# its whole tree.
+# its whole tree. The Release workflow calls this once a release is published,
+# and the site names the latest published release, so it never names a version
+# whose files aren't up yet.
 on:
   push:
     branches: [main]
@@ -17,8 +19,8 @@ on:
       - "docs/media/**"
       - "docs/themes/creating-a-theme.md"
       - ".github/release-body.md"
-      - ".github/release-please-manifest.json"
       - ".github/workflows/pages.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}
@@ -35,16 +37,35 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
+      # Always main, so a release that took a while to build doesn't publish
+      # docs older than the ones already on the site.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
+      - id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Find the latest published release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+            { echo "::error::The latest release's tag isn't a version: $tag"; exit 1; }
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
       # No npm cache: the publish job pushes what this job builds.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
       - run: npm ci --prefix site
       - run: npm run build --prefix site
+        env:
+          POLYMINE_RELEASE_VERSION: ${{ steps.release.outputs.version }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -71,6 +92,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SITE: ${{ runner.temp }}/site
+          SHA: ${{ needs.build.outputs.sha }}
           REMOTE: https://github.com/${{ github.repository }}.git
         run: |
           set -euo pipefail
@@ -96,5 +118,5 @@ jobs:
             echo "The site hasn't changed."
             exit 0
           fi
-          git commit -q -m "Publish the site from ${GITHUB_SHA}"
+          git commit -q -m "Publish the site from ${SHA}"
           git push -q origin HEAD:gh-pages

@@ -19,6 +19,11 @@ function sectionsOf(source: string): Map<string, string> {
 function pageSource(path: string, page: DocPage): string {
   let source = readRepoFile(path);
   if (page.versioned) source = source.replaceAll("VERSION", version);
+  if (page.releasedOnly) {
+    const released = source.indexOf(`\n## [${version}]`);
+    if (released === -1) throw new Error(`${path} has no entry for ${version}`);
+    source = source.slice(0, source.indexOf("\n## ")) + source.slice(released);
+  }
   if (page.sections) {
     const sections = sectionsOf(source);
     source = page.sections

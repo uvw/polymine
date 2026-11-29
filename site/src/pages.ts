@@ -20,10 +20,16 @@ export function readRepoFile(path: string): string {
   return readFileSync(join(repoRoot, path), "utf8");
 }
 
-/** The released version, from the file release-please bumps. */
-export const version: string = JSON.parse(readRepoFile(".github/release-please-manifest.json"))[
-  "."
-];
+/**
+ * The version the site names. The Pages workflow passes the latest published
+ * release's, so the site never names a version whose files aren't up yet: a
+ * merged release pull request bumps the manifest about half an hour before the
+ * release is published. Local and CI builds, which publish nothing, fall back
+ * to the manifest.
+ */
+export const version: string =
+  process.env.POLYMINE_RELEASE_VERSION ||
+  JSON.parse(readRepoFile(".github/release-please-manifest.json"))["."];
 
 /** A number docs/design.md states once, such as the tiling count. */
 function designCount(pattern: RegExp, what: string): number {
@@ -47,6 +53,8 @@ export interface DocPage {
   intro?: string;
   /** Replaces each VERSION in the file with the released version, as the release workflow does. */
   versioned?: boolean;
+  /** Drops the changelog entries above the released version's. */
+  releasedOnly?: boolean;
 }
 
 /**
@@ -84,6 +92,7 @@ export const docPages: Record<string, DocPage> = {
     slug: "whats-new",
     title: "What's new",
     description: "What changed in each Polymine release.",
+    releasedOnly: true,
   },
 };
 
