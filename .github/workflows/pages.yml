@@ -16,6 +16,7 @@ on:
       - "CHANGELOG.md"
       - "docs/CLI.md"
       - "docs/design.md"
+      - "docs/architecture/overview.html"
       - "docs/media/**"
       - "docs/themes/creating-a-theme.md"
       - ".github/release-body.md"
