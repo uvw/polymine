@@ -78,7 +78,8 @@ untrusted:
 3. Copilot sees one tool, `create`, which may write only the notes, in an empty
    folder with no MCP servers and no shell.
 4. The check refuses anything but one file of Markdown under 16 KiB, with no
-   HTML, images, @-mentions, title heading, or links outside this repository. A
+   HTML, images, @-mentions, title heading, or links outside this repository.
+   Code may name a scheme such as `data:`, since code never renders as a link. A
    refused file is never pushed.
 5. The push job accepts only `CHANGELOG.md` and the notes for the release pull
    request's version.
