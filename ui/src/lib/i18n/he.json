@@ -82,7 +82,7 @@
   "settings.rules": "כללים",
   "settings.language": "שפה",
   "settings.languageSystem": "שפת המערכת ({language})",
-  "settings.translationNote": "התרגום הזה עדיין לא נבדק על ידי דובר שפת אם.",
+  "settings.translationNote": "תורגם בבינה מלאכותית ועדיין לא נבדק על ידי דובר שפת אם.",
   "settings.translationHelp": "לעזור לשפר אותו",
   "settings.smartClick": "לחיצה חכמה",
   "settings.smartClickHelp": "לחיצה על מספר מסמנת בדגל את המוקשים הוודאיים סביבו, ואז פותחת את השאר.",

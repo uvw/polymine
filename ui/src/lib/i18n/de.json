@@ -82,7 +82,7 @@
   "settings.rules": "Regeln",
   "settings.language": "Sprache",
   "settings.languageSystem": "System ({language})",
-  "settings.translationNote": "Diese Übersetzung wurde noch nicht von Muttersprachlern geprüft.",
+  "settings.translationNote": "Von einer KI übersetzt und noch nicht von Muttersprachlern geprüft.",
   "settings.translationHelp": "Hilf mit, sie zu verbessern",
   "settings.smartClick": "Smart-Klick",
   "settings.smartClickHelp": "Ein Klick auf eine Zahl markiert die Minen, die feststehen, und deckt dann den Rest auf.",

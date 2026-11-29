@@ -82,7 +82,7 @@
   "settings.rules": "Zasady",
   "settings.language": "Język",
   "settings.languageSystem": "Systemowy ({language})",
-  "settings.translationNote": "Tego tłumaczenia nie sprawdził jeszcze rodzimy użytkownik języka.",
+  "settings.translationNote": "Przetłumaczone przez AI i jeszcze niesprawdzone przez rodzimego użytkownika języka.",
   "settings.translationHelp": "Pomóż je poprawić",
   "settings.smartClick": "Sprytny klik",
   "settings.smartClickHelp": "Kliknięcie liczby oznacza flagą pewne miny, a potem odkrywa resztę.",

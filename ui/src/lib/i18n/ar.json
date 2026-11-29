@@ -82,7 +82,7 @@
   "settings.rules": "القواعد",
   "settings.language": "اللغة",
   "settings.languageSystem": "لغة النظام ({language})",
-  "settings.translationNote": "لم يراجع متحدث أصلي هذه الترجمة بعد.",
+  "settings.translationNote": "ترجمها الذكاء الاصطناعي ولم يراجعها متحدث أصلي بعد.",
   "settings.translationHelp": "المساعدة في تحسينها",
   "settings.smartClick": "النقر الذكي",
   "settings.smartClickHelp": "النقر على رقم يضع علمًا على ألغامه المؤكدة، ثم يفتح الباقي.",

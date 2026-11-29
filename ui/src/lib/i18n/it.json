@@ -82,7 +82,7 @@
   "settings.rules": "Regole",
   "settings.language": "Lingua",
   "settings.languageSystem": "Sistema ({language})",
-  "settings.translationNote": "Questa traduzione non è ancora stata rivista da un madrelingua.",
+  "settings.translationNote": "Tradotto da un’IA e non ancora revisionato da un madrelingua.",
   "settings.translationHelp": "Aiuta a migliorarla",
   "settings.smartClick": "Clic intelligente",
   "settings.smartClickHelp": "Cliccare su un numero segna le sue mine certe, poi scopre il resto.",

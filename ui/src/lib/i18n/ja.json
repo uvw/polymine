@@ -82,7 +82,7 @@
   "settings.rules": "ルール",
   "settings.language": "言語",
   "settings.languageSystem": "システム（{language}）",
-  "settings.translationNote": "この翻訳はまだネイティブスピーカーの確認を受けていません。",
+  "settings.translationNote": "AI による翻訳で、ネイティブスピーカーによる確認はまだです。",
   "settings.translationHelp": "改善に協力する",
   "settings.smartClick": "スマートクリック",
   "settings.smartClickHelp": "数字をクリックすると、確実な地雷に旗を立ててから残りのマスを開きます。",

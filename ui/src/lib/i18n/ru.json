@@ -82,7 +82,7 @@
   "settings.rules": "Правила",
   "settings.language": "Язык",
   "settings.languageSystem": "Системный ({language})",
-  "settings.translationNote": "Этот перевод ещё не проверен носителем языка.",
+  "settings.translationNote": "Переведено ИИ и пока не проверено носителем языка.",
   "settings.translationHelp": "Помочь улучшить",
   "settings.smartClick": "Умный клик",
   "settings.smartClickHelp": "Клик по числу ставит флажки на точные мины, а затем открывает остальное.",

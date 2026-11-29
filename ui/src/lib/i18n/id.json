@@ -82,7 +82,7 @@
   "settings.rules": "Aturan",
   "settings.language": "Bahasa",
   "settings.languageSystem": "Sistem ({language})",
-  "settings.translationNote": "Terjemahan ini belum ditinjau oleh penutur asli.",
+  "settings.translationNote": "Diterjemahkan oleh AI dan belum ditinjau oleh penutur asli.",
   "settings.translationHelp": "Bantu perbaiki",
   "settings.smartClick": "Klik pintar",
   "settings.smartClickHelp": "Mengeklik angka akan menandai ranjau yang pasti di sekitarnya, lalu membuka sisanya.",

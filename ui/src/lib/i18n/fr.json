@@ -82,7 +82,7 @@
   "settings.rules": "Règles",
   "settings.language": "Langue",
   "settings.languageSystem": "Système ({language})",
-  "settings.translationNote": "Cette traduction n’a pas encore été relue par un locuteur natif.",
+  "settings.translationNote": "Traduit par une IA et pas encore relu par un locuteur natif.",
   "settings.translationHelp": "Aidez à l’améliorer",
   "settings.smartClick": "Clic intelligent",
   "settings.smartClickHelp": "Cliquer sur un nombre marque ses mines certaines, puis découvre le reste.",

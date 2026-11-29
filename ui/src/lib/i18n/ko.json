@@ -82,7 +82,7 @@
   "settings.rules": "규칙",
   "settings.language": "언어",
   "settings.languageSystem": "시스템({language})",
-  "settings.translationNote": "이 번역은 아직 원어민의 검토를 받지 않았습니다.",
+  "settings.translationNote": "AI가 번역했으며 아직 원어민의 검토를 거치지 않았습니다.",
   "settings.translationHelp": "번역 개선 돕기",
   "settings.smartClick": "스마트 클릭",
   "settings.smartClickHelp": "숫자를 클릭하면 확실한 지뢰에 깃발을 꽂은 뒤 나머지 칸을 엽니다.",

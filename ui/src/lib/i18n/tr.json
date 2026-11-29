@@ -82,7 +82,7 @@
   "settings.rules": "Kurallar",
   "settings.language": "Dil",
   "settings.languageSystem": "Sistem ({language})",
-  "settings.translationNote": "Bu çeviri henüz anadili Türkçe olan biri tarafından gözden geçirilmedi.",
+  "settings.translationNote": "Yapay zekâ tarafından çevrildi, henüz anadili konuşan biri tarafından incelenmedi.",
   "settings.translationHelp": "Geliştirmeye yardım edin",
   "settings.smartClick": "Akıllı tıklama",
   "settings.smartClickHelp": "Bir sayıya tıklamak, çevresindeki kesin mayınlara bayrak koyar ve kalanları açar.",

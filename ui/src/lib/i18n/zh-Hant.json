@@ -82,7 +82,7 @@
   "settings.rules": "規則",
   "settings.language": "語言",
   "settings.languageSystem": "跟隨系統（{language}）",
-  "settings.translationNote": "此翻譯尚未經母語人士審閱。",
+  "settings.translationNote": "由 AI 翻譯，尚未經母語人士審閱。",
   "settings.translationHelp": "協助改進",
   "settings.smartClick": "智慧點擊",
   "settings.smartClickHelp": "點擊數字會先替確定的地雷插旗，再翻開其餘格子。",

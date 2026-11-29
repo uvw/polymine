@@ -82,7 +82,7 @@
   "settings.rules": "قوانین",
   "settings.language": "زبان",
   "settings.languageSystem": "زبان سیستم ({language})",
-  "settings.translationNote": "این ترجمه هنوز توسط یک گویشور بومی بازبینی نشده است.",
+  "settings.translationNote": "با هوش مصنوعی ترجمه شده و هنوز یک گویشور بومی آن را بازبینی نکرده است.",
   "settings.translationHelp": "به بهتر شدنش کمک کنید",
   "settings.smartClick": "کلیک هوشمند",
   "settings.smartClickHelp": "کلیک روی یک عدد، مین‌های قطعی اطرافش را پرچم‌گذاری می‌کند و بعد بقیه را باز می‌کند.",

@@ -82,7 +82,7 @@
   "settings.rules": "Правила",
   "settings.language": "Мова",
   "settings.languageSystem": "Системна ({language})",
-  "settings.translationNote": "Цей переклад ще не перевірив носій мови.",
+  "settings.translationNote": "Перекладено ШІ й ще не перевірено носієм мови.",
   "settings.translationHelp": "Допомогти покращити",
   "settings.smartClick": "Розумний клік",
   "settings.smartClickHelp": "Клік по числу ставить прапорці на певні міни, а потім відкриває решту.",

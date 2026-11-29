@@ -82,7 +82,7 @@
   "settings.rules": "Rules",
   "settings.language": "Language",
   "settings.languageSystem": "System ({language})",
-  "settings.translationNote": "This translation hasn't been reviewed by a native speaker yet.",
+  "settings.translationNote": "Translated by AI and not yet reviewed by a native speaker.",
   "settings.translationHelp": "Help improve it",
   "settings.smartClick": "Smart click",
   "settings.smartClickHelp": "Clicking a number flags its certain mines, then opens the rest.",
