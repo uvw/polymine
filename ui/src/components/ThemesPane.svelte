@@ -336,8 +336,8 @@
   }
 
   .options select {
-    width: 160px;
-    min-width: 0;
+    min-width: 160px;
+    max-width: 260px;
     flex: none;
   }
 

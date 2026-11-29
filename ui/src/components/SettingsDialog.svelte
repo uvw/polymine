@@ -530,11 +530,18 @@
     gap: 8px;
   }
 
+  /* Selects grow with their options, since translated ones run longer. */
   .setting-row .buttons select {
-    width: 140px;
+    min-width: 140px;
+    max-width: 240px;
   }
 
-  .setting-row select,
+  .setting-row select {
+    min-width: 200px;
+    max-width: 320px;
+    flex: none;
+  }
+
   .setting-row input[type="text"] {
     width: 200px;
     flex: none;

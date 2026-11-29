@@ -277,6 +277,8 @@
   .hint {
     position: absolute;
     transform: translate(-50%, -100%);
+    /* One line while it fits, then it wraps: some languages run long. */
+    width: max-content;
     max-width: 280px;
     padding: 6px 10px;
     border-radius: var(--radius);
@@ -285,7 +287,7 @@
     box-shadow: var(--shadow);
     font-size: var(--font-caption);
     pointer-events: none;
-    white-space: nowrap;
+    text-align: center;
   }
 
   .hint.below {
