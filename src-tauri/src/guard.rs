@@ -61,9 +61,10 @@ mod tests {
         });
         let error = result.unwrap_err();
         assert!(matches!(error, AppError::Panicked("hint")));
+        assert_eq!(error.reply().code, crate::error::ErrorCode::Internal);
         assert_eq!(
-            serde_json::to_string(&error).unwrap(),
-            "\"hint failed with an internal error; the log has the details\""
+            error.to_string(),
+            "hint failed with an internal error; the log has the details"
         );
         // The panic poisoned the session's lock while it held it.
         let request = NewGameRequest {

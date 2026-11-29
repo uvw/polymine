@@ -1,3 +1,4 @@
+import type { ErrorCode, ErrorReply } from "../lib/bindings";
 import type { ActionResult } from "../lib/bindings";
 import type { CellChange } from "../lib/bindings";
 import type { CellView } from "../lib/bindings";
@@ -126,3 +127,12 @@ export function settings(overrides: Partial<Settings> = {}): Settings {
 }
 
 export const emptyStats: StatsView = { players: [], champions: [] };
+
+/** What a failed app command throws, with `detail` as its English message. */
+export function errorReply(
+  code: ErrorCode,
+  detail: string,
+  params: ErrorReply["params"] = {},
+): ErrorReply {
+  return { code, params, detail };
+}
