@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz>
+	<head>
+		<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Creating a theme · Polymine</title><link rel="canonical" href="https://uvw.github.io/polymine/creating-a-theme/"/><link rel="sitemap" href="/polymine/sitemap-index.xml"/><link rel="icon" href="/polymine/assets/favicon-32.png" sizes="32x32"/><link rel="apple-touch-icon" href="/polymine/assets/apple-touch-icon.png"/><link rel="shortcut icon" href="/polymine/assets/icon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.1"/><meta property="og:title" content="Creating a theme"/><meta property="og:type" content="article"/><meta property="og:url" content="https://uvw.github.io/polymine/creating-a-theme/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Make a Polymine theme: a folder with a theme.css of CSS variables. A minimal theme, a built-in one to copy, and every variable."/><meta property="og:site_name" content="Polymine"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Make a Polymine theme: a folder with a theme.css of CSS variables. A minimal theme, a built-in one to copy, and every variable."/><meta property="og:image" content="https://uvw.github.io/polymine/assets/social-preview.png"/><meta property="og:image:width" content="1280"/><meta property="og:image:height" content="640"/><meta property="og:image:alt" content="The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons."/><meta name="twitter:image" content="https://uvw.github.io/polymine/assets/social-preview.png"/><meta name="twitter:image:alt" content="The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons."/>
+		
+		
+<script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>
+		<link rel="stylesheet" href="/polymine/_astro/print.C9eyqPGL.css" media="print">
+	<link rel="stylesheet" href="/polymine/_astro/middleware.CfGhmGPj.css">
+<style>.brand-lockup[data-astro-cid-6xnqtudh]{color:var(--text);align-items:center;gap:.6rem;font-size:1.2rem;font-weight:700;display:inline-flex}img[data-astro-cid-6xnqtudh]{display:block}.site-footer[data-astro-cid-nns7i3if]{border-top:1px solid var(--line);padding-block:2rem;font-size:.9375rem;line-height:1.6}.site-footer[data-astro-cid-nns7i3if].docs{margin-top:2rem}.site-footer[data-astro-cid-nns7i3if] p[data-astro-cid-nns7i3if]{margin:0}.footer-grid[data-astro-cid-nns7i3if]{gap:1.25rem;display:grid}@media (width>=48rem){.footer-grid[data-astro-cid-nns7i3if]{grid-template-columns:1fr auto;align-items:start}}.brand[data-astro-cid-nns7i3if]{text-decoration:none}.site-footer[data-astro-cid-nns7i3if] [data-astro-cid-nns7i3if]:is(.footer-text,.legal){color:var(--dim);margin-top:.75rem}.footer-text[data-astro-cid-nns7i3if] a[data-astro-cid-nns7i3if]{color:inherit}.footer-links[data-astro-cid-nns7i3if]{flex-wrap:wrap;gap:.5rem 1.25rem;margin:0;padding:0;list-style:none;display:flex}.footer-links[data-astro-cid-nns7i3if] a[data-astro-cid-nns7i3if]{color:var(--text)}.legal[data-astro-cid-nns7i3if]{grid-column:1/-1;font-size:.8125rem}.site-header[data-astro-cid-fzpbxy5g].home{border-bottom:1px solid var(--line)}.site-header[data-astro-cid-fzpbxy5g].docs,.docs[data-astro-cid-fzpbxy5g] .header-row[data-astro-cid-fzpbxy5g]{height:100%}.header-row[data-astro-cid-fzpbxy5g]{justify-content:space-between;align-items:center;gap:1rem;min-height:3.5rem;display:flex}.brand[data-astro-cid-fzpbxy5g]{flex-shrink:0;text-decoration:none;display:inline-flex}.nav-list[data-astro-cid-fzpbxy5g]{flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin:0;padding:0;list-style:none;display:flex}.nav-list[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]{color:var(--dim);white-space:nowrap;align-items:center;gap:.4rem;font-size:.9375rem;text-decoration:none;display:inline-flex}.nav-list[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]:hover,.nav-list[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g][aria-current=page]{color:var(--text)}.nav-github[data-astro-cid-fzpbxy5g] svg{display:block}@media (width<=47.99rem){.home[data-astro-cid-fzpbxy5g] .nav-section[data-astro-cid-fzpbxy5g]{display:none}}@media (width<=71.99rem){.docs[data-astro-cid-fzpbxy5g] .nav-section[data-astro-cid-fzpbxy5g]{display:none}}@media (width<=49.99rem){.docs[data-astro-cid-fzpbxy5g] .nav-github-item[data-astro-cid-fzpbxy5g]{display:none}}
+</style><script type="module" src="/polymine/_astro/page.cNngjUgL.js"></script></head>
+	<body data-astro-cid-g5ptsecz>
+		<a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a>
+		<div class="page sl-flex" data-astro-cid-yntsjkba>
+	<header class="header" data-astro-cid-yntsjkba><script type="module" src="/polymine/_astro/Search.astro_astro_type_script_index_0_lang.Bo1uOozS.js"></script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><div data-astro-cid-fzpbxy5g="true" class="site-header docs">
+  <div class="header-row" data-astro-cid-fzpbxy5g>
+    <a class="brand" href="/polymine/" aria-label="Polymine home" data-astro-cid-fzpbxy5g>
+      <span class="brand-lockup" data-astro-cid-6xnqtudh>
+  <img src="/polymine/assets/icon.svg" alt="" width="28" height="28" data-astro-cid-6xnqtudh>
+  <span data-astro-cid-6xnqtudh>Polymine</span>
+</span>
+    </a>
+    <div class="site-search" data-astro-cid-ktgj4fl6><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true">
+	<button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o>
+		<svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+		<span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span>
+		<kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o>
+			<kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd>
+		</kbd>
+	</button>
+
+	<dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o>
+		<div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o>
+			
+			<button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>
+				Cancel
+			</button>
+			<div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div>
+		</div>
+	</dialog>
+</site-search>
+
+
+<script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script>
+
+</div>
+    <nav aria-label="Sections" data-astro-cid-fzpbxy5g>
+      <ul class="nav-list" data-astro-cid-fzpbxy5g>
+        <li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/download/" data-astro-cid-fzpbxy5g>
+                Download
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/features/" data-astro-cid-fzpbxy5g>
+                Features
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/cli/" data-astro-cid-fzpbxy5g>
+                Command line
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/creating-a-theme/" aria-current="page" data-astro-cid-fzpbxy5g>
+                Themes
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/whats-new/" data-astro-cid-fzpbxy5g>
+                What&#39;s new
+              </a>
+            </li>
+        <li class="nav-github-item" data-astro-cid-fzpbxy5g>
+          <a class="nav-github" href="https://github.com/uvw/polymine" data-astro-cid-fzpbxy5g>
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+  <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+</svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="site-theme" data-astro-cid-ktgj4fl6><starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+</div>
+  </div>
+</div></header>
+	<nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba>
+		<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg>
+	<svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg>
+	<svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg>
+	<span class="sr-only" data-astro-cid-r2osgdlg>Menu</span>
+</button>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true">
+			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="076t5w6" data-astro-cid-ipdry5cl="true">
+	<script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>
+
+	<ul class="top-level" data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/download/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Download and install</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<details open data-astro-cid-rmhv4bp6>
+				<summary data-astro-cid-rmhv4bp6>
+					<span class="group-label" data-astro-cid-rmhv4bp6>
+						<span class="large" data-astro-cid-rmhv4bp6>Features</span>
+						
+					</span>
+					<svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</summary>
+				<sl-sidebar-restore data-index="0"></sl-sidebar-restore>
+				<ul data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Overview</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/tilings/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Tilings</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/levels/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Levels and boards</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/assistant/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>The assistant</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/themes/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Themes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/statistics/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Statistics and champions</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/accessibility/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Accessibility and keys</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/languages/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Languages</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/command-line/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Command line and agents</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/saves-and-data/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Saves, updates, and your data</span>
+				
+			</a>
+	</li>
+</ul>
+			</details>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/cli/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Command line</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/creating-a-theme/" aria-current="page" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Creating a theme</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/whats-new/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>What&#39;s new</span>
+				
+			</a>
+	</li>
+</ul>
+
+	<script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script>
+</sl-sidebar-state-persist>
+
+<div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh>
+	<div class="social-icons" data-astro-cid-p4azlveh>
+		<a href="https://github.com/uvw/polymine" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+	<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+
+	
+
+
+</div></div></div>
+		</sl-sidebar-pane>
+	</nav>
+	<div class="main-frame" data-astro-cid-yntsjkba>
+			
+			<script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script>
+			<div class="lg:sl-flex" data-astro-cid-lrzkfocr>
+	<aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr>
+		<div class="right-sidebar" data-astro-cid-lrzkfocr>
+		<div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true">
+	<nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze>
+		<details id="starlight__mobile-toc" data-astro-cid-66cqc7ze>
+			<summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze>
+				<span class="toggle sl-flex" data-astro-cid-66cqc7ze>
+					On this page
+					<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</span>
+				<span class="display-current" data-astro-cid-66cqc7ze></span>
+			</summary>
+			<div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#summary" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Summary</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#contents" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Contents</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#where-themes-live" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Where themes live</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#a-minimal-theme" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>A minimal theme</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#start-from-a-built-in-theme" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Start from a built-in theme</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#light-and-dark-mode" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Light and dark mode</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#light-boards" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Light boards</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#the-system-accent-color" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The system accent color</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#see-through-themes-and-alpha" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>See-through themes and alpha</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#the-frosted-material" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The frosted material</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#glyphs-and-the-preview" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Glyphs and the preview</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#svg-glyphs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>SVG glyphs</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#the-preview" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The preview</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#keep-the-board-readable" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Keep the board readable</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#color-filters" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Color filters</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#every-variable" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Every variable</span></a>
+		<ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#theme-settings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Theme settings</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#board" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Board</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#cells" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Cells</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#light-on-cells" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Light on cells</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#marks-and-effects" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Marks and effects</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#app-icon" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>App icon</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#numbers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Numbers</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#window-chrome" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Window chrome</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#what-gets-refused" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What gets refused</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#troubleshooting" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Troubleshooting</span></a>
+		
+	</li>
+</ul></div>
+		</details>
+	</nav>
+</mobile-starlight-toc>
+
+
+
+<script type="module" src="/polymine/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div>
+		<div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx>
+			<div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3">
+	<nav aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">On this page</h2>
+		<ul style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#summary" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Summary</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#contents" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Contents</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#where-themes-live" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Where themes live</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#a-minimal-theme" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>A minimal theme</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#start-from-a-built-in-theme" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Start from a built-in theme</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#light-and-dark-mode" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Light and dark mode</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#light-boards" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Light boards</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#the-system-accent-color" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The system accent color</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#see-through-themes-and-alpha" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>See-through themes and alpha</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#the-frosted-material" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The frosted material</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#glyphs-and-the-preview" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Glyphs and the preview</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#svg-glyphs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>SVG glyphs</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#the-preview" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The preview</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#keep-the-board-readable" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Keep the board readable</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#color-filters" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Color filters</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#every-variable" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Every variable</span></a>
+		<ul style="--depth: 1;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#theme-settings" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Theme settings</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#board" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Board</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#cells" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Cells</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#light-on-cells" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Light on cells</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#marks-and-effects" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Marks and effects</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#app-icon" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>App icon</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#numbers" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Numbers</span></a>
+		
+	</li><li style="--depth: 1;" data-astro-cid-jugkfwgx>
+		<a href="#window-chrome" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Window chrome</span></a>
+		
+	</li>
+</ul>
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#limits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#what-gets-refused" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What gets refused</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#troubleshooting" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Troubleshooting</span></a>
+		
+	</li>
+</ul>
+	</nav>
+</starlight-toc>
+
+<script type="module" src="/polymine/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div>
+		</div>
+	</div>
+	</aside>
+	<div class="main-pane" data-astro-cid-lrzkfocr>
+				
+				<main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz>
+					
+					
+					
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<h1 id="_top" data-astro-cid-bebwqqxs>Creating a theme</h1>
+								</div>
+</div>
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<div class="sl-markdown-content"><div class="sl-heading-wrapper level-h2"><h2 id="summary">Summary</h2><a class="sl-anchor-link" href="#summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Summary”</span></a></div>
+<p>A Polymine theme is a folder with one required file, <code dir="auto">theme.css</code>. That file sets
+the colors, the shapes, and a few switches with CSS variables. You don’t need to
+know the code, and a theme can’t break Polymine: a theme that breaks the rules
+is skipped, and Settings says why.</p>
+<ol>
+<li>Open Settings, choose Themes, and select <strong>Open themes folder</strong>.</li>
+<li>Make a folder for your theme in it, such as <code dir="auto">dusk</code>.</li>
+<li>Save a <code dir="auto">theme.css</code> in that folder. <a href="#a-minimal-theme">A minimal theme</a> has
+one to copy.</li>
+<li>Switch back to Polymine. Your theme appears in the Custom section of Themes
+in Settings, in folder-name order.</li>
+</ol>
+<p>Optional files replace the drawn mine, flag, question mark, and numbers with
+your own SVG images, and a <code dir="auto">preview.png</code> shows in the theme list.</p>
+<p>This guide starts with a working theme, then covers the looks you can add, how
+to keep the board readable, and every variable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="contents">Contents</h2><a class="sl-anchor-link" href="#contents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Contents”</span></a></div>
+<ul>
+<li><a href="#where-themes-live">Where themes live</a></li>
+<li><a href="#a-minimal-theme">A minimal theme</a></li>
+<li><a href="#start-from-a-built-in-theme">Start from a built-in theme</a></li>
+<li><a href="#light-and-dark-mode">Light and dark mode</a></li>
+<li><a href="#light-boards">Light boards</a></li>
+<li><a href="#the-system-accent-color">The system accent color</a></li>
+<li><a href="#see-through-themes-and-alpha">See-through themes and alpha</a></li>
+<li><a href="#the-frosted-material">The frosted material</a></li>
+<li><a href="#glyphs-and-the-preview">Glyphs and the preview</a>
+<ul>
+<li><a href="#svg-glyphs">SVG glyphs</a></li>
+<li><a href="#the-preview">The preview</a></li>
+</ul>
+</li>
+<li><a href="#keep-the-board-readable">Keep the board readable</a></li>
+<li><a href="#color-filters">Color filters</a></li>
+<li><a href="#every-variable">Every variable</a>
+<ul>
+<li><a href="#theme-settings">Theme settings</a></li>
+<li><a href="#board">Board</a></li>
+<li><a href="#cells">Cells</a></li>
+<li><a href="#light-on-cells">Light on cells</a></li>
+<li><a href="#marks-and-effects">Marks and effects</a></li>
+<li><a href="#app-icon">App icon</a></li>
+<li><a href="#numbers">Numbers</a></li>
+<li><a href="#window-chrome">Window chrome</a></li>
+</ul>
+</li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#what-gets-refused">What gets refused</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="where-themes-live">Where themes live</h2><a class="sl-anchor-link" href="#where-themes-live"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where themes live”</span></a></div>
+<p>Settings opens the themes folder for you, and creates it the first time:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Themes folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code dir="auto">~/Library/Application Support/Polymine/themes</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code dir="auto">%APPDATA%\Polymine\themes</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code dir="auto">~/.local/share/Polymine/themes</code></td>
+</tr>
+</tbody>
+</table>
+<p>A portable copy of Polymine keeps its themes in <code dir="auto">data\themes</code> beside the app.</p>
+<p>Each theme is a folder directly inside <code dir="auto">themes</code>. The folder’s name is the
+theme’s id: 1 to 40 lowercase letters, digits, or hyphens, starting with a
+letter or a digit, such as <code dir="auto">dusk</code> or <code dir="auto">neon-2</code>.</p>
+<p>Polymine reads the folder when it starts, when you open Settings, and each time
+its window comes to the front. To try a change, save the file and click back
+into Polymine. From a terminal, <code dir="auto">polymine-cli theme use dusk</code> switches to the
+theme without leaving your editor, and running it again after an edit reloads
+the folder. <a href="/polymine/cli/#themes">CLI.md</a> has the details.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-minimal-theme">A minimal theme</h2><a class="sl-anchor-link" href="#a-minimal-theme"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A minimal theme”</span></a></div>
+<p>This is a complete theme. Every variable you leave out keeps its default, so a
+theme can be this short. Save it as <code dir="auto">themes/dusk/theme.css</code>:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/polymine/_astro/ec.w36nc.css"><script type="module" src="/polymine/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F">/*</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Name: Dusk</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Author: Your Name</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Description: Warm tiles on a dark plum tray</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Version: 1.0.0</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Format: 1</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">*/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">:root</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--board-plate</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">1b1020</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">7a4e6e</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-hover</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">8c5c7f</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-pressed</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">5f3c56</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-edge</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">93688a</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-open</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">251829</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-open-edge</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">3a2840</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/* * Name: Dusk * Author: Your Name * Description: Warm tiles on a dark plum tray * Version: 1.0.0 * Format: 1 */:root {  --board-plate: #1b1020;  --cell-closed: #7a4e6e;  --cell-closed-hover: #8c5c7f;  --cell-closed-pressed: #5f3c56;  --cell-closed-edge: #93688a;  --cell-open: #251829;  --cell-open-edge: #3a2840;}"><div></div></button></div></figure></div>
+<p>The comment at the top is the header. Polymine needs all five lines:</p>
+<ol>
+<li><strong>Name:</strong> shown in Settings, up to 40 characters.</li>
+<li><strong>Author:</strong> shown after the description, up to 80 characters.</li>
+<li><strong>Description:</strong> shown in Settings, up to 120 characters.</li>
+<li><strong>Version:</strong> your theme’s own version, up to 20 characters.</li>
+<li><strong>Format:</strong> the theme format, which is <code dir="auto">1</code>. If a future Polymine changes the
+format, this number tells an old theme from a new one.</li>
+</ol>
+<p>The lines can come in any order, and Polymine ignores header lines it doesn’t
+know. Most built-in themes carry a <code dir="auto">Relaxed:</code> line that loosens a test check for
+a look kept on purpose; in your theme it does nothing.</p>
+<p>After the header comes one <code dir="auto">:root { … }</code> block. It holds only variables: names
+that start with <code dir="auto">--</code>, each followed by a colon, a value, and a semicolon. The
+header must be the file’s first comment. After it you can add comments anywhere,
+and you can define helper variables of your own and use them with <code dir="auto">var()</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="start-from-a-built-in-theme">Start from a built-in theme</h2><a class="sl-anchor-link" href="#start-from-a-built-in-theme"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Start from a built-in theme”</span></a></div>
+<p>The quickest way to a good theme is to change one that already works. This is
+Graphite, the built-in theme that most others started from:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F">/*</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Name: Graphite</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Author: Polymine</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Description: Matches light or dark mode</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Version: 1.0.0</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">* Format: 1</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#919F9F;--1:#5F636F"> </span></span><span style="--0:#919F9F;--1:#5F636F">*/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">:root</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--color-scheme</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6D6D;--1:#984E4D">light</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6D6D;--1:#984E4D">dark</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--window-material</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6D6D;--1:#984E4D">default</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-style</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6D6D;--1:#984E4D">digits</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#919F9F;--1:#5F636F">/* A recessed graphite tray that reads well on light and dark chrome. */</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--board-plate</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">color-mix</span><span style="--1:#403F53"><span style="--0:#D6DEEB">(</span><span style="--0:#D7DBE0">in</span><span style="--0:#D6DEEB"> </span></span><span style="--0:#FF6D6D;--1:#984E4D">srgb</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">14161b</span></span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--system-accent</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">14161b</span></span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--1:#AA0982"><span style="--0:#F78C6C">12</span><span style="--0:#FFEB95">%</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--board-gap</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">2</span><span style="--0:#FFEB95">px</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--board-font</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Segoe UI Variable Display</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Segoe UI</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">-apple-system</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">ui-rounded</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">system-ui</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">sans-serif</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--board-font-weight</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">700</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-rounding</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0.22</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-bevel</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0.05</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-sheen</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">rgb</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">255</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">255</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">255</span><span style="--0:#D6DEEB;--1:#403F53"> / </span><span style="--1:#AA0982"><span style="--0:#F78C6C">7</span><span style="--0:#FFEB95">%</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">667089</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-hover</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">color-mix</span><span style="--1:#403F53"><span style="--0:#D6DEEB">(</span><span style="--0:#D7DBE0">in</span><span style="--0:#D6DEEB"> </span></span><span style="--0:#FF6D6D;--1:#984E4D">srgb</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">737e99</span></span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--system-accent</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">737e99</span></span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--1:#AA0982"><span style="--0:#F78C6C">35</span><span style="--0:#FFEB95">%</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-pressed</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">4e5669</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-edge</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">color-mix</span><span style="--1:#403F53"><span style="--0:#D6DEEB">(</span><span style="--0:#D7DBE0">in</span><span style="--0:#D6DEEB"> </span></span><span style="--0:#FF6D6D;--1:#984E4D">srgb</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">6f7991</span></span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--system-accent</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">6f7991</span></span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--1:#AA0982"><span style="--0:#F78C6C">30</span><span style="--0:#FFEB95">%</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-open</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">1e2128</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-open-edge</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">363c48</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-exploded</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">d64545</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--flag</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">ff7043</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--flag-outline</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">14161b</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--flag-pole</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">e6e8ee</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--question</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">f0e442</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--mine</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">0e0f12</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--mine-spark</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">f07848</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--mine-spikes</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">4</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--hint</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">56b4e9</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--focus</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">ffffff</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--win</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">2fc79c</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#919F9F;--1:#5F636F">/* Checked for color-blind separation. */</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-1</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">56b4e9</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-2</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">2fc79c</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-3</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">f07848</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-4</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">d88cc0</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-5</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">e9a23b</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-6</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">f0e442</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-7</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">b9c3ff</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-8</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">dfe3ea</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-9</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">ff8fa3</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-10</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">8fe3d2</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-11</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">c7a7ff</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--number-12</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">ffc9a8</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/* * Name: Graphite * Author: Polymine * Description: Matches light or dark mode * Version: 1.0.0 * Format: 1 */:root {  --color-scheme: light dark;  --window-material: default;  --number-style: digits;  /* A recessed graphite tray that reads well on light and dark chrome. */  --board-plate: color-mix(in srgb, #14161b, var(--system-accent, #14161b) 12%);  --board-gap: 2px;  --board-font:    &quot;Segoe UI Variable Display&quot;, &quot;Segoe UI&quot;, -apple-system, ui-rounded, system-ui, sans-serif;  --board-font-weight: 700;  --cell-rounding: 0.22;  --cell-bevel: 0.05;  --cell-sheen: rgb(255 255 255 / 7%);  --cell-closed: #667089;  --cell-closed-hover: color-mix(in srgb, #737e99, var(--system-accent, #737e99) 35%);  --cell-closed-pressed: #4e5669;  --cell-closed-edge: color-mix(in srgb, #6f7991, var(--system-accent, #6f7991) 30%);  --cell-open: #1e2128;  --cell-open-edge: #363c48;  --cell-exploded: #d64545;  --flag: #ff7043;  --flag-outline: #14161b;  --flag-pole: #e6e8ee;  --question: #f0e442;  --mine: #0e0f12;  --mine-spark: #f07848;  --mine-spikes: 4;  --hint: #56b4e9;  --focus: #ffffff;  --win: #2fc79c;  /* Checked for color-blind separation. */  --number-1: #56b4e9;  --number-2: #2fc79c;  --number-3: #f07848;  --number-4: #d88cc0;  --number-5: #e9a23b;  --number-6: #f0e442;  --number-7: #b9c3ff;  --number-8: #dfe3ea;  --number-9: #ff8fa3;  --number-10: #8fe3d2;  --number-11: #c7a7ff;  --number-12: #ffc9a8;}"><div></div></button></div></figure></div>
+<ol>
+<li>Open the themes folder from Settings and make a folder named <code dir="auto">my-graphite</code>.</li>
+<li>Copy the block above into a new file named <code dir="auto">theme.css</code> in that folder.</li>
+<li>Change the header: give it your own <strong>Name</strong>, <strong>Author</strong>, and
+<strong>Description</strong>.</li>
+<li>Change a few colors. For a green board, try <code dir="auto">--cell-closed: #4f7a5c;</code>,
+<code dir="auto">--cell-closed-pressed: #3d5f47;</code>, and <code dir="auto">--board-plate: #0f1a13;</code>.</li>
+<li>Save the file, switch back to Polymine, and open Settings. Pick your theme in
+Themes.</li>
+<li>Keep editing. Each time you click back into Polymine, it reads the file
+again.</li>
+</ol>
+<p>Graphite follows the system’s mode and uses the system’s window colors. For a
+theme with a fixed mode and window colors of its own, start from Atom One Dark,
+which is dark, or Atom One Light, which is light. Their files are in Polymine’s
+source, in <a href="https://github.com/uvw/polymine/tree/main/ui/src/themes"><code dir="auto">ui/src/themes</code></a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="light-and-dark-mode">Light and dark mode</h2><a class="sl-anchor-link" href="#light-and-dark-mode"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Light and dark mode”</span></a></div>
+<p>With <code dir="auto">--color-scheme: light dark</code>, the window follows the system, and so can
+your board. <code dir="auto">light-dark(a, b)</code> gives <code dir="auto">a</code> in light mode and <code dir="auto">b</code> in dark mode,
+inside any color:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">:root</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-open</span><span style="--0:#D6DEEB;--1:#403F53">: light-dark(</span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">e8eaf0</span></span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">1e2128</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code=":root {  --cell-open: light-dark(#e8eaf0, #1e2128);}"><div></div></button></div></figure></div>
+<p><code dir="auto">--color-scheme: dark</code> or <code dir="auto">light</code> fixes the mode for the board and the window
+chrome alike, whatever the system says.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="light-boards">Light boards</h2><a class="sl-anchor-link" href="#light-boards"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Light boards”</span></a></div>
+<p>The defaults suit a dark board. A board with light open cells also needs these
+changes:</p>
+<ol>
+<li>Closed cells dark enough to reach 3:1 against the open ones. Next to
+near-white open cells, that means a middle tone, such as <code dir="auto">#8b8f9c</code> or darker.
+A little hue keeps a field of them from looking gray.</li>
+<li>Number colors dark enough to reach 4.5:1 on the open cells. A pastel that
+reads on a dark cell fades on a light one.</li>
+<li>A dark <code dir="auto">--focus</code>. The default white ring disappears on a light board.</li>
+<li>A <code dir="auto">--flag-pole</code>, <code dir="auto">--flag-outline</code>, and <code dir="auto">--question</code> that show on your closed
+cells, since the default pole and question mark are light.</li>
+<li>More alpha in a white <code dir="auto">--cell-sheen</code>, such as 20%, so the highlight shows on
+a light tile.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-system-accent-color">The system accent color</h2><a class="sl-anchor-link" href="#the-system-accent-color"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The system accent color”</span></a></div>
+<p>Polymine sets <code dir="auto">--system-accent</code> to the accent color you chose in macOS or
+Windows. It’s set only when the system has one and “Tint the theme with the
+system accent color” is on in Settings, so always give a fallback:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">:root</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#919F9F;--1:#5F636F">/* The accent itself, or blue when there is none. */</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--hint</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--system-accent</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">3b82f6</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#919F9F;--1:#5F636F">/* Your color, moved 35% toward the accent: a tint. */</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--cell-closed-hover</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">color-mix</span><span style="--1:#403F53"><span style="--0:#D6DEEB">(</span><span style="--0:#D7DBE0">in</span><span style="--0:#D6DEEB"> </span></span><span style="--0:#FF6D6D;--1:#984E4D">srgb</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">737e99</span></span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--system-accent</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">737e99</span></span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--1:#AA0982"><span style="--0:#F78C6C">35</span><span style="--0:#FFEB95">%</span></span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code=":root {  /* The accent itself, or blue when there is none. */  --hint: var(--system-accent, #3b82f6);  /* Your color, moved 35% toward the accent: a tint. */  --cell-closed-hover: color-mix(in srgb, #737e99, var(--system-accent, #737e99) 35%);}"><div></div></button></div></figure></div>
+<p>The built-in themes show a few ways to use it:</p>
+<ol>
+<li>Most built-in themes that follow the system’s mode tint the plate, the
+hovered cell, and the closed cell edge this way. Midnight has no plate and
+tints the other two.</li>
+<li>Swatch and Glossy build their closed cells from the accent itself, as in
+Swatch’s <code dir="auto">--swatch: var(--system-accent, #007aff);</code> and
+<code dir="auto">--cell-closed: var(--swatch);</code>.</li>
+<li>Glass also tints its rim light and its dark-mode closed cells.</li>
+<li>The themes after code editors tint only the hovered cell, so they keep their
+own colors.</li>
+</ol>
+<p>A theme that sets no <code dir="auto">--accent</code> of its own also gets the system accent on its
+buttons and selections. The Themes page draws each theme’s preview with the
+accent, as the board would.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="see-through-themes-and-alpha">See-through themes and alpha</h2><a class="sl-anchor-link" href="#see-through-themes-and-alpha"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “See-through themes and alpha”</span></a></div>
+<p>Board colors are solid. If a board color has alpha, Polymine drops it and the
+log says so. Three opacity variables make whole layers see-through instead:
+<code dir="auto">--board-plate-opacity</code>, <code dir="auto">--cell-closed-opacity</code>, and <code dir="auto">--cell-open-opacity</code>.
+They take a number from <code dir="auto">0</code> to <code dir="auto">1</code> or a percentage. A hovered closed cell is a
+little more solid than the rest, and a closed cell’s edge a little less.</p>
+<p>Keeping the opacity apart from the color lets you mix a color with the accent
+without changing how see-through it is. <code dir="auto">--cell-sheen</code> is the one board color
+that takes alpha, since the sheen is a highlight laid over the cell.</p>
+<p>The glare and the rim light from <a href="#light-on-cells">light on cells</a> draw at their
+own opacities over a see-through cell, so they stay bright on clear glass. The
+shade mixes into the cell’s color, so it fades with the cell: at 10%, a shade
+barely shows. Glass sets no shade for that reason.</p>
+<p>Window chrome tokens can use alpha freely, as in <code dir="auto">rgba(138, 152, 255, 0.16)</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-frosted-material">The frosted material</h2><a class="sl-anchor-link" href="#the-frosted-material"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The frosted material”</span></a></div>
+<p><code dir="auto">--window-material</code> picks what shows behind the window:</p>
+<ol>
+<li><code dir="auto">default</code>: the system’s usual material, Mica on Windows 11 and the sidebar
+material on macOS.</li>
+<li><code dir="auto">frosted</code>: a light blur of the desktop, Acrylic on Windows 11 and the
+under-window material on macOS. Pair it with low opacities so the blur shows
+through. Frost uses 15% for the plate, 14% for closed cells, and 6% for open
+ones. Glass adds a glare and a rim light to cells that clear.</li>
+<li><code dir="auto">none</code>: an opaque window painted with <code dir="auto">--window</code> and <code dir="auto">--window-image</code>, as in
+Midnight.</li>
+</ol>
+<p>Windows 10 and Linux have no material, so the window is opaque there whatever
+the theme says.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="glyphs-and-the-preview">Glyphs and the preview</h2><a class="sl-anchor-link" href="#glyphs-and-the-preview"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Glyphs and the preview”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="svg-glyphs">SVG glyphs</h3><a class="sl-anchor-link" href="#svg-glyphs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SVG glyphs”</span></a></div>
+<p>SVG files in the theme’s folder replace the drawn marks and numbers:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">mine.svg</code></td>
+<td>The mine, shown after a loss</td>
+</tr>
+<tr>
+<td><code dir="auto">flag.svg</code></td>
+<td>The flag, and the faded flag on a wrong guess</td>
+</tr>
+<tr>
+<td><code dir="auto">question.svg</code></td>
+<td>The question mark</td>
+</tr>
+<tr>
+<td><code dir="auto">1.svg</code> to <code dir="auto">14.svg</code></td>
+<td>That count’s digit</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Each SVG is drawn centered in its cell, scaled to fit a square 1.3 times the
+cell’s inradius wide. That’s about two thirds of the widest circle that fits
+in the cell. The SVG keeps its shape, so a square <code dir="auto">viewBox</code>, such as
+<code dir="auto">viewBox="0 0 100 100"</code>, fills the square. Draw out to the edges of the
+<code dir="auto">viewBox</code>, since any margin inside it shrinks the glyph further.</li>
+<li>Polymine draws the SVG as it is, unless the player turns on a
+<a href="#color-filters">color filter</a>. The theme’s colors don’t change it, so put
+the colors you want in the file.</li>
+<li>With <code dir="auto">--number-style: colors</code>, a number’s SVG sits on top of the color fill,
+so you can mark counts with shapes as well as colors. It also takes the place
+of the digit the cell under the pointer shows.</li>
+<li>Polymine shows each SVG as a picture. Scripts in it never run, and it can’t
+load anything from the internet or your disk. Keep everything in the one
+file: every <code dir="auto">href</code> and every <code dir="auto">url()</code> must point at an <code dir="auto">id</code> in it, such as
+<code dir="auto">href="#pole"</code> or <code dir="auto">fill="url(#glow)"</code>. Everything inside it works, including
+<code dir="auto">&lt;defs&gt;</code>, gradients, filters such as a glow, <code dir="auto">&lt;use&gt;</code>, and a <code dir="auto">&lt;style&gt;</code>
+element. To use a picture, draw it in SVG; a bitmap in a <code dir="auto">data:</code> URL is
+refused.</li>
+<li>The flag and question mark sit on closed cells and the mine on open ones, so
+give each glyph an outline or colors that show on that cell.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-preview">The preview</h3><a class="sl-anchor-link" href="#the-preview"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The preview”</span></a></div>
+<p>Each card on the Themes page draws a small hex board in your theme’s colors,
+with your SVG glyphs, font, glare, and shade, so most themes need no preview
+image. <code dir="auto">preview.png</code> replaces that drawn board. It shows at about 160 by 92
+pixels and is cropped to fill, so an image of 320 by 184 pixels stays sharp on
+high-density screens. A picture doesn’t follow the accent, the light or dark
+mode, or the color filter, so leave it out when your theme depends on them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="keep-the-board-readable">Keep the board readable</h2><a class="sl-anchor-link" href="#keep-the-board-readable"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Keep the board readable”</span></a></div>
+<p>Polymine tests every built-in theme against these targets. It doesn’t test
+yours, so check them with any WCAG contrast checker:</p>
+<ol>
+<li>Each number color reaches 4.5:1 against <code dir="auto">--cell-open</code>.</li>
+<li><code dir="auto">--cell-closed</code> and <code dir="auto">--cell-open</code> reach 3:1 against each other, so a player
+can tell what’s still closed at a glance.</li>
+<li><code dir="auto">--flag</code> or <code dir="auto">--flag-outline</code> reaches 3:1 against <code dir="auto">--cell-closed</code>.</li>
+<li>No two number colors look alike to a player with a color vision deficiency.
+With <code dir="auto">--number-style: colors</code>, they also stay apart in normal vision. Give
+red and green counts different lightness, since many players can’t tell those
+hues apart.</li>
+</ol>
+<p>Check each mark against the cell it sits on. Numbers and the mine sit on open
+cells, and the mine you opened sits on <code dir="auto">--cell-exploded</code>. The flag and the
+question mark sit on closed cells, so <code dir="auto">--question</code> needs contrast against
+<code dir="auto">--cell-closed</code>, not <code dir="auto">--cell-open</code>.</p>
+<p>With <a href="#light-on-cells">light on your cells</a>, the color under each mark changes
+from one spot to the next. The tests check each target against every color the
+shade and the glare can put there:</p>
+<ol>
+<li>A closed cell at both ends of its shade.</li>
+<li>The same, under the glare at its brightest and at its faintest.</li>
+<li>An open cell at both ends of its shade.</li>
+</ol>
+<p>Check yours the same way: mix the shade or the glare into the cell’s color at
+its opacity, and check the mark against the result. The flat sheen stays out of
+these checks. A light question mark on a dark tile fades under a white glare, so
+give it a dark <code dir="auto">--question-outline</code>, as Glossy does.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="color-filters">Color filters</h2><a class="sl-anchor-link" href="#color-filters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Color filters”</span></a></div>
+<p>Players can turn on a color filter in Settings, under Themes: deuteranopia or
+protanopia for the two kinds of red-green color blindness, or tritanopia for
+blue-yellow. It works on your theme too, with nothing to set up. The filter
+checks the colors a player has to tell apart as they look with that color
+blindness, and moves only those that fall short:</p>
+<ol>
+<li>Number colors that look alike move apart, by 2.5 OKLab units with digits and
+by 10 with <code dir="auto">--number-style: colors</code>.</li>
+<li>Digits keep 4.5:1 on open cells. Reds look darker with protanopia, so a red
+digit on a dark board often gets a little lighter.</li>
+<li>Closed and open cells, the flag, the question mark, and the mine on its blast
+keep their contrast.</li>
+<li>The hint ring stays apart from the flag ring, and the opened mine’s cell from
+an open cell.</li>
+</ol>
+<p>The filter holds your theme to the targets in
+<a href="#keep-the-board-readable">Keep the board readable</a>, for normal vision and for
+the filter’s color blindness alike. A few things stay as you made them:</p>
+<ol>
+<li>A target your theme misses on purpose, such as low contrast between cells,
+stays as low as you made it.</li>
+<li>Colors you repeat, such as <code dir="auto">--number-9: var(--number-1)</code>, stay equal.</li>
+<li>The hover, pressed, and edge shades move with their cell.</li>
+<li>With light on your cells, the filter checks each mark against every color the
+shade and the glare can put under it, as the tests do. The light’s own colors
+stay as you set them.</li>
+</ol>
+<p>If your theme already meets the targets for a kind of color blindness, the
+filter changes nothing. Otherwise the change is small: the built-in themes move
+by under ten OKLab units, at most about four just-noticeable steps, and colors
+keep their hue family where they can.</p>
+<p>The filter can’t read meaning into your SVG glyphs, so it shifts their colors by
+a fixed rule instead. Reds turn bluer and greens yellower for the red-green
+filters, and blues turn redder for tritanopia. Black, white, and grays stay put.
+The window’s colors and your <code dir="auto">preview.png</code> don’t change. To see what each filter
+does, choose your theme and switch the filter in Settings; the theme previews
+follow it too.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="every-variable">Every variable</h2><a class="sl-anchor-link" href="#every-variable"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Every variable”</span></a></div>
+<p>Each variable is optional. A variable you leave out takes the default in these
+tables. Colors are any CSS color: <code dir="auto">#rrggbb</code>, <code dir="auto">rgb()</code>, <code dir="auto">hsl()</code>, <code dir="auto">oklch()</code>, a
+named color, <code dir="auto">color-mix()</code>, <code dir="auto">light-dark()</code>, or <code dir="auto">var()</code> of another variable.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="theme-settings">Theme settings</h3><a class="sl-anchor-link" href="#theme-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Theme settings”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--color-scheme</code></td>
+<td><code dir="auto">light dark</code> follows the system’s mode; <code dir="auto">light</code> or <code dir="auto">dark</code> fixes one, chrome included</td>
+<td><code dir="auto">light dark</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--window-material</code></td>
+<td><code dir="auto">default</code> for the system’s window material, <code dir="auto">frosted</code> for a blur, <code dir="auto">none</code> for opaque</td>
+<td><code dir="auto">default</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--number-style</code></td>
+<td><code dir="auto">digits</code> draws counts as numbers; <code dir="auto">colors</code> fills the cell with the count’s color</td>
+<td><code dir="auto">digits</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--number-ring-from</code></td>
+<td>With <code dir="auto">colors</code>, counts from this one up draw as a ring instead of a fill, or <code dir="auto">none</code></td>
+<td><code dir="auto">none</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="board">Board</h3><a class="sl-anchor-link" href="#board"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Board”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--board-plate</code></td>
+<td>The tray behind the cells, or <code dir="auto">none</code> for no tray</td>
+<td><code dir="auto">#14161b</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--board-plate-opacity</code></td>
+<td>How solid the tray is, from <code dir="auto">0</code> to <code dir="auto">1</code> or <code dir="auto">0%</code> to <code dir="auto">100%</code></td>
+<td><code dir="auto">1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--board-gap</code></td>
+<td>Space between cells, in pixels, from <code dir="auto">0</code> to <code dir="auto">16px</code></td>
+<td><code dir="auto">2px</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--board-font</code></td>
+<td>The font for numbers and the question mark, as a font list</td>
+<td>System fonts, below</td>
+</tr>
+<tr>
+<td><code dir="auto">--board-font-weight</code></td>
+<td><code dir="auto">100</code> to <code dir="auto">900</code> in steps of 100, <code dir="auto">normal</code>, or <code dir="auto">bold</code></td>
+<td><code dir="auto">700</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--board-effects</code></td>
+<td>Effects Polymine draws over the board, by name and separated by spaces, or <code dir="auto">none</code></td>
+<td><code dir="auto">none</code></td>
+</tr>
+</tbody>
+</table>
+<p>The default font list is:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">"Segoe </span><span style="--0:#C792EA;--1:#8844AE">UI Variable Display", "Segoe UI", -apple-system, </span><span style="--0:#FF6D6D;--1:#984E4D">ui-rounded</span><span style="--0:#C792EA;--1:#8844AE">, </span><span style="--0:#FF6D6D;--1:#984E4D">system-ui</span><span style="--0:#C792EA;--1:#8844AE">, </span><span style="--0:#FF6D6D;--1:#984E4D">sans-serif</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="&quot;Segoe UI Variable Display&quot;, &quot;Segoe UI&quot;, -apple-system, ui-rounded, system-ui, sans-serif"><div></div></button></div></figure></div>
+<p>A theme can’t load font files, so it can name only fonts installed on the
+player’s system.</p>
+<p>Board effects are shaders that ship with Polymine. A theme picks them by name
+and can’t bring its own. The only one so far is <code dir="auto">ferrofluid</code>, an experiment:
+closed cells become a pool of glossy black fluid that throws up spikes toward
+the pointer, and a flag becomes a tall spike. It takes these variables:</p>
+<ol>
+<li><code dir="auto">--cell-closed</code> for the fluid’s color.</li>
+<li><code dir="auto">--cell-gloss</code> for its highlights.</li>
+<li><code dir="auto">--cell-rim</code> for the light at its edges.</li>
+<li><code dir="auto">--flag</code> for the glow on a flag’s tip.</li>
+<li><code dir="auto">--cell-light-angle</code> for where the light comes from.</li>
+</ol>
+<p>An unknown name, or one named twice, leaves the board without effects.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cells">Cells</h3><a class="sl-anchor-link" href="#cells"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Cells”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--cell-closed</code></td>
+<td>A closed cell</td>
+<td><code dir="auto">#667089</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-closed-hover</code></td>
+<td>A closed cell under the pointer</td>
+<td><code dir="auto">#737e99</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-closed-pressed</code></td>
+<td>A closed cell while pressed</td>
+<td><code dir="auto">#4e5669</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-closed-edge</code></td>
+<td>The thin edge of a closed cell</td>
+<td><code dir="auto">#6f7991</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-closed-opacity</code></td>
+<td>How solid closed cells are, from <code dir="auto">0</code> to <code dir="auto">1</code> or <code dir="auto">0%</code> to <code dir="auto">100%</code></td>
+<td><code dir="auto">1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-sheen</code></td>
+<td>The raised highlight on closed cells; this color takes alpha</td>
+<td><code dir="auto">rgb(255 255 255 / 7%)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-bevel</code></td>
+<td>The width of the rim around the sheen, as a share of the cell’s inradius, <code dir="auto">0</code> to <code dir="auto">1</code></td>
+<td><code dir="auto">0.05</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-rounding</code></td>
+<td>Corner rounding, as a share of the cell’s inradius, <code dir="auto">0</code> to <code dir="auto">1</code>, at most 6 pixels</td>
+<td><code dir="auto">0.22</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-open</code></td>
+<td>An open cell</td>
+<td><code dir="auto">#1e2128</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-open-edge</code></td>
+<td>The thin edge of an open cell</td>
+<td><code dir="auto">#363c48</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-open-opacity</code></td>
+<td>How solid open cells are, from <code dir="auto">0</code> to <code dir="auto">1</code> or <code dir="auto">0%</code> to <code dir="auto">100%</code></td>
+<td><code dir="auto">1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-exploded</code></td>
+<td>The cell of the mine you opened, the cross on a wrong flag, and the blast</td>
+<td><code dir="auto">#d64545</code></td>
+</tr>
+</tbody>
+</table>
+<p>How the cell variables draw a cell:</p>
+<ol>
+<li>Each cell’s edge is a one-pixel line along its outline, half inside the cell
+and half in the gap. The tray shows only where the gap is wider than that
+line. With <code dir="auto">--board-gap: 1px</code> the cells touch, and the edge colors draw the
+lines between them. A flat grid with visible lines needs a gap of <code dir="auto">2px</code> or
+more, or edge colors darker than the cells.</li>
+<li>The sheen covers a closed cell inset by <code dir="auto">--cell-bevel</code>, so the bevel shows as
+a rim of the closed color around it. With a bevel of <code dir="auto">0</code>, the sheen covers
+all but a one-pixel rim. A sheen with no alpha, such as
+<code dir="auto">rgb(255 255 255 / 0%)</code>, makes flat cells. A pressed cell has no sheen.</li>
+<li>Rounding stops at 6 pixels, so small cells look rounder than large ones.
+Triangles round their corners only as far as half the gap, since six corners
+meet at each point.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="light-on-cells">Light on cells</h3><a class="sl-anchor-link" href="#light-on-cells"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Light on cells”</span></a></div>
+<p>These variables light the cells from one direction, so closed cells read as
+raised, glazed tiles and open cells as recessed. Every one starts off, so a
+theme that sets none of them draws flat cells. Glossy uses them all.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--cell-light-angle</code></td>
+<td>Where the light comes from, clockwise from the top, such as <code dir="auto">-15deg</code></td>
+<td><code dir="auto">0deg</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-gloss</code></td>
+<td>The glare on closed cells</td>
+<td><code dir="auto">#ffffff</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-gloss-opacity</code></td>
+<td>The glare’s opacity at its lit end; <code dir="auto">0</code> for no glare</td>
+<td><code dir="auto">0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-gloss-fade</code></td>
+<td>The glare’s opacity at its far end</td>
+<td><code dir="auto">0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-gloss-extent</code></td>
+<td>How far the glare reaches from the lit edge, as a share of the cell, <code dir="auto">0</code>–<code dir="auto">1</code></td>
+<td><code dir="auto">0.5</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-gloss-shape</code></td>
+<td><code dir="auto">band</code> cuts the glare straight, <code dir="auto">arc</code> bows it like a dome, <code dir="auto">spot</code> makes a disc</td>
+<td><code dir="auto">arc</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-glint-opacity</code></td>
+<td>A band of the glare’s color that sweeps a closed cell under the pointer</td>
+<td><code dir="auto">0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-rim</code></td>
+<td>A light line inside the edges of closed cells</td>
+<td><code dir="auto">#ffffff</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-rim-opacity</code></td>
+<td>The rim light’s opacity on the edges it faces; <code dir="auto">0</code> for none</td>
+<td><code dir="auto">0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-rim-width</code></td>
+<td>The rim light’s width, in pixels, from <code dir="auto">0</code> to <code dir="auto">16px</code></td>
+<td><code dir="auto">1px</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-rim-angle</code></td>
+<td>Which edges the rim light faces, clockwise from the top</td>
+<td><code dir="auto">180deg</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-shade</code></td>
+<td>The shade on closed cells, darkest at the edge away from the light</td>
+<td><code dir="auto">#000000</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-shade-opacity</code></td>
+<td>The closed cells’ shade at its darkest; <code dir="auto">0</code> for none</td>
+<td><code dir="auto">0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-shade-depth</code></td>
+<td>How far both shades reach into a cell, as a share of the cell, <code dir="auto">0</code>–<code dir="auto">1</code></td>
+<td><code dir="auto">0.5</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-open-shade</code></td>
+<td>The shade on open cells, darkest under the lit edge</td>
+<td><code dir="auto">#000000</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--cell-open-shade-opacity</code></td>
+<td>The open cells’ shade at its darkest; <code dir="auto">0</code> for none</td>
+<td><code dir="auto">0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Angles take <code dir="auto">deg</code>, <code dir="auto">turn</code>, <code dir="auto">rad</code>, or <code dir="auto">grad</code>, or <code dir="auto">0</code> alone. A bare number such as
+<code dir="auto">15</code> is refused and takes the default. How the light draws a cell:</p>
+<ol>
+<li>Each layer runs across the cell along the light, from the edge facing it to
+the far edge, so it fits every cell shape. A triangle’s glare sits in its tip
+when the tip points at the light.</li>
+<li>The shade mixes into the cell’s own color, darkest at its edge and gone at
+the depth you set. A pressed cell takes the open cells’ shade, so it looks
+pushed in, and so does the cell of the mine you opened.</li>
+<li>The glare covers the cell inset by <code dir="auto">--cell-bevel</code>, out to its extent, and
+fades from <code dir="auto">--cell-gloss-opacity</code> to <code dir="auto">--cell-gloss-fade</code>. It draws over the
+sheen, so most lit themes set the sheen to no alpha.</li>
+<li>The rim light fades out over 60% of the cell from the edges it faces, and its
+width stops at 30% of the cell’s inradius. <code dir="auto">180deg</code> lights the bottom edges,
+like light coming through candy.</li>
+<li>The glint runs once each time the pointer moves onto a closed cell, and never
+with Reduce Motion on.</li>
+<li><code dir="auto">light-dark()</code> works in the colors, not in the opacities. To make a shade
+gentler in one mode, give it a lighter color there.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="marks-and-effects">Marks and effects</h3><a class="sl-anchor-link" href="#marks-and-effects"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Marks and effects”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--flag</code></td>
+<td>The flag’s cloth</td>
+<td><code dir="auto">#ff7043</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--flag-outline</code></td>
+<td>The thin outline that keeps the flag visible on its cell</td>
+<td><code dir="auto">#14161b</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--flag-pole</code></td>
+<td>The flag’s pole and base</td>
+<td><code dir="auto">#e6e8ee</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--question</code></td>
+<td>The question mark</td>
+<td><code dir="auto">#f0e442</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--question-outline</code></td>
+<td>An outline around the question mark, or <code dir="auto">none</code></td>
+<td><code dir="auto">none</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--mine</code></td>
+<td>The mine’s body</td>
+<td><code dir="auto">#0e0f12</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--mine-spark</code></td>
+<td>The mine’s spikes and rim</td>
+<td><code dir="auto">#f07848</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--mine-spikes</code></td>
+<td>How many spikes the mine has, <code dir="auto">0</code> to <code dir="auto">12</code></td>
+<td><code dir="auto">4</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--hint</code></td>
+<td>The ring around a cell the hint says to open</td>
+<td><code dir="auto">#56b4e9</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--focus</code></td>
+<td>The keyboard focus ring</td>
+<td><code dir="auto">#ffffff</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--win</code></td>
+<td>The glow and confetti when you win</td>
+<td><code dir="auto">#2fc79c</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="app-icon">App icon</h3><a class="sl-anchor-link" href="#app-icon"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “App icon”</span></a></div>
+<p>While Polymine runs, the window’s icon is a mine on a plate in the theme’s
+colors. On Windows that’s the title bar, the taskbar, and Alt+Tab; macOS has no
+window icon. By default the icon takes its colors from the board:</p>
+<ol>
+<li>The plate takes the board plate, or the open cell when the plate is <code dir="auto">none</code>.
+In light mode a dark plate turns light, and in dark mode a light one turns
+dark.</li>
+<li>The spikes take the closed cell.</li>
+<li>The ball takes <code dir="auto">--mine</code>, and one lit tip takes <code dir="auto">--mine-spark</code>.</li>
+</ol>
+<p>Set these to choose its colors yourself:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--icon-plate</code></td>
+<td>The plate behind the mine, or <code dir="auto">none</code> for derived</td>
+<td><code dir="auto">none</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--icon-metal</code></td>
+<td>The spikes, the halo, and the plate’s edge</td>
+<td><code dir="auto">none</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--icon-mine</code></td>
+<td>The mine’s ball</td>
+<td><code dir="auto">none</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--icon-spark</code></td>
+<td>The lit tip of one spike</td>
+<td><code dir="auto">none</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="numbers">Numbers</h3><a class="sl-anchor-link" href="#numbers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Numbers”</span></a></div>
+<p><code dir="auto">--number-1</code> to <code dir="auto">--number-14</code> color the counts. Crosses gives a cell up to 14
+neighbors, and Triangles, Shards, Snub squares, Bands, and Rosettes up to 12.
+Polymine ignores <code dir="auto">--number-15</code> and up, and the log says so.</p>
+<ol>
+<li>Set the colors from <code dir="auto">--number-1</code> up. The list ends at the first number you
+leave out, so <code dir="auto">--number-1</code> to <code dir="auto">--number-8</code> makes a list of eight.</li>
+<li>With <code dir="auto">digits</code>, a count past the end of the list takes the colors again from
+the start: with eight colors, 9 looks like 1. The built-in digit themes set
+12, so only Crosses repeats a color.</li>
+<li>With <code dir="auto">colors</code>, give every count up to 14 a look of its own. Past the end of
+the list, the last color stands for every larger count.</li>
+<li><code dir="auto">--number-ring-from</code> gives high counts a second cue that works on every cell
+shape. From that count up, the color fills a band inside the cell’s edge and
+the middle stays open. Pride and Spectrum ring 9 to 14 in the colors of 1 to
+6, with <code dir="auto">--number-9: var(--number-1);</code> and so on, so a ring in the first
+color means 9. A ring and a fill can share a color; counts drawn alike can’t.</li>
+<li>With <code dir="auto">colors</code>, a key under the board shows every count the board can reach.
+The cell under the pointer or the keyboard focus shows its count as a digit,
+and its entry in the key lights up. A player can turn the key off in Settings
+for a harder game.</li>
+<li><code dir="auto">--number-shadow</code> and <code dir="auto">--number-shadow-opacity</code>, <code dir="auto">#000000</code> and <code dir="auto">0</code> by
+default, put a soft shadow under each digit, away from the light. A white one
+in a light theme reads as an engraved digit.</li>
+<li>A theme that sets no number colors gets these 12: <code dir="auto">#56b4e9</code>, <code dir="auto">#2fc79c</code>,
+<code dir="auto">#f07848</code>, <code dir="auto">#d88cc0</code>, <code dir="auto">#e9a23b</code>, <code dir="auto">#f0e442</code>, <code dir="auto">#b9c3ff</code>, <code dir="auto">#dfe3ea</code>, <code dir="auto">#ff8fa3</code>,
+<code dir="auto">#8fe3d2</code>, <code dir="auto">#c7a7ff</code>, and <code dir="auto">#ffc9a8</code>.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="window-chrome">Window chrome</h3><a class="sl-anchor-link" href="#window-chrome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Window chrome”</span></a></div>
+<p>A theme may also restyle the window around the board: the toolbar, menus, and
+dialogs. It can set only these tokens, and Polymine ignores any other. Leave
+them all out to keep the system’s look, as the built-in themes that follow the
+system’s mode do. Midnight and the themes after code editors set their own.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it colors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--text</code>, <code dir="auto">--text-dim</code></td>
+<td>Text, and quieter text such as help lines</td>
+</tr>
+<tr>
+<td><code dir="auto">--accent</code>, <code dir="auto">--accent-hover</code>, <code dir="auto">--on-accent</code></td>
+<td>Selected items and primary buttons, and text on them</td>
+</tr>
+<tr>
+<td><code dir="auto">--on-menu-highlight</code></td>
+<td>Text on the highlighted menu item</td>
+</tr>
+<tr>
+<td><code dir="auto">--danger</code>, <code dir="auto">--warning</code></td>
+<td>Error and warning text</td>
+</tr>
+<tr>
+<td><code dir="auto">--window</code></td>
+<td>The window’s background when it’s opaque</td>
+</tr>
+<tr>
+<td><code dir="auto">--window-image</code></td>
+<td>Gradients painted over that background</td>
+</tr>
+<tr>
+<td><code dir="auto">--control</code>, <code dir="auto">--control-hover</code>, <code dir="auto">--control-pressed</code></td>
+<td>Buttons and fields</td>
+</tr>
+<tr>
+<td><code dir="auto">--subtle-hover</code>, <code dir="auto">--subtle-pressed</code></td>
+<td>Rows and icon buttons under the pointer</td>
+</tr>
+<tr>
+<td><code dir="auto">--stroke</code>, <code dir="auto">--stroke-strong</code>, <code dir="auto">--divider</code></td>
+<td>Outlines and dividers</td>
+</tr>
+<tr>
+<td><code dir="auto">--surface</code>, <code dir="auto">--layer</code></td>
+<td>Dialogs, menus, and panels</td>
+</tr>
+<tr>
+<td><code dir="auto">--shadow</code></td>
+<td>The shadow under dialogs and menus, as a <code dir="auto">box-shadow</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--accent-image</code></td>
+<td>A gradient that replaces the primary button’s accent</td>
+</tr>
+</tbody>
+</table>
+<p>The gradient tokens take <code dir="auto">linear-gradient()</code>, <code dir="auto">radial-gradient()</code>,
+<code dir="auto">conic-gradient()</code>, and their <code dir="auto">repeating-</code> forms, and <code dir="auto">--window-image</code> also
+takes <code dir="auto">none</code>. When a theme sets no <code dir="auto">--accent</code>, the system accent fills in
+<code dir="auto">--accent</code>, <code dir="auto">--accent-hover</code>, and <code dir="auto">--on-accent</code>, and any of them the theme sets
+wins. A theme that sets <code dir="auto">--accent</code> gets none of the system values, so set all
+three together.</p>
+<ol>
+<li>A token you leave out keeps the system’s value for the theme’s mode. Set the
+tokens that sit on each other together: a theme with its own <code dir="auto">--surface</code> also
+needs <code dir="auto">--text</code> and <code dir="auto">--text-dim</code> that read on it.</li>
+<li><code dir="auto">--on-accent</code> is the text on every accent fill, including primary buttons
+painted with <code dir="auto">--accent-image</code>. That gradient also stays on hover, so check
+the text against both ends of it.</li>
+<li><code dir="auto">--on-menu-highlight</code> is white in both modes unless the theme sets it.</li>
+<li>The board’s own font comes from <code dir="auto">--board-font</code>. The window’s text keeps the
+system font.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="limits">Limits</h2><a class="sl-anchor-link" href="#limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limits”</span></a></div>
+<p>These limits keep a theme small, fast to read, and harmless.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">theme.css</code></td>
+<td>32 KiB, up to 300 variables, names up to 64 characters, values up to 1,000 characters</td>
+</tr>
+<tr>
+<td>Each SVG</td>
+<td>32 KiB</td>
+</tr>
+<tr>
+<td><code dir="auto">preview.png</code></td>
+<td>256 KiB, at most 1024 by 1024 pixels</td>
+</tr>
+<tr>
+<td><code dir="auto">README.md</code>, <code dir="auto">LICENSE</code>, <code dir="auto">LICENSE.md</code>, <code dir="auto">LICENSE.txt</code></td>
+<td>64 KiB each; Polymine never reads them</td>
+</tr>
+<tr>
+<td>All files in one theme together</td>
+<td>1 MiB</td>
+</tr>
+<tr>
+<td>Entries in one theme folder</td>
+<td>64, hidden files included</td>
+</tr>
+<tr>
+<td>Themes</td>
+<td>64; folders past that, in name order, are skipped</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-gets-refused">What gets refused</h2><a class="sl-anchor-link" href="#what-gets-refused"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What gets refused”</span></a></div>
+<p>A theme is skipped when any of these is true. Themes in Settings lists it at the
+bottom, as “dusk didn’t load:” and the reason.</p>
+<ol>
+<li><strong>Files other than the ones above.</strong> Names must match exactly, case included:
+<code dir="auto">Theme.css</code> or <code dir="auto">notes.txt</code> is refused. Hidden files, such as <code dir="auto">.DS_Store</code>, and
+the files Windows leaves, <code dir="auto">Thumbs.db</code> and <code dir="auto">desktop.ini</code>, are ignored.</li>
+<li><strong>Subfolders and links.</strong> A theme holds only plain files, and Polymine never
+follows a link or reads a hard-linked file, so a theme can’t point at other
+files on your disk.</li>
+<li><strong>Anything that could load or run something.</strong>
+<ol>
+<li>In <code dir="auto">theme.css</code>: <code dir="auto">url()</code>, <code dir="auto">@import</code>, backslash escapes, <code dir="auto">!important</code>, the
+characters <code dir="auto">@</code>, <code dir="auto">{</code>, <code dir="auto">}</code>, <code dir="auto">&lt;</code>, <code dir="auto">&gt;</code>, and <code dir="auto">!</code> in a value, and any function
+besides colors, <code dir="auto">color-mix()</code>, <code dir="auto">light-dark()</code>, <code dir="auto">var()</code>, <code dir="auto">calc()</code>, <code dir="auto">min()</code>,
+<code dir="auto">max()</code>, <code dir="auto">clamp()</code>, and gradients.</li>
+<li>In an SVG: scripts, <code dir="auto">foreignObject</code>, DOCTYPE and entity declarations,
+<code dir="auto">javascript:</code> links, and anything that points outside the file. That’s an
+<code dir="auto">href</code>, <code dir="auto">xlink:href</code>, or <code dir="auto">src</code> on any element that doesn’t start with <code dir="auto">#</code>,
+including a <code dir="auto">data:</code> URL, and a <code dir="auto">url()</code> anywhere in the file, comments
+included, that doesn’t start with <code dir="auto">#</code>. <code dir="auto">@import</code>, <code dir="auto">image-set()</code>,
+<code dir="auto">xml:base</code>, an animation of <code dir="auto">href</code>, and processing instructions other than
+<code dir="auto">&lt;?xml ...?&gt;</code> are refused too. Namespace declarations such as
+<code dir="auto">xmlns:xlink</code> are fine. Polymine reads the SVG files when you pick the
+theme, so a refused one shows in the log, as <code dir="auto">could not read theme</code>, and
+the theme draws its own marks instead.</li>
+<li>Polymine looks for <code dir="auto">url(</code>, <code dir="auto">@import</code>, and backslashes in the whole of
+<code dir="auto">theme.css</code>, comments and the header included. A header line such as
+<code dir="auto">Description: see url(...)</code> gets the theme skipped.</li>
+</ol>
+</li>
+<li><strong>A broken <code dir="auto">theme.css</code>.</strong> A missing header line, a <code dir="auto">Format</code> newer than
+Polymine reads, a selector other than <code dir="auto">:root</code>, a property that isn’t a
+variable, a declaration of <code dir="auto">--system-accent</code>, unbalanced parentheses, an
+unclosed string or comment, more than 300 variables, or text that isn’t
+UTF-8. An SVG with no <code dir="auto">&lt;svg</code> element or with broken markup, such as an
+attribute without quotes, and a <code dir="auto">preview.png</code> that isn’t a real PNG are
+refused too.</li>
+<li><strong>A folder name a built-in theme uses or used,</strong> such as <code dir="auto">frost</code>, or
+<code dir="auto">velvet</code>, an old id of Dracula. Rename the folder.</li>
+</ol>
+<p>A value that’s merely wrong, such as <code dir="auto">--board-gap: 3em</code>, doesn’t skip the theme.
+That variable takes its default, and the log says so.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="troubleshooting">Troubleshooting</h2><a class="sl-anchor-link" href="#troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Troubleshooting”</span></a></div>
+<p>When a theme doesn’t show up, or looks wrong:</p>
+<ol>
+<li>Open Settings, then Themes. The bottom of the page names each skipped folder
+and why.</li>
+<li>Make sure the folder sits directly inside <code dir="auto">themes</code>, not inside another
+folder, and that its name is lowercase.</li>
+<li>Read the log for the details, such as a variable that took its default. Lines
+about themes start with <code dir="auto">skipped theme</code> or <code dir="auto">theme &lt;id&gt;:</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Log file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code dir="auto">~/Library/Logs/dev.uvw.polymine/Polymine.log</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code dir="auto">%LOCALAPPDATA%\dev.uvw.polymine\logs\Polymine.log</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code dir="auto">~/.local/share/dev.uvw.polymine/logs/Polymine.log</code></td>
+</tr>
+</tbody>
+</table>
+<p>A portable copy writes its log to <code dir="auto">data\logs</code>. If you use the command line,
+<code dir="auto">polymine-cli log</code> prints the end of the log, and <code dir="auto">polymine-cli paths</code> shows
+where the themes folder is.</p>
+</div>
+								<div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3>
+	<a href="/polymine/cli/" rel="prev" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Previous
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Command line</span>
+		</span>
+	</a>
+	<a href="/polymine/whats-new/" rel="next" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Next
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>What&#39;s new</span>
+		</span>
+	</a>
+</div>
+<footer class="site-footer docs" data-astro-cid-nns7i3if>
+  <div class="footer-grid" data-astro-cid-nns7i3if>
+    <div data-astro-cid-nns7i3if>
+      <a class="brand" href="/polymine/" data-astro-cid-nns7i3if><span class="brand-lockup" data-astro-cid-6xnqtudh>
+  <img src="/polymine/assets/icon.svg" alt="" width="28" height="28" data-astro-cid-6xnqtudh>
+  <span data-astro-cid-6xnqtudh>Polymine</span>
+</span></a>
+      <p class="footer-text" data-astro-cid-nns7i3if>
+        Free and open source under the 
+        <a href="https://github.com/uvw/polymine/blob/main/LICENSE-MIT" data-astro-cid-nns7i3if>MIT</a> or 
+        <a href="https://github.com/uvw/polymine/blob/main/LICENSE-APACHE" data-astro-cid-nns7i3if>Apache 2.0</a> license.
+      </p>
+    </div>
+    <nav aria-label="Project links" data-astro-cid-nns7i3if>
+      <ul class="footer-links" data-astro-cid-nns7i3if>
+        <li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine" data-astro-cid-nns7i3if>GitHub</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/releases/latest" data-astro-cid-nns7i3if>Releases</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/issues" data-astro-cid-nns7i3if>Report a problem</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/security/policy" data-astro-cid-nns7i3if>Security</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/blob/main/CONTRIBUTING.md" data-astro-cid-nns7i3if>Contributing</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="/polymine/design/" data-astro-cid-nns7i3if>Design</a>
+            </li>
+      </ul>
+    </nav>
+    <p class="legal" data-astro-cid-nns7i3if>
+      Inspired by FastMines by Sergey Krivulya.
+    </p>
+  </div>
+</footer>
+							</div>
+</div>
+						
+				</main>
+			</div>
+</div>
+		</div>
+</div>
+	</body>
+</html>

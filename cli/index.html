@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz>
+	<head>
+		<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Command line · Polymine</title><link rel="canonical" href="https://uvw.github.io/polymine/cli/"/><link rel="sitemap" href="/polymine/sitemap-index.xml"/><link rel="icon" href="/polymine/assets/favicon-32.png" sizes="32x32"/><link rel="apple-touch-icon" href="/polymine/assets/apple-touch-icon.png"/><link rel="shortcut icon" href="/polymine/assets/icon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.1"/><meta property="og:title" content="Command line"/><meta property="og:type" content="article"/><meta property="og:url" content="https://uvw.github.io/polymine/cli/"/><meta property="og:locale" content="en"/><meta property="og:description" content="polymine-cli plays Polymine from a terminal or a coding agent and prints JSON: its commands, instances, gist sync, output contract, and exit codes."/><meta property="og:site_name" content="Polymine"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="polymine-cli plays Polymine from a terminal or a coding agent and prints JSON: its commands, instances, gist sync, output contract, and exit codes."/><meta property="og:image" content="https://uvw.github.io/polymine/assets/social-preview.png"/><meta property="og:image:width" content="1280"/><meta property="og:image:height" content="640"/><meta property="og:image:alt" content="The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons."/><meta name="twitter:image" content="https://uvw.github.io/polymine/assets/social-preview.png"/><meta name="twitter:image:alt" content="The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons."/>
+		
+		
+<script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>
+		<link rel="stylesheet" href="/polymine/_astro/print.C9eyqPGL.css" media="print">
+	<link rel="stylesheet" href="/polymine/_astro/middleware.CfGhmGPj.css">
+<style>.brand-lockup[data-astro-cid-6xnqtudh]{color:var(--text);align-items:center;gap:.6rem;font-size:1.2rem;font-weight:700;display:inline-flex}img[data-astro-cid-6xnqtudh]{display:block}.site-footer[data-astro-cid-nns7i3if]{border-top:1px solid var(--line);padding-block:2rem;font-size:.9375rem;line-height:1.6}.site-footer[data-astro-cid-nns7i3if].docs{margin-top:2rem}.site-footer[data-astro-cid-nns7i3if] p[data-astro-cid-nns7i3if]{margin:0}.footer-grid[data-astro-cid-nns7i3if]{gap:1.25rem;display:grid}@media (width>=48rem){.footer-grid[data-astro-cid-nns7i3if]{grid-template-columns:1fr auto;align-items:start}}.brand[data-astro-cid-nns7i3if]{text-decoration:none}.site-footer[data-astro-cid-nns7i3if] [data-astro-cid-nns7i3if]:is(.footer-text,.legal){color:var(--dim);margin-top:.75rem}.footer-text[data-astro-cid-nns7i3if] a[data-astro-cid-nns7i3if]{color:inherit}.footer-links[data-astro-cid-nns7i3if]{flex-wrap:wrap;gap:.5rem 1.25rem;margin:0;padding:0;list-style:none;display:flex}.footer-links[data-astro-cid-nns7i3if] a[data-astro-cid-nns7i3if]{color:var(--text)}.legal[data-astro-cid-nns7i3if]{grid-column:1/-1;font-size:.8125rem}.site-header[data-astro-cid-fzpbxy5g].home{border-bottom:1px solid var(--line)}.site-header[data-astro-cid-fzpbxy5g].docs,.docs[data-astro-cid-fzpbxy5g] .header-row[data-astro-cid-fzpbxy5g]{height:100%}.header-row[data-astro-cid-fzpbxy5g]{justify-content:space-between;align-items:center;gap:1rem;min-height:3.5rem;display:flex}.brand[data-astro-cid-fzpbxy5g]{flex-shrink:0;text-decoration:none;display:inline-flex}.nav-list[data-astro-cid-fzpbxy5g]{flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin:0;padding:0;list-style:none;display:flex}.nav-list[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]{color:var(--dim);white-space:nowrap;align-items:center;gap:.4rem;font-size:.9375rem;text-decoration:none;display:inline-flex}.nav-list[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g]:hover,.nav-list[data-astro-cid-fzpbxy5g] a[data-astro-cid-fzpbxy5g][aria-current=page]{color:var(--text)}.nav-github[data-astro-cid-fzpbxy5g] svg{display:block}@media (width<=47.99rem){.home[data-astro-cid-fzpbxy5g] .nav-section[data-astro-cid-fzpbxy5g]{display:none}}@media (width<=71.99rem){.docs[data-astro-cid-fzpbxy5g] .nav-section[data-astro-cid-fzpbxy5g]{display:none}}@media (width<=49.99rem){.docs[data-astro-cid-fzpbxy5g] .nav-github-item[data-astro-cid-fzpbxy5g]{display:none}}
+</style><script type="module" src="/polymine/_astro/page.cNngjUgL.js"></script></head>
+	<body data-astro-cid-g5ptsecz>
+		<a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a>
+		<div class="page sl-flex" data-astro-cid-yntsjkba>
+	<header class="header" data-astro-cid-yntsjkba><script type="module" src="/polymine/_astro/Search.astro_astro_type_script_index_0_lang.Bo1uOozS.js"></script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><div data-astro-cid-fzpbxy5g="true" class="site-header docs">
+  <div class="header-row" data-astro-cid-fzpbxy5g>
+    <a class="brand" href="/polymine/" aria-label="Polymine home" data-astro-cid-fzpbxy5g>
+      <span class="brand-lockup" data-astro-cid-6xnqtudh>
+  <img src="/polymine/assets/icon.svg" alt="" width="28" height="28" data-astro-cid-6xnqtudh>
+  <span data-astro-cid-6xnqtudh>Polymine</span>
+</span>
+    </a>
+    <div class="site-search" data-astro-cid-ktgj4fl6><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true">
+	<button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o>
+		<svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+		<span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span>
+		<kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o>
+			<kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd>
+		</kbd>
+	</button>
+
+	<dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o>
+		<div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o>
+			
+			<button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>
+				Cancel
+			</button>
+			<div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div>
+		</div>
+	</dialog>
+</site-search>
+
+
+<script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script>
+
+</div>
+    <nav aria-label="Sections" data-astro-cid-fzpbxy5g>
+      <ul class="nav-list" data-astro-cid-fzpbxy5g>
+        <li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/download/" data-astro-cid-fzpbxy5g>
+                Download
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/features/" data-astro-cid-fzpbxy5g>
+                Features
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/cli/" aria-current="page" data-astro-cid-fzpbxy5g>
+                Command line
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/creating-a-theme/" data-astro-cid-fzpbxy5g>
+                Themes
+              </a>
+            </li><li class="nav-section" data-astro-cid-fzpbxy5g>
+              <a href="/polymine/whats-new/" data-astro-cid-fzpbxy5g>
+                What&#39;s new
+              </a>
+            </li>
+        <li class="nav-github-item" data-astro-cid-fzpbxy5g>
+          <a class="nav-github" href="https://github.com/uvw/polymine" data-astro-cid-fzpbxy5g>
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+  <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+</svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="site-theme" data-astro-cid-ktgj4fl6><starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+</div>
+  </div>
+</div></header>
+	<nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba>
+		<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg>
+	<svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg>
+	<svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg>
+	<span class="sr-only" data-astro-cid-r2osgdlg>Menu</span>
+</button>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script>
+		<script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true">
+			<div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="076t5w6" data-astro-cid-ipdry5cl="true">
+	<script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>
+
+	<ul class="top-level" data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/download/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Download and install</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<details open data-astro-cid-rmhv4bp6>
+				<summary data-astro-cid-rmhv4bp6>
+					<span class="group-label" data-astro-cid-rmhv4bp6>
+						<span class="large" data-astro-cid-rmhv4bp6>Features</span>
+						
+					</span>
+					<svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</summary>
+				<sl-sidebar-restore data-index="0"></sl-sidebar-restore>
+				<ul data-astro-cid-rmhv4bp6>
+	<li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Overview</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/tilings/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Tilings</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/levels/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Levels and boards</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/assistant/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>The assistant</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/themes/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Themes</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/statistics/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Statistics and champions</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/accessibility/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Accessibility and keys</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/languages/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Languages</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/command-line/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Command line and agents</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/features/saves-and-data/" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Saves, updates, and your data</span>
+				
+			</a>
+	</li>
+</ul>
+			</details>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/cli/" aria-current="page" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Command line</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/creating-a-theme/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>Creating a theme</span>
+				
+			</a>
+	</li><li data-astro-cid-rmhv4bp6>
+		<a href="/polymine/whats-new/" class="large" data-astro-cid-rmhv4bp6>
+				<span data-astro-cid-rmhv4bp6>What&#39;s new</span>
+				
+			</a>
+	</li>
+</ul>
+
+	<script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script>
+</sl-sidebar-state-persist>
+
+<div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh>
+	<div class="social-icons" data-astro-cid-p4azlveh>
+		<a href="https://github.com/uvw/polymine" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq>
+			<span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span>
+			<svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>
+		</a>
+	</div>
+	<starlight-theme-select data-astro-cid-smhvfpqh="true">
+	
+	<label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb>
+	<span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span>
+	<span class="icon label-icon" data-astro-cid-2z5xp7gb>
+		
+			<svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg>
+			<svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg>
+			<svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg>
+		
+	</span>
+	<select autocomplete="off" data-astro-cid-2z5xp7gb>
+		<option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option>
+	</select>
+	<svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+</label>
+</starlight-theme-select>
+
+
+<script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script>
+
+
+
+
+	
+
+
+</div></div></div>
+		</sl-sidebar-pane>
+	</nav>
+	<div class="main-frame" data-astro-cid-yntsjkba>
+			
+			<script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script>
+			<div class="lg:sl-flex" data-astro-cid-lrzkfocr>
+	<aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr>
+		<div class="right-sidebar" data-astro-cid-lrzkfocr>
+		<div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true">
+	<nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze>
+		<details id="starlight__mobile-toc" data-astro-cid-66cqc7ze>
+			<summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze>
+				<span class="toggle sl-flex" data-astro-cid-66cqc7ze>
+					On this page
+					<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg>
+				</span>
+				<span class="display-current" data-astro-cid-66cqc7ze></span>
+			</summary>
+			<div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#putting-it-on-path" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Putting it on PATH</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#targets" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Targets</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#instances" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Instances</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#how-it-talks-to-the-app" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>How it talks to the app</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#headless-games" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Headless games</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#commands" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Commands</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#folders" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Folders</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#themes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Themes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#sharing-history" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sharing history</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#output-contract" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Output contract</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#exit-codes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Exit codes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#error-codes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Error codes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#for-coding-agents" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>For coding agents</span></a>
+		
+	</li>
+</ul></div>
+		</details>
+	</nav>
+</mobile-starlight-toc>
+
+
+
+<script type="module" src="/polymine/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div>
+		<div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx>
+			<div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3">
+	<nav aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">On this page</h2>
+		<ul style="--depth: 0;" data-astro-cid-jugkfwgx>
+	<li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#putting-it-on-path" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Putting it on PATH</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#targets" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Targets</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#instances" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Instances</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#how-it-talks-to-the-app" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>How it talks to the app</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#headless-games" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Headless games</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#commands" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Commands</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#folders" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Folders</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#themes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Themes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#sharing-history" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sharing history</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#output-contract" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Output contract</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#exit-codes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Exit codes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#error-codes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Error codes</span></a>
+		
+	</li><li style="--depth: 0;" data-astro-cid-jugkfwgx>
+		<a href="#for-coding-agents" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>For coding agents</span></a>
+		
+	</li>
+</ul>
+	</nav>
+</starlight-toc>
+
+<script type="module" src="/polymine/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div>
+		</div>
+	</div>
+	</aside>
+	<div class="main-pane" data-astro-cid-lrzkfocr>
+				
+				<main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz>
+					
+					
+					
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<h1 id="_top" data-astro-cid-bebwqqxs>Command line</h1>
+								</div>
+</div>
+							<div class="content-panel" data-astro-cid-a7po4psb>
+	<div class="sl-container" data-astro-cid-a7po4psb>
+								<div class="sl-markdown-content"><p><code dir="auto">polymine-cli</code> plays Polymine from a terminal and prints JSON. It drives a
+running Polymine window, where every move animates, or plays headless games of
+its own. Coding agents use it through the skill it prints with
+<code dir="auto">polymine-cli skill</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="putting-it-on-path">Putting it on PATH</h2><a class="sl-anchor-link" href="#putting-it-on-path"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Putting it on PATH”</span></a></div>
+<p>The installers bundle <code dir="auto">polymine-cli</code> with the app; the README’s
+<a href="/polymine/features/command-line/#command-line">Command line</a> section says where.</p>
+<p>On Windows, the installer runs <code dir="auto">polymine-cli link</code> to put the install folder on
+the user’s <code dir="auto">PATH</code>. The uninstaller runs <code dir="auto">polymine-cli unlink</code> to take it off,
+and an update leaves it in place. <code dir="auto">link</code> and <code dir="auto">unlink</code> edit the user’s <code dir="auto">PATH</code> in
+the registry and keep its type, so <code dir="auto">%VARIABLES%</code> in it stay unexpanded. They
+ignore <code dir="auto">--dir</code> on Windows.</p>
+<p>On macOS and Linux, <code dir="auto">link</code> links the executable into <code dir="auto">~/.local/bin</code>, or the
+folder <code dir="auto">--dir</code> names, and <code dir="auto">unlink</code> removes that link. Its reply’s <code dir="auto">onPath</code> says
+whether that folder is on <code dir="auto">PATH</code> already. A stock macOS <code dir="auto">PATH</code> lacks
+<code dir="auto">~/.local/bin</code>, so the reply then carries a <code dir="auto">hint</code> with the line to add.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="targets">Targets</h2><a class="sl-anchor-link" href="#targets"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Targets”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>The default instance: Polymine as normally launched</td>
+</tr>
+<tr>
+<td><code dir="auto">--instance &lt;NAME&gt;</code></td>
+<td>A named instance, also set by <code dir="auto">POLYMINE_INSTANCE</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--local &lt;GAME&gt;</code></td>
+<td>A headless game saved under that name. No app needed.</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">--local</code> wins over an instance set only by <code dir="auto">POLYMINE_INSTANCE</code>, while
+<code dir="auto">--instance</code> with <code dir="auto">--local</code> is a usage error. The CLI never falls back from one
+target to another. When the instance isn’t running, it exits with code 3.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="instances">Instances</h2><a class="sl-anchor-link" href="#instances"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Instances”</span></a></div>
+<p>Every launch is an instance. A normal launch is <code dir="auto">default</code>. Starting the app with
+<code dir="auto">POLYMINE_INSTANCE=&lt;name&gt;</code>, or <code dir="auto">--instance &lt;name&gt;</code>, starts a named instance that
+runs beside the default one:</p>
+<ol>
+<li>It keeps its settings and history in <code dir="auto">instances/&lt;name&gt;</code> under the app’s data
+folder, so it never touches the player’s games.</li>
+<li><code dir="auto">POLYMINE_DATA_DIR=&lt;folder&gt;</code> puts settings, history, logs, and the CLI’s
+headless games in one folder instead, for tests that start from nothing.</li>
+<li>On Windows and Linux its window title ends with the name in parentheses. It
+skips the saved window position, and its log is <code dir="auto">Polymine-&lt;name&gt;.log</code>.</li>
+<li>It registers itself in a per-user <code dir="auto">instances</code> folder and removes the entry on
+exit. <code dir="auto">polymine-cli instances</code> sends <code dir="auto">status</code> to every registered instance
+and lists the ones that answer, with an <code dir="auto">error</code> field for one that answered
+with an error. It deletes an entry only when nothing listens on its socket.</li>
+</ol>
+<p>Names use 1 to 24 ASCII letters, digits, <code dir="auto">-</code>, or <code dir="auto">_</code>. A second copy of a named
+instance exits at once.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-it-talks-to-the-app">How it talks to the app</h2><a class="sl-anchor-link" href="#how-it-talks-to-the-app"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How it talks to the app”</span></a></div>
+<p>Each instance listens on a local socket:</p>
+<ol>
+<li>On Windows, a named pipe called <code dir="auto">dev.uvw.polymine.&lt;SID&gt;.&lt;instance&gt;</code> that only
+that user can open. The name is predictable, so the CLI opens the pipe for
+identification only, which never lets the server act as the caller, and
+refuses a pipe whose server runs as another account. Another account on the
+same machine can’t open the pipe. If it takes the pipe’s name first, the CLI
+refuses it, the player’s own instance plays on without the CLI, and a named
+instance stops.</li>
+<li>On macOS and Linux, <code dir="auto">&lt;instance&gt;.sock</code> in the sockets folder that
+<a href="https://github.com/uvw/polymine/blob/main/docs/design.md#data-and-runtime-folders">design.md</a> names. The app won’t listen
+there, and the CLI won’t connect there, unless only the user owns and can
+open the folder.</li>
+</ol>
+<p>A portable copy adds a short tag of its data folder’s path after <code dir="auto">&lt;instance&gt;</code>,
+as in <code dir="auto">default.170b647e</code>. The CLI shipped beside it finds the same marker and
+computes the same tag, so the copy beside it is the one it reaches.</p>
+<p>A named instance whose socket fails to start logs the error and exits. The
+default instance keeps running without the CLI.</p>
+<p>Every call opens one connection, sends one JSON request line, reads one JSON
+reply line, and exits. Nothing stays resident. <code dir="auto">--timeout &lt;ms&gt;</code> sets how long
+the CLI waits for the reply: 10000 ms by default, and never less than 100 ms.
+The app reads at most 64 KiB per request and gives a client 5 seconds to send
+it. It answers up to 16 requests at once and turns more away with a <code dir="auto">busy</code>
+error.</p>
+<p>Requests carry a protocol version, and the app refuses other versions with
+<code dir="auto">version_mismatch</code>. It reads the version before the rest of the request, so a
+request from another version gets <code dir="auto">version_mismatch</code> even when its shape
+changed. The app answers through the same code its window uses, then tells the
+window what changed, so moves animate as if clicked.</p>
+<p>A move is checked in the same order on the app and headless paths. A finished
+game is <code dir="auto">not_playable</code>, then an empty cell list is <code dir="auto">usage</code>, then a cell off the
+board is <code dir="auto">invalid_cell</code>. The commands always send at least one cell, so only a
+raw protocol request can get the <code dir="auto">usage</code> error. Moves, hints, and steps from the
+CLI mark the game as assisted, so it never enters the champions table. A move
+resumes a paused game.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="headless-games">Headless games</h2><a class="sl-anchor-link" href="#headless-games"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Headless games”</span></a></div>
+<p><code dir="auto">--local &lt;game&gt;</code> saves a game as a small JSON file holding its configuration,
+seed, and moves. Its name uses 1 to 32 ASCII letters, digits, <code dir="auto">-</code>, or <code dir="auto">_</code>. Every
+call replays it on the engine, which is exact because mine placement is seeded.
+The files live in a <code dir="auto">games</code> folder in the runtime folder, in a portable copy’s
+<code dir="auto">data</code> folder, or under <code dir="auto">POLYMINE_DATA_DIR</code>;
+<a href="https://github.com/uvw/polymine/blob/main/docs/design.md#data-and-runtime-folders">design.md</a> gives the paths. Anyone who
+reads a file can rebuild its mines from the seed, so headless games are for
+practice and agents, not records.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="commands">Commands</h2><a class="sl-anchor-link" href="#commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Commands”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">status</code></td>
+<td>The instance or game, its folders and game status</td>
+</tr>
+<tr>
+<td><code dir="auto">board</code></td>
+<td>Every cell: id, state, number, center and neighbors</td>
+</tr>
+<tr>
+<td><code dir="auto">new [--tiling] [--level] [--seed]</code></td>
+<td>Starts a game</td>
+</tr>
+<tr>
+<td><code dir="auto">open &lt;cell&gt;...</code></td>
+<td>Clicks cells: opens closed ones, chords numbers</td>
+</tr>
+<tr>
+<td><code dir="auto">flag &lt;cell&gt;...</code>, <code dir="auto">unflag &lt;cell&gt;...</code></td>
+<td>Puts flags on or takes them off</td>
+</tr>
+<tr>
+<td><code dir="auto">hint</code></td>
+<td>The assistant’s next move, not played, or <code dir="auto">null</code></td>
+</tr>
+<tr>
+<td><code dir="auto">step</code></td>
+<td>The assistant plays one move, or replies <code dir="auto">null</code></td>
+</tr>
+<tr>
+<td><code dir="auto">stats [--tiling] [--level]</code></td>
+<td>Statistics and champions, from a running instance</td>
+</tr>
+<tr>
+<td><code dir="auto">theme list</code></td>
+<td>The instance’s themes and the one it shows</td>
+</tr>
+<tr>
+<td><code dir="auto">theme use &lt;id&gt;</code></td>
+<td>Switches the instance’s theme, as Settings does</td>
+</tr>
+<tr>
+<td><code dir="auto">instances</code></td>
+<td>Running instances</td>
+</tr>
+<tr>
+<td><code dir="auto">paths</code></td>
+<td>The instance, its socket, log, and folders</td>
+</tr>
+<tr>
+<td><code dir="auto">link [--dir]</code></td>
+<td>Puts <code dir="auto">polymine-cli</code> on <code dir="auto">PATH</code></td>
+</tr>
+<tr>
+<td><code dir="auto">unlink [--dir]</code></td>
+<td>Takes it off <code dir="auto">PATH</code> again</td>
+</tr>
+<tr>
+<td><code dir="auto">sync --gist &lt;id&gt;</code></td>
+<td>Shares the history through a GitHub gist</td>
+</tr>
+<tr>
+<td><code dir="auto">log [--lines N]</code></td>
+<td>The end of an instance’s log, 50 lines by default</td>
+</tr>
+<tr>
+<td><code dir="auto">describe</code></td>
+<td>Every command, flag, exit code and error code</td>
+</tr>
+<tr>
+<td><code dir="auto">skill</code></td>
+<td>The usage guide for coding agents</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">stats</code> defaults to the running game’s tiling and level. For a custom game it
+reads Beginner, since custom levels keep no statistics.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="folders">Folders</h2><a class="sl-anchor-link" href="#folders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Folders”</span></a></div>
+<p><code dir="auto">paths</code> and <code dir="auto">log</code> ask the running instance for its log and data folders, from
+its <code dir="auto">status</code>. An instance started with <code dir="auto">POLYMINE_DATA_DIR</code> then needs no such
+variable in the CLI’s shell. When the instance doesn’t answer, they come from
+the CLI’s own environment. <code dir="auto">paths</code> says which in <code dir="auto">source</code>: <code dir="auto">instance</code> or
+<code dir="auto">environment</code>. An instance that answered with an error, such as <code dir="auto">busy</code> or
+<code dir="auto">version_mismatch</code>, adds that error as <code dir="auto">instanceError</code>.</p>
+<p>The <code dir="auto">paths</code> reply holds these fields:</p>
+<ol>
+<li><code dir="auto">instance</code>, <code dir="auto">socket</code>, and <code dir="auto">registry</code>: the instance and where the CLI finds
+it.</li>
+<li><code dir="auto">log</code>, <code dir="auto">dataDir</code>, and <code dir="auto">themes</code>: the instance’s log file, data folder, and
+player themes folder, from <code dir="auto">source</code>.</li>
+<li><code dir="auto">games</code> and <code dir="auto">dataOverride</code>: the CLI’s headless games folder, and its own
+<code dir="auto">POLYMINE_DATA_DIR</code> or portable <code dir="auto">data</code> folder.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="themes">Themes</h2><a class="sl-anchor-link" href="#themes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Themes”</span></a></div>
+<p><code dir="auto">theme list</code> and <code dir="auto">theme use</code> need a running instance, and <code dir="auto">--local</code> is a usage
+error. They let a theme author switch themes and reload one from a terminal.</p>
+<p><code dir="auto">theme list</code> replies with the instance’s themes folder as <code dir="auto">folder</code>, the
+setting’s theme as <code dir="auto">current</code>, and every theme it can show under <code dir="auto">themes</code>, each
+with its <code dir="auto">id</code> and <code dir="auto">source</code>. Sources are <code dir="auto">builtIn</code>, <code dir="auto">experimental</code> for the
+built-in experiments a development build shows, and <code dir="auto">player</code> for a folder in the
+themes folder. <code dir="auto">skipped</code> lists the player’s folders the window leaves out, with
+each <code dir="auto">reason</code>, such as a broken file or a name a built-in theme has.</p>
+<p><code dir="auto">theme use &lt;id&gt;</code> sets the theme as Settings does: it saves the settings and adds
+the theme to the recent ones. The window reads the settings and the themes
+folder again, so using the current theme reloads its files after an edit. The
+reply holds <code dir="auto">theme</code>, its <code dir="auto">source</code>, and the <code dir="auto">previous</code> one. It’s settings, not
+play, so it never marks the game as assisted.</p>
+<p>An unknown id is <code dir="auto">invalid_value</code>, with a hint that lists the ids there are. So
+is a player theme whose folder breaks the rules, with the reason. The window
+checks the CSS as it loads it; a theme it can’t read shows the default instead,
+and <code dir="auto">log</code> says why.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sharing-history">Sharing history</h2><a class="sl-anchor-link" href="#sharing-history"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sharing history”</span></a></div>
+<p><code dir="auto">polymine-cli sync --gist &lt;id&gt;</code> shares an instance’s ranked games through a
+GitHub gist, so two machines end up with the same champions table. It reads the
+gist’s <code dir="auto">history.jsonl</code> and adds the ranked games the gist lacks from the
+instance’s own. It appends the ranked games the instance lacked to its
+<code dir="auto">history.jsonl</code>. Assisted, custom, and abandoned games stay on their machine,
+since statistics and champions never read them. A running app picks the added
+games up on its next start.</p>
+<p>Records merge by identity: two are the same game when every field this build
+knows matches. No game is lost or doubled, even one a newer build wrote with
+more fields. The gist keeps every line it held as it was, lines this build can’t
+read included.</p>
+<p>To set it up, put a GitHub token with the <code dir="auto">gist</code> scope in
+<code dir="auto">POLYMINE_GITHUB_TOKEN</code>. Create the gist first, private or not, and pass the id
+from its URL.</p>
+<p><code dir="auto">sync</code> reads and writes the files itself, so the app doesn’t have to run, and
+<code dir="auto">--local</code> doesn’t apply. It writes to the gist only when the gist lacks games. A
+history the GitHub API truncates, past about a megabyte, is read whole from the
+gist’s raw URL, up to 64 MiB. A missing token or a malformed id is a <code dir="auto">usage</code>
+error, and a network or GitHub failure is <code dir="auto">internal</code>.</p>
+<p>The reply holds these fields:</p>
+<ol>
+<li><code dir="auto">gist</code>: the gist’s id.</li>
+<li><code dir="auto">file</code>: the path of the local <code dir="auto">history.jsonl</code>.</li>
+<li><code dir="auto">games</code>: how many ranked games both now hold.</li>
+<li><code dir="auto">addedToGist</code> and <code dir="auto">addedHere</code>: how many games each side gained.</li>
+<li><code dir="auto">skippedLines</code>: how many local lines didn’t parse.</li>
+<li><code dir="auto">skippedGistLines</code>: how many gist lines this build can’t read. The gist keeps
+them.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="output-contract">Output contract</h2><a class="sl-anchor-link" href="#output-contract"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Output contract”</span></a></div>
+<ol>
+<li>Results go to stdout as JSON: indented in a terminal, one line when piped.
+<code dir="auto">--pretty</code> and <code dir="auto">--compact</code> force either.</li>
+<li><code dir="auto">--fields a,b.c</code> keeps only those dotted keys. Lists are projected element by
+element, and a missing key comes out as <code dir="auto">null</code>.</li>
+<li>A move’s reply lists only the cells that changed, with <code dir="auto">changed</code> false when
+none did, and the game’s <code dir="auto">status</code> and <code dir="auto">counters</code>. <code dir="auto">step</code> wraps that reply as
+<code dir="auto">move</code>, beside the <code dir="auto">suggestion</code> it played.</li>
+<li>Errors go to stderr as <code dir="auto">{"error": {"code", "message", "hint"}}</code>, and <code dir="auto">hint</code>
+is optional. Bad flags and arguments report this way too, with code <code dir="auto">usage</code>.
+Besides <code dir="auto">--help</code> and <code dir="auto">--version</code>, <code dir="auto">log</code> prints the log’s last lines and
+<code dir="auto">skill</code> prints Markdown, both as plain text on stdout. Every other command
+prints only JSON there, so piping it into <code dir="auto">jq</code> is safe.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="exit-codes">Exit codes</h2><a class="sl-anchor-link" href="#exit-codes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Exit codes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Success</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The request failed; the error’s <code dir="auto">code</code> says why</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Usage: bad flags or arguments, or missing setup</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The instance isn’t running</td>
+</tr>
+<tr>
+<td>4</td>
+<td>No reply in time</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The instance is busy; retry in a moment</td>
+</tr>
+</tbody>
+</table>
+<p>Missing setup is a game, a log, or a GitHub token that isn’t there, or <code dir="auto">stats</code>
+or <code dir="auto">theme</code> with <code dir="auto">--local</code>, since headless games keep no statistics or themes.</p>
+<p>Busy has its own code, apart from timeout. A busy app answered at once without
+playing anything, so a retry is safe. A move that timed out may still land.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="error-codes">Error codes</h2><a class="sl-anchor-link" href="#error-codes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Error codes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">not_running</code></td>
+<td>No instance of that name answers</td>
+</tr>
+<tr>
+<td><code dir="auto">timeout</code></td>
+<td>The instance didn’t reply in time</td>
+</tr>
+<tr>
+<td><code dir="auto">busy</code></td>
+<td>The instance turned the request away unplayed</td>
+</tr>
+<tr>
+<td><code dir="auto">usage</code></td>
+<td>A malformed request or missing setup</td>
+</tr>
+<tr>
+<td><code dir="auto">version_mismatch</code></td>
+<td>The CLI and the app speak different protocols</td>
+</tr>
+<tr>
+<td><code dir="auto">invalid_cell</code></td>
+<td>A cell id is outside the board</td>
+</tr>
+<tr>
+<td><code dir="auto">not_playable</code></td>
+<td>The game is over</td>
+</tr>
+<tr>
+<td><code dir="auto">invalid_value</code></td>
+<td>A value is out of range, or an unknown theme</td>
+</tr>
+<tr>
+<td><code dir="auto">internal</code></td>
+<td>Something failed in the app, on disk, or online</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="for-coding-agents">For coding agents</h2><a class="sl-anchor-link" href="#for-coding-agents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “For coding agents”</span></a></div>
+<p>Save the skill where your agent reads skills, as <code dir="auto">SKILL.md</code> in a folder of its
+own:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/polymine/_astro/ec.w36nc.css"><script type="module" src="/polymine/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">polymine-cli</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">skill</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">&gt;</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">SKILL.md</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="polymine-cli skill > SKILL.md"><div></div></button></div></figure></div>
+<p>The skill’s last section is a short snippet for a project’s <code dir="auto">AGENTS.md</code>. A
+permission rule such as <code dir="auto">Bash(polymine-cli:*)</code> lets the agent play without
+asking for each move.</p>
+</div>
+								<div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3>
+	<a href="/polymine/features/saves-and-data/" rel="prev" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Previous
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Saves, updates, and your data</span>
+		</span>
+	</a>
+	<a href="/polymine/creating-a-theme/" rel="next" data-astro-cid-b5raizh3>
+		<svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg>
+		<span data-astro-cid-b5raizh3>
+			Next
+			<br data-astro-cid-b5raizh3>
+			<span class="link-title" data-astro-cid-b5raizh3>Creating a theme</span>
+		</span>
+	</a>
+</div>
+<footer class="site-footer docs" data-astro-cid-nns7i3if>
+  <div class="footer-grid" data-astro-cid-nns7i3if>
+    <div data-astro-cid-nns7i3if>
+      <a class="brand" href="/polymine/" data-astro-cid-nns7i3if><span class="brand-lockup" data-astro-cid-6xnqtudh>
+  <img src="/polymine/assets/icon.svg" alt="" width="28" height="28" data-astro-cid-6xnqtudh>
+  <span data-astro-cid-6xnqtudh>Polymine</span>
+</span></a>
+      <p class="footer-text" data-astro-cid-nns7i3if>
+        Free and open source under the 
+        <a href="https://github.com/uvw/polymine/blob/main/LICENSE-MIT" data-astro-cid-nns7i3if>MIT</a> or 
+        <a href="https://github.com/uvw/polymine/blob/main/LICENSE-APACHE" data-astro-cid-nns7i3if>Apache 2.0</a> license.
+      </p>
+    </div>
+    <nav aria-label="Project links" data-astro-cid-nns7i3if>
+      <ul class="footer-links" data-astro-cid-nns7i3if>
+        <li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine" data-astro-cid-nns7i3if>GitHub</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/releases/latest" data-astro-cid-nns7i3if>Releases</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/issues" data-astro-cid-nns7i3if>Report a problem</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/security/policy" data-astro-cid-nns7i3if>Security</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="https://github.com/uvw/polymine/blob/main/CONTRIBUTING.md" data-astro-cid-nns7i3if>Contributing</a>
+            </li><li data-astro-cid-nns7i3if>
+              <a href="/polymine/design/" data-astro-cid-nns7i3if>Design</a>
+            </li>
+      </ul>
+    </nav>
+    <p class="legal" data-astro-cid-nns7i3if>
+      Inspired by FastMines by Sergey Krivulya.
+    </p>
+  </div>
+</footer>
+							</div>
+</div>
+						
+				</main>
+			</div>
+</div>
+		</div>
+</div>
+	</body>
+</html>
