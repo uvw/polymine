@@ -1,0 +1,58 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { en } from "../../features.ts";
+import { BASE } from "../../pages.ts";
+
+const sections = ["Statistics", "Champions", "Players", "Which games count", "Sharing your history"];
+const stats = ["games", "wins", "winRate", "opened", "avgTime", "avgClicks"].map((k) => en(`stats.${k}`));
+const champions = ["player", "time", "clicks", "date"].map((k) => en(`stats.${k}`));
+const list = (items: string[]) =>
+  `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`.toLowerCase();
+---
+
+<FeaturePage slug="statistics" sections={sections}>
+  <p>
+    Polymine keeps every finished game, and counts statistics and champions per tiling and level. F3
+    opens statistics and F4 the champions table.
+  </p>
+
+  <Section title="Statistics">
+    <p>
+      For each tiling and level: {list(stats)}. Average time and clicks count wins only; the share of
+      the board opened counts every game.
+    </p>
+  </Section>
+
+  <Section title="Champions">
+    <p>
+      The champions table ranks the best wins on each tiling and level, with the {list(champions)}. A win
+      that makes the table opens it once the win animation ends, with your new row marked.
+    </p>
+  </Section>
+
+  <Section title="Players">
+    <p>
+      Players are names, added and removed in Settings, and each game records who played it. Stats opens
+      on the active player, with "{en("stats.allPlayers")}" beside it. Removing a player keeps their
+      games.
+    </p>
+  </Section>
+
+  <Section title="Which games count">
+    <p>
+      Only games played on a preset level without help count. Custom levels, games where you took a hint
+      or let <a href={`${BASE}features/assistant/`}>the bot</a> play, and games loaded from a named save
+      are kept but never ranked. A game left unfinished, by starting a new one or closing the window,
+      leaves no record.
+    </p>
+  </Section>
+
+  <Section title="Sharing your history">
+    <p>
+      <code>polymine-cli sync --gist &lt;id&gt;</code> shares your ranked games through a GitHub gist, so two
+      machines end up with the same champions table.
+      <a href={`${BASE}cli/#sharing-history`}>Command line</a> covers the setup.
+    </p>
+  </Section>
+</FeaturePage>

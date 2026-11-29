@@ -1,0 +1,13 @@
+---
+import { headingSlug } from "../pages.ts";
+
+interface Props {
+  /** The heading, which must also be in the page's `sections`. */
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<h2 id={headingSlug(title)}>{title}</h2>
+<slot />

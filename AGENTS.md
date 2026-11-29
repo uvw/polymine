@@ -142,7 +142,11 @@ Prettier.
     links. A renamed heading changes its anchor on both, and a README section
     the site publishes, or a relative path outside the repository, fails the
     build when it goes missing.
-17. **Never edit the `gh-pages` branch.** The Pages workflow replaces its whole
+17. **The website's feature pages read the repository.** `site/src/features.ts`
+    parses `docs/design.md`'s tiling table, the theme headers, `builtin.ts`, and
+    the language files, and fails the build when one changes shape or disagrees
+    with the engine data in `site/src/generated`.
+18. **Never edit the `gh-pages` branch.** The Pages workflow replaces its whole
     tree on each publish. Change `site/` or the docs instead.
 
 ## Maintaining this file

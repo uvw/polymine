@@ -2,8 +2,18 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { defineCollection } from "astro:content";
 import type { Loader } from "astro/loaders";
+import { z } from "astro/zod";
 import { docsSchema } from "@astrojs/starlight/schema";
-import { type DocPage, docPages, pageTitle, readRepoFile, repoRoot, version } from "./pages.ts";
+import {
+  type DocPage,
+  README_SECTIONS,
+  docPages,
+  headingSlug,
+  pageTitle,
+  readRepoFile,
+  repoRoot,
+  version,
+} from "./pages.ts";
 
 /** The `##` sections of a Markdown file, by heading, each with its heading line. */
 function sectionsOf(source: string): Map<string, string> {
@@ -23,18 +33,6 @@ function pageSource(path: string, page: DocPage): string {
     const released = source.indexOf(`\n## [${version}]`);
     if (released === -1) throw new Error(`${path} has no entry for ${version}`);
     source = source.slice(0, source.indexOf("\n## ")) + source.slice(released);
-  }
-  if (page.sections) {
-    const sections = sectionsOf(source);
-    source = page.sections
-      .map((heading) => {
-        const section = sections.get(heading);
-        if (!section) throw new Error(`${path} has no "## ${heading}" section`);
-        // A section named like the page would repeat the page's own title.
-        const body = heading === page.title ? section.slice(section.indexOf("\n") + 1) : section;
-        return body.trimEnd();
-      })
-      .join("\n\n");
   }
   return page.intro ? `${page.intro}\n\n${source}` : source;
 }
@@ -71,6 +69,40 @@ function repoDocs(): Loader {
   };
 }
 
+/**
+ * Loads the README sections the feature pages show, by heading slug, without
+ * their headings: each page gives the section its own.
+ */
+function readmeSections(): Loader {
+  return {
+    name: "polymine-readme-sections",
+    async load({ store, renderMarkdown, generateDigest, watcher }) {
+      const file = join(repoRoot, "README.md");
+      const sync = async () => {
+        const sections = sectionsOf(readRepoFile("README.md"));
+        store.clear();
+        for (const heading of Object.keys(README_SECTIONS)) {
+          const section = sections.get(heading);
+          if (!section) throw new Error(`README.md has no "## ${heading}" section`);
+          const body = section.slice(section.indexOf("\n") + 1).trim();
+          const rendered = await renderMarkdown(body, { fileURL: pathToFileURL(file) });
+          const id = headingSlug(heading);
+          store.set({ id, data: { heading }, body, rendered, digest: generateDigest(body) });
+        }
+      };
+      await sync();
+      watcher?.add(file);
+      watcher?.on("change", (changed) => {
+        if (changed === file) void sync();
+      });
+    },
+  };
+}
+
 export const collections = {
   docs: defineCollection({ loader: repoDocs(), schema: docsSchema() }),
+  readme: defineCollection({
+    loader: readmeSections(),
+    schema: z.object({ heading: z.string() }),
+  }),
 };

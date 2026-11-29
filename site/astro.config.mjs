@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { satteri } from "@astrojs/markdown-satteri";
 import { docsForSite } from "./src/markdown/docs-for-site.ts";
+import { featurePages } from "./src/featurePages.ts";
 import { BASE, REPO, SITE } from "./src/pages.ts";
 
 const card = `${SITE}${BASE}assets/social-preview.png`;
@@ -12,6 +13,9 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: "always",
+  // Compression drops the line break between text and a link on the next line, which the
+  // hand-written pages rely on for the space between them.
+  compressHTML: false,
   markdown: {
     processor: satteri({ mdastPlugins: [docsForSite] }),
   },
@@ -39,7 +43,13 @@ export default defineConfig({
       },
       sidebar: [
         { label: "Download and install", slug: "download" },
-        { label: "Features", slug: "features" },
+        {
+          label: "Features",
+          items: [
+            { label: "Overview", link: "/features/" },
+            ...featurePages.map((page) => ({ label: page.title, link: `/features/${page.slug}/` })),
+          ],
+        },
         { label: "Command line", slug: "cli" },
         { label: "Creating a theme", slug: "creating-a-theme" },
         { label: "What's new", slug: "whats-new" },

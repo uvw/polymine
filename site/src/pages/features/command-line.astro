@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from "astro:content";
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { BASE } from "../../pages.ts";
+
+const sections = ["Command line", "For coding agents", "Sharing history"];
+const entry = await getEntry("readme", "command-line");
+if (!entry) throw new Error("The README's Command line section didn't load");
+const { Content } = await render(entry);
+---
+
+<FeaturePage slug="command-line" sections={sections}>
+  <Section title="Command line">
+    <Content />
+  </Section>
+
+  <Section title="For coding agents">
+    <p>
+      <code>polymine-cli skill</code> prints a guide written for coding agents, so an agent can learn to
+      play, take hints, check statistics, or try a theme on its own. Every reply is JSON, with documented
+      exit codes.
+    </p>
+  </Section>
+
+  <Section title="Sharing history">
+    <p>
+      <code>polymine-cli sync</code> shares your ranked games across machines through a GitHub gist.
+      <a href={`${BASE}cli/`}>Command line</a> has every command, the output contract, and the exit codes.
+    </p>
+  </Section>
+</FeaturePage>

@@ -1,0 +1,48 @@
+---
+import { getEntry, render } from "astro:content";
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { en } from "../../features.ts";
+import { BASE } from "../../pages.ts";
+
+const sections = ["The game saves itself", "Named saves", "Updates", "Your data"];
+const entry = await getEntry("readme", "your-data");
+if (!entry) throw new Error("The README's Your data section didn't load");
+const { Content: YourData } = await render(entry);
+---
+
+<FeaturePage slug="saves-and-data" sections={sections}>
+  <Section title="The game saves itself">
+    <p>
+      An unfinished game saves when you pause or quit, and every few seconds while you play. The next
+      start brings it back, paused. When the computer sleeps, the game pauses, so time asleep never
+      counts.
+    </p>
+    <p>
+      The game also pauses when Polymine loses focus or a dialog opens. Turn off
+      {en("settings.pauseOnFocusLoss")} in Settings to keep the clock running.
+    </p>
+  </Section>
+
+  <Section title="Named saves">
+    <p>
+      Ctrl+S, or Cmd+S on macOS, opens Saves, where you keep the game in play under a name of up to 40
+      characters and load one back. A loaded game starts paused and counts as assisted, so it never enters
+      <a href={`${BASE}features/statistics/#which-games-count`}>the records</a>.
+    </p>
+  </Section>
+
+  <Section title="Updates">
+    <p>
+      An installed copy checks GitHub once a day for a new release, with
+      {en("settings.checkForUpdates")} on in General settings. A new version shows a notice by the board,
+      with the release notes. Nothing installs until you choose Install and restart, and the update must
+      carry Polymine's signature. The game is saved first. The portable ZIP doesn't update itself;
+      <a href={`${BASE}download/`}>download</a> a new one instead.
+    </p>
+  </Section>
+
+  <Section title="Your data">
+    <YourData />
+  </Section>
+</FeaturePage>
