@@ -106,11 +106,13 @@ The engine has no I/O, so a WASM build stays possible.
 
 **Date:** 2026-11-02
 
-**Decision:** `App` in `src-tauri/src/app.rs` holds the session, settings, and
-history, and implements every command. The Tauri commands are one-line wrappers.
+**Decision:** `App` in `src-tauri/src/app.rs` holds the session, settings,
+history, and saves, and implements the game commands, each a one-line wrapper.
+The window, theme-folder, icon, link, and updater commands live in their own
+modules.
 
-**Why:** Tests can drive the whole shell without a window, which took its
-coverage from zero to over 90%.
+**Why:** Tests can drive the whole game without a window, which keeps the
+shell's coverage over 90%.
 
 ## 5. Types and commands come from tauri-specta
 
@@ -132,10 +134,12 @@ which is stable but leaves every command name and argument unchecked.
 **Date:** 2026-11-03
 
 **Decision:** The shell logs with the `log` macros, written by
-`tauri-plugin-log` to stdout and the platform log directory. `ui/src/lib/log.ts`
-forwards console warnings and errors, uncaught errors, and unhandled promise
-rejections to `@tauri-apps/plugin-log`, the plugin's JavaScript half. Its npm
-version matches the crate's major and minor version.
+`tauri-plugin-log` to stdout and to rotated files in the instance's log folder:
+`logs` in its data folder when it has one of its own, else the platform log
+directory. `ui/src/lib/log.ts` forwards console warnings and errors, uncaught
+errors, and unhandled promise rejections to `@tauri-apps/plugin-log`, the
+plugin's JavaScript half. Its npm version matches the crate's major and minor
+version.
 
 **Why:** Release builds on Windows have no console, so `eprintln!` messages are
 lost. Release builds have no devtools either, so UI warnings and errors would
@@ -186,8 +190,9 @@ moves them by hand too, so only a toolbar AppKit sizes itself keeps them still.
 **Date:** 2026-11-03
 
 **Decision:** `npm run notices` generates one notices file. cargo-about lists
-the Rust crates that ship on the release targets, and the Vite build lists the
-npm packages that reach the bundle. The file is committed, CI fails on drift,
+the Rust crates that ship on the release targets, the Vite build lists the npm
+packages that reach the bundle, and `hack/notices.mjs` adds the editor color
+schemes the built-in themes borrow. The file is committed, CI fails on drift,
 and the About window shows it.
 
 **Why:** The installers ship hundreds of crates and the bundled PixiJS and
@@ -236,8 +241,8 @@ break saved games, shared seeds, and replays.
 **Date:** 2026-11-02
 
 **Decision:** Mine placement skips twin cells, which have exactly the same
-neighbors as another cell, whenever the board has room for the mines without
-them.
+neighbors as another cell, whenever the cells that are neither twins nor next to
+the first click can hold every mine.
 
 The rule follows from the board, the first click, and the mine count, so a
 player can know when it applied. The solver uses it too: when it applied, every
@@ -284,9 +289,9 @@ games and 2% on Rosettes.
 **Date:** 2026-11-02
 
 **Decision:** Right click restarts an ended game and resumes a paused one. Marks
-wait for the first open. Losing focus, minimizing, or opening a dialog pauses
-the game, and Esc pauses and minimizes. A setting turns off the pause on focus
-loss.
+wait for the first open. Losing focus or minimizing pauses the game unless the
+focus-loss setting is off. Opening a dialog always pauses, and Esc pauses and
+minimizes.
 
 **Why:** A restart stays one click away, and a game left behind another window
 or a dialog doesn't lose time.
@@ -418,8 +423,9 @@ miss a player's wins outside the overall top 10.
 
 **Decision:** Agents play through `polymine-cli`, a separate console program
 that prints JSON, and a `SKILL.md` it prints on request. Every app launch is a
-named instance, `default` unless set, and the CLI addresses one by name over a
-local socket. Moves from the CLI count as assisted.
+named instance: `default` for a release build and `dev` for a debug build,
+unless `--instance` or `POLYMINE_INSTANCE` names one. The CLI addresses one by
+name over a local socket. Moves from the CLI count as assisted.
 
 **Why:** An MCP server puts every tool's schema in every session's context; a
 skill costs one line until it's used, and the same JSON works for people,
@@ -432,7 +438,7 @@ the champions table human.
 **Date:** 2026-11-05
 
 **Decision:** An instance answers up to 16 requests at once. It turns more away
-with the `busy` error code, and the CLI exits with code 5. `busy` is part of
+with the `busy` error code, and the CLI exits with code 5. `busy` arrived in
 protocol version 2. `describe` lists the error codes from the `ErrorCode` enum,
 and a test pins every error code to its exit code.
 
@@ -554,9 +560,10 @@ the clipboard shortcuts stop working in text fields.
 **Decision:** Settings, history, the saved game, named saves, player themes, and
 the window state live in a `Polymine` folder in the platform's config and data
 folders, such as `%APPDATA%\Polymine`. They don't go in folders named after the
-app identifier `dev.uvw.polymine`. The folders Tauri manages from the identifier
-keep its name: the runtime folder, the logs, and the WebView cache.
-[design.md](design.md#data-and-runtime-folders) lists every path.
+app identifier `dev.uvw.polymine`. The runtime folder, the logs, and the WebView
+cache keep the identifier's name: Tauri manages the WebView cache, and Polymine
+names the other two to match. [design.md](design.md#data-and-runtime-folders)
+lists every path.
 
 **Why:** The player sees these folders, and the reverse-domain name reads like
 noise. Tauri derives its own folders from the identifier, and the macOS bundle
@@ -680,9 +687,10 @@ app's tokens and the Reduce Motion transitions, which delay every read.
 
 **Decision:** Board colors are opaque; one with alpha loses it, with a warning.
 See-through layers come from `--board-plate-opacity`, `--cell-closed-opacity`,
-and `--cell-open-opacity`. The sheen is the one board color with alpha. Each
-built-in theme writes its accent tint in its CSS as
-`color-mix(in srgb, <color>, var(--system-accent, <color>) <amount>)`.
+and `--cell-open-opacity`. The sheen is the one board color with alpha. A
+built-in theme that takes the accent writes it in its own CSS through
+`var(--system-accent, <fallback>)`, usually inside `color-mix(in srgb, …)`.
+Themes with a fixed look ignore it.
 
 **Why:** Mixing a see-through color with the opaque accent changes its alpha, so
 Frost would turn more solid when tinted. One opacity per layer also reads better
@@ -775,7 +783,8 @@ inks sit too close for some pairs, and the dot-matrix glyph's shape carries the
 count. Rupture and Diode relax `cell-contrast` for dark tiles on a black board,
 which their rim light or dome highlight sets apart, and Deboss for one khaki
 card pressed up and in. Frost, Swatch, Glass, and the editor themes give their
-reasons in decisions 45, 46, 48, 50, and 53.
+reasons in decisions 45, 46, 48, 50, and 53. Experimental themes need no reason
+here, since the tests skip them (decision 40).
 
 **Why:** Testing themes as data keeps a new theme from regressing legibility.
 Digits need only side-by-side separation, about one just-noticeable step. A
@@ -876,8 +885,8 @@ textures take most of them. Baking the shade into the fill adds no vertices. On
 a 200 by 200 board, a theme with every layer on took 430 to 476 ms per theme
 switch and 394 MB of heap. Graphite took 414 to 455 ms and 362 MB. Checking
 marks against the glare shows that a lit tile puts the flag's cloth on the
-glare, so only a dark outline keeps it visible there. Checking marks on the flat
-sheen too would fail Catppuccin Latte's flag, at 2.2:1 on its 30% sheen.
+glare, so only a dark outline keeps it visible there. The flat sheen is a faint
+highlight over the whole cell, so the checks skip it.
 
 **Alternatives:** a Pixi `FillGradient` per layer, which builds a texture per
 gradient and fits it to each shape's bounding box, not along the light; a blur
@@ -1069,8 +1078,9 @@ its count. Signature holds the app's own looks, Code the editor themes (decision
 49), and Custom the player's themes; `EDITOR_THEMES` in `builtin.ts` sends each
 built-in theme to its section, and Custom shows only when the themes folder
 holds a theme. A card draws a small hex board with the theme's own glyphs and
-light, and its name. A click chooses the theme, and nothing happens on hover.
-The shell keeps the recent list, and the window can't write it.
+light, its name, its description, and a star on favorites. The Recent chip shows
+once a theme has been used. A click chooses the theme, and nothing happens on
+hover. The shell keeps the recent list, and the window can't write it.
 
 **Why:** The page leaves room for many more themes. A page of its own scrolls
 freely, and search, chips, and favorites keep any theme a few clicks away.
@@ -1116,7 +1126,8 @@ Dracula's order. Solarized Dark is Solarized's own dark mode. Monokai has no
 light variant, so Monokai Light is Polymine's: Monokai's foreground becomes the
 background, and its syntax colors keep their hues and darken to 4.5:1. Solarized
 Dark relaxes `number-separation`, because Solarized's fixed accents run together
-for deuteranopes, and Monokai Light passes every check.
+for deuteranopes, and Monokai Light relaxes only `pane-contrast`, as every
+editor theme does (decision 50).
 
 **Why:** Matching themes sit one above the other. Explicit rows and columns keep
 that at any column count, while the page's order stays the reading order for the
@@ -1276,12 +1287,12 @@ which would cut short the update download.
 **Decision:** `polymine-cli theme use` and `theme list` ask the running
 instance, which checks ids against its own copy of the window's catalog in
 `src-tauri/src/theme_catalog.rs`. `build.rs` lists the built-in ids from the
-folders in `ui/src/themes`. The experiments and the renamed ids are lists there
-that a test holds to `EXPERIMENTAL_THEMES` and `RENAMED_BUILT_INS` in
-`ui/src/lib/themes/builtin.ts`. Player themes come from the themes folder,
-through the same folder rules as the window's. A switch goes through
-`App::update_settings`, as Settings does, and tells the window to read the
-settings and the themes folder again, so using the current theme reloads its
+folders in `ui/src/themes`. The experiments and the renamed ids are lists in
+`theme_catalog.rs` that a test holds to `EXPERIMENTAL_THEMES` and
+`RENAMED_BUILT_INS` in `ui/src/lib/themes/builtin.ts`. Player themes come from
+the themes folder, through the same folder rules as the window's. A switch goes
+through `App::update_settings`, as Settings does, and tells the window to read
+the settings and the themes folder again, so using the current theme reloads its
 files. It never marks the game as assisted.
 
 **Why:** The window bundles the built-in themes, and the shell can't ask it
