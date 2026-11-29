@@ -2,13 +2,12 @@
 
 ## Summary
 
-Polymine is a spiritual successor to FastMines: minesweeper on hexagons, kites,
-florets, and other tilings, with an assistant that can hint or play. It is a
-desktop app. It has the classic levels, smart click, the assistant, statistics
-with a champions table, built-in themes, themes players make, and a color filter
-for color vision deficiency. The window looks native on each platform. It
-follows the system's light or dark mode and uses Mica on Windows 11 and vibrancy
-on macOS.
+Polymine is minesweeper on hexagons, kites, florets, and other tilings, with an
+assistant that can hint or play. It is a desktop app. It has the classic levels,
+smart click, the assistant, statistics with a champions table, built-in themes,
+themes players make, and a color filter for color vision deficiency. The window
+looks native on each platform. It follows the system's light or dark mode and
+uses Mica on Windows 11 and vibrancy on macOS.
 
 This file describes how Polymine works today. The reasons behind each choice are
 in [decisions.md](decisions.md), and open work is in the GitHub issues and
@@ -61,9 +60,9 @@ the parts and flows.
 
 ## Goals
 
-1. Keep the FastMines gameplay: non-square tilings, preset and custom levels, a
-   safe first click, flags and question marks, smart click, the assistant, and
-   statistics with champions.
+1. Classic gameplay on every tiling: non-square tilings, preset and custom
+   levels, a safe first click, flags and question marks, smart click, the
+   assistant, and statistics with champions.
 2. Look modern and native on Windows 11 and macOS, with tasteful animation.
 3. Stay fast on large boards and quiet when idle.
 4. Stay maintainable: a pure engine with heavy tests, a thin app shell, and
@@ -72,8 +71,8 @@ the parts and flows.
 
 ## Non-goals for now
 
-1. The FastMines look and its skin format.
-2. Importing FastMines save files, statistics, or skins.
+1. A retro look and a skin format.
+2. Importing other games' saves, statistics, or skins.
 3. Mobile and browser builds. The structure allows both later.
 
 ## Stack
@@ -145,9 +144,9 @@ of a trapezoid from one side and a triangle from the other.
 
 ### Levels and mine density
 
-Presets match the square sizes of FastMines: Beginner 10 x 10, Amateur 20 x 15,
-Professional 30 x 20, and Crazy 45 x 25. Other tilings get about the same cell
-count and aspect ratio.
+On squares, the presets are Beginner 10 x 10, Amateur 20 x 15, Professional 30 x
+20, and Crazy 45 x 25. Other tilings get about the same cell count and aspect
+ratio.
 
 Difficulty comes from two sources:
 
@@ -937,7 +936,7 @@ draw on Windows. macOS has no window icon, so there the UI draws the mine as a
 icon image, which the Dock and the app switcher draw until Polymine quits. The
 plate follows the mode: a dark board's plate turns light in light mode, and a
 light one turns dark in dark mode. A theme can set the `--icon-*` variables to
-choose the colors. [docs/icons](icons/README.md) holds the concept sheets.
+choose the colors.
 
 ### Loading and checks
 
@@ -1043,8 +1042,8 @@ Settings opens, and when the window comes to the front.
    fingers spreading or closing by a quarter take one zoom step.
 7. Global keys come from `App.svelte` and, on macOS, the menu accelerators in
    `ui/src/lib/menu.ts`. The README's [Keys](../README.md#keys) table lists them
-   for players. Dialog keys toggle, as in FastMines: pressed again inside their
-   dialog, they close it. From inside another dialog they do nothing.
+   for players. Dialog keys toggle: pressed again inside their dialog, they
+   close it. From inside another dialog they do nothing.
 8. A click by the player stops autoplay. When the player is idle, the assistant
    can show a hint or take over and play; the idle time is set in Settings.
 9. The window title shows Victory or Defeat after a game.

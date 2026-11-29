@@ -666,7 +666,7 @@ describe("autoplay", () => {
   });
 });
 
-describe("FastMines field behavior", () => {
+describe("field behavior", () => {
   const over = async (status: "won" | "lost") => {
     api.primary.mockResolvedValue(result([], status, { gameOver: gameOver(status) }));
     await store.primary(0);

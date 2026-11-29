@@ -1,7 +1,7 @@
 # Custom rules. The generated gitignore.io block below stays verbatim.
 #
 # Cargo.lock is tracked even though the rust template ignores it: Polymine is
-# an application, so builds must be reproducible. It was added with `git add -f`.
+# an application, so builds must be reproducible.
 
 # Tauri-generated capability schemas
 /src-tauri/gen/schemas

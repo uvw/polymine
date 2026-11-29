@@ -763,7 +763,7 @@ describe("App", () => {
     await screen.findByRole("button", { name: /^New game/ });
     await fireEvent.keyDown(window, { key: "F5" });
     expect(await screen.findByRole("heading", { name: "Settings" })).toBeInTheDocument();
-    // Tab can leave a modal for <body>, where these keys used to reach the game.
+    // Tab can leave a modal for <body>, where these keys would otherwise reach the game.
     await fireEvent.keyDown(document.body, { key: "b" });
     expect(autoplay).not.toHaveBeenCalled();
     await fireEvent.keyDown(document.body, { key: "Escape" });

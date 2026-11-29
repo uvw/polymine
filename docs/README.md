@@ -28,7 +28,7 @@ once, under the reader it's written for.
 | [Decisions](decisions.md)                        | Each settled choice, why, and the alternatives                   |
 | [How theming works](themes/how-theming-works.md) | The theme code: loading, checks, rendering, and the color filter |
 | [Design diagram](architecture/overview.html)     | An interactive map of the components and the flows between them  |
-| [App icon](icons/README.md)                      | The icon, how it follows the theme, and its concept sheets       |
+| [App icon](icons/README.md)                      | The icon and how it follows the theme                            |
 
 ## Coding agents
 

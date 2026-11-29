@@ -175,7 +175,7 @@ pub enum Command {
     /// Every command, flag, exit code and error code, as JSON.
     Describe,
     /// The usage guide for coding agents, as Markdown.
-    #[command(after_help = "Example: polymine-cli skill > .claude/skills/polymine-cli/SKILL.md")]
+    #[command(after_help = "Example: polymine-cli skill > SKILL.md")]
     Skill,
 }
 

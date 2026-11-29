@@ -257,11 +257,11 @@ playing anything, so a retry is safe. A move that timed out may still land.
 
 ## For coding agents
 
-Save the skill where your agent finds it, for example in Claude Code:
+Save the skill where your agent reads skills, as `SKILL.md` in a folder of its
+own:
 
 ```sh
-mkdir -p .claude/skills/polymine-cli
-polymine-cli skill > .claude/skills/polymine-cli/SKILL.md
+polymine-cli skill > SKILL.md
 ```
 
 The skill's last section is a short snippet for a project's `AGENTS.md`. A

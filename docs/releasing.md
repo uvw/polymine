@@ -169,14 +169,14 @@ refuses a signature from any key other than the one in
 or wrong secret fails the release instead of the players' updates. Its `test`
 mode runs in CI.
 
-The key pair lives in `~/.tauri/polymine-updater.key` and its `.pub` beside it;
-the public key is also in `tauri.conf.json`. The key has no password, and the
-workflow passes an empty one. **Keep an offline backup of the private key.** If
-it's lost, no new release can be signed for the copies already installed: they
-keep refusing updates, and every player has to download the next version by
-hand. A new key pair then needs its public key in `tauri.conf.json` and the
-secret replaced. If the key leaks, do the same, since anyone holding it can sign
-an update that installed copies accept.
+Keep the key pair outside the repository. `hack/release-tokens.sh` reads
+`~/.tauri/polymine-updater.key` unless `--updater-key` names another file, and
+the public key is also in `tauri.conf.json`. **Keep an offline backup of the
+private key.** If it's lost, no new release can be signed for the copies already
+installed: they keep refusing updates, and every player has to download the next
+version by hand. A new key pair then needs its public key in `tauri.conf.json`
+and the secret replaced. If the key leaks, do the same, since anyone holding it
+can sign an update that installed copies accept.
 
 ## Homebrew
 
@@ -247,8 +247,7 @@ These live in GitHub's settings, not in the repository.
    `.github/rulesets/tags.json` under Settings, Rules, Rulesets. The first
    requires a pull request, squash merges, the `CI (all green)` check, and no
    CodeQL errors for `main`; the second protects `v*` tags. GitHub offers
-   rulesets on private repositories only with a paid plan, so they're imported
-   when the repository goes public.
+   rulesets on private repositories only with a paid plan.
 
 ## Tokens
 
@@ -268,14 +267,14 @@ The release workflows read four tokens and a signing key, all secrets of the
 Each token is optional: without it, its step is skipped with a notice, or, for
 `RELEASE_PLEASE_TOKEN`, falls back to the workflow's own token.
 
-`hack/release-tokens.sh` sets them up. Run it once the repository is public and
-the `release` environment exists. It forks microsoft/winget-pkgs when the fork
-is missing, opens each token's page with its fields filled in, checks the token
-you paste, and saves it as a secret of the `release` environment. It never
-prints a token or passes one on a command line, and skips any secret that's
-already set. For the signing key it reads `~/.tauri/polymine-updater.key`, or
-the file `--updater-key PATH` names, checks its `.pub` against
-`tauri.conf.json`, and reminds you to back it up.
+`hack/release-tokens.sh` sets them up. Run it once the `release` environment
+exists. It forks microsoft/winget-pkgs when the fork is missing, opens each
+token's page with its fields filled in, checks the token you paste, and saves it
+as a secret of the `release` environment. It never prints a token or passes one
+on a command line, and skips any secret that's already set. For the signing key
+it reads `~/.tauri/polymine-updater.key`, or the file `--updater-key PATH`
+names, checks its `.pub` against `tauri.conf.json`, and reminds you to back it
+up.
 
 When a token expires, run it again with the secret's name, such as
 `hack/release-tokens.sh WINGET_TOKEN`. Each token's name ends in the day it was

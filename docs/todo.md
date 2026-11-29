@@ -6,8 +6,8 @@ when it's done. When an item settles a question, record the choice in
 
 ## Next
 
-1. **Tune Frost, Pride, and Spectrum** once the maintainer has played with them.
-   Frost and Pride already got a measured pass; what's left is taste.
+1. **Tune Frost, Pride, and Spectrum** by play. Frost and Pride already got a
+   measured pass; what's left is taste.
 2. **TypeScript 7.** Dependabot ignores TypeScript majors until `svelte-check`
    supports TypeScript 7; lift the ignore in `.github/dependabot.yml` then.
 
@@ -32,19 +32,19 @@ in. No theme editor UI for now.
 1. **Ferrofluid experiment.** Built as `--board-effects: ferrofluid` and the
    Ferrofluid theme, listed only in development builds (decision 40, and Board
    effects in `docs/themes/how-theming-works.md`). What's left:
-   1. **The maintainer's calls:** whether it ships as a bundled theme and under
-      what name; whether a hidden setting should let release builds pick it; and
-      whether the camera's tilt, the spikes' lean, the flag spire, and the
-      glowing digits are the look.
-   2. **Performance off this machine:** a frame with the magnet up takes under 1
-      ms on a high-end desktop GPU. Once a flag is up, every pixel marches 32
-      steps through the spikes. On a slow GPU, the first fix is to march only
-      the columns under flags and the magnet.
+   1. **Open choices:** whether it ships as a bundled theme and under what name;
+      whether a hidden setting should let release builds pick it; and whether
+      the camera's tilt, the spikes' lean, the flag spire, and the glowing
+      digits are the look.
+   2. **Performance on slow GPUs:** a frame with the magnet up takes under 1 ms
+      on a fast desktop GPU. Once a flag is up, every pixel marches 32 steps
+      through the spikes. On a slow GPU, the first fix is to march only the
+      columns under flags and the magnet.
    3. **Large boards:** every change draws all of the field's cells again; a 200
       by 200 board's cost is unmeasured.
-   4. **The game's end:** the maintainer's call on the splash's timing and size,
-      all in `ui/src/lib/board/splash.ts`. The drop's shadow barely shows on
-      dark plates.
+   4. **The game's end:** the splash's timing and size, all in
+      `ui/src/lib/board/splash.ts`. The drop's shadow barely shows on dark
+      plates.
 2. **Outlines for every mark.** The flag has `--flag-outline` and the question
    mark `--question-outline`, which Glossy and Glass use under their glare.
    Swatch's dark question mark and flag pole still fade on dark accents such as

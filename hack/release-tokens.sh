@@ -120,8 +120,7 @@ say "3. HOMEBREW_TAP_TOKEN: a fine-grained token that can push to $tap"
 if wanted HOMEBREW_TAP_TOKEN; then
   say "   The page opens with the name, owner, expiry, and Contents: write filled in."
   say "   Under Repository access, choose \"Only select repositories\" and pick"
-  say "   $tap, then Generate token and copy it. The token claudes uses works too,"
-  say "   if it's still valid: paste that one instead."
+  say "   $tap, then Generate token and copy it."
   open_url "https://github.com/settings/personal-access-tokens/new?name=polymine+homebrew-tap+$today&description=Release+workflow+pushes+the+polymine+cask+to+$tap&target_name=uvw&expires_in=366&contents=write"
   read_token "Homebrew tap"
   push=$(GH_TOKEN=$token gh api "repos/$tap" -q .permissions.push 2>/dev/null) || push=

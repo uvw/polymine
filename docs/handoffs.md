@@ -7,7 +7,7 @@ Every item has:
 
 - **What:** the change or check, with the commits or files involved.
 - **Verify:** how to tell it works, step by step.
-- **Added:** the date and the session or platform that left it.
+- **Added:** the date and the platform that left it.
 
 When an item is done, delete it here and say what you found in the commit
 message. If you find a bug, fix it in the same change or leave a new item.
@@ -32,27 +32,26 @@ message. If you find a bug, fix it in the same change or leave a new item.
      4. Resize from a corner with Frost on: the blur follows without flashing.
      5. If Frost lags, record the build here. Keeping Mica for Frost on that
         build would trade the see-through desktop for a window that keeps up.
-   - **Added:** 2026-11-03, macOS session.
+   - **Added:** 2026-11-03, macOS.
 
 2. **Swatch under other accents and light mode.**
-   - **What:** a Windows session on 2026-11-03 checked two things with the
+   - **What:** a check on Windows on 2026-11-03 covered two things with the
      purple accent `#881798` in dark mode. Swatch's tiles and its Settings
      preview take the accent, and turn blue with "Tint the theme with the system
      accent color" off. Pride on a dense Crosses board draws counts from 9 as
      rings with open middles, lists 1 to 14 under the board, and shows the digit
-     and lights its chip on hover. Changing the system accent and the light or
-     dark mode is left to the maintainer.
+     and lights its chip on hover. Other accents and light mode are unchecked.
    - **Verify:**
      1. Pick Swatch. In Windows Settings, Personalization, Colors, pick Storm
         (dark gray), then Gold, then the default blue, switching back to
         Polymine after each: the tiles follow, and the flag, digits, and focus
         ring read.
      2. Repeat with Windows in light mode.
-   - **Added:** 2026-11-03, macOS session; narrowed by the Windows session.
+   - **Added:** 2026-11-03, macOS; narrowed on Windows.
 
 3. **Board work the 2026-11-28 measurements left open.**
    - **What:** the idle fixes in `ui/src/lib/board/BoardView.ts`, which stop
-     Pixi's system ticker and its global move events. A Windows session on
+     Pixi's system ticker and its global move events. A run on Windows on
      2026-11-28 compared release builds of v0.1.1 and v0.2.0 as named instances:
      on an idle board with Frost, the WebView2 renderer fell from 3 to 9% of a
      core to 0.2 to 0.6%, and the GPU process to about zero. A 120×80 board fell
@@ -81,8 +80,7 @@ message. If you find a bug, fix it in the same change or leave a new item.
         hover highlights cells. On a touch screen, a hold flags and a pinch
         zooms.
      4. The board still animates when it should, such as on a win or a hint.
-   - **Added:** 2026-11-23, macOS session; narrowed by the Windows session on
-     2026-11-28.
+   - **Added:** 2026-11-23, macOS; narrowed on Windows on 2026-11-28.
 
 ## macOS only
 
@@ -98,7 +96,7 @@ message. If you find a bug, fix it in the same change or leave a new item.
         on the other: the window keeps its size in points.
      4. Switch between Frost and another theme a few times: Frost shows the
         frosted backdrop every time.
-   - **Added:** 2026-11-03, macOS session.
+   - **Added:** 2026-11-03, macOS.
 
 2. **VoiceOver pass.**
    - **What:** `9ce4d9c` (hint announcements name the cell), `706f2ab` (toolbar
@@ -106,7 +104,7 @@ message. If you find a bug, fix it in the same change or leave a new item.
    - **Verify:** with VoiceOver on, ask for a hint: it reads "Row r, column c"
      before the hint. Move to the toolbar: flags left and time are read with
      their names.
-   - **Added:** 2026-11-03, macOS session.
+   - **Added:** 2026-11-03, macOS.
 
 3. **Settings' General section at the minimum size.**
    - **What:** the player picker added a row and two buttons to General in
@@ -117,13 +115,13 @@ message. If you find a bug, fix it in the same change or leave a new item.
         Settings: General shows every row without scrolling.
      2. Add a player with a long name: the picker, Add, and Remove stay on one
         row beside their label.
-   - **Added:** 2026-11-04, Windows session.
+   - **Added:** 2026-11-04, Windows.
 
 4. **The ferrofluid effect on WKWebView.**
    - **What:** `ui/src/lib/board/ferrofluid.ts` renders into half-float targets,
      which WebGL2 allows only with `EXT_color_buffer_float`, and marches rays
      through the spikes in the fragment shader. It was built and tuned on
-     WebView2 with a high-end desktop GPU.
+     WebView2 with a fast desktop GPU.
    - **Verify:** run `npm run app` as a named instance and pick Ferrofluid, the
      last theme in the Signature section of Themes.
      1. Closed cells are glossy black domes with white highlights, not flat
@@ -133,7 +131,7 @@ message. If you find a bug, fix it in the same change or leave a new item.
      3. Lose a game: every pool of fluid throws up spikes, which slump back.
      4. Note the frame time with the magnet up, from Safari's Web Inspector
         timeline, in `docs/todo.md` under the experiment.
-   - **Added:** 2026-11-04, Windows session.
+   - **Added:** 2026-11-04, Windows.
 
 5. **The rest of a release on a real Mac.**
    - **What:** these need a real Mac, and no test covers them: the accent tint,
@@ -143,21 +141,21 @@ message. If you find a bug, fix it in the same change or leave a new item.
    - **Verify:** run a release build as a named instance and check each one.
      Change the system accent and the light or dark mode while it runs, and turn
      on Reduce Motion in System Settings, Accessibility, Display.
-   - **Added:** 2026-11-05, moved from `docs/todo.md` by a macOS session.
+   - **Added:** 2026-11-05, moved from `docs/todo.md` on macOS.
 
 6. **Two fixes only a Mac can make.**
-   - **What:** a review on Windows found two macOS bugs it couldn't compile or
-     run. `link` in `crates/polymine-cli/src/main.rs` deletes any regular file
-     called `polymine-cli` in the target folder before linking; it should
-     replace only a symlink and refuse a file. And a rule toggled from the
-     native menu while Settings is open is reverted when Settings closes,
-     because the dialog saves its whole draft (`SettingsDialog.svelte`).
+   - **What:** two macOS bugs need a Mac to fix. `link` in
+     `crates/polymine-cli/src/main.rs` deletes any regular file called
+     `polymine-cli` in the target folder before linking; it should replace only
+     a symlink and refuse a file. And a rule toggled from the native menu while
+     Settings is open is reverted when Settings closes, because the dialog saves
+     its whole draft (`SettingsDialog.svelte`).
    - **Verify:**
      1. Put a regular file called `polymine-cli` in `~/.local/bin` and run
         `polymine-cli link`: it refuses and leaves the file.
      2. Open Settings, toggle Smart click from the menu bar, close Settings: the
         toggle sticks.
-   - **Added:** 2026-11-07, Windows session after the adversarial review.
+   - **Added:** 2026-11-07, Windows.
 
 7. **Updating from one release to the next.**
    - **What:** the updater (`src-tauri/src/updates.rs`, `UpdateNotice.svelte`)
@@ -174,7 +172,7 @@ message. If you find a bug, fix it in the same change or leave a new item.
         window's place kept.
      3. Settings, General: switching off Check for updates automatically stops
         the startup check, and Check for updates still works.
-   - **Added:** 2026-11-22, Windows session.
+   - **Added:** 2026-11-22, Windows.
 
 8. **The app's languages in the bundle and the menu.**
    - **What:** `src-tauri/Info.plist` lists the 18 languages in
@@ -189,7 +187,7 @@ message. If you find a bug, fix it in the same change or leave a new item.
         Polymine" in German, and the Edit and Window menus do too.
      3. With macOS itself in a language Polymine has, its own menu items, such
         as Services, follow it.
-   - **Added:** 2026-11-28, Windows session.
+   - **Added:** 2026-11-28, Windows.
 
 ## Linux only
 

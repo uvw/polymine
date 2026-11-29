@@ -1483,7 +1483,7 @@ export class BoardView {
     this.setHovered(id, true);
     this.pointerCell = id;
     this.inspect(id);
-    // Dragging with the left button held moves the press, as in classic minesweeper.
+    // Dragging with the left button held moves the press.
     if (!this.locked && this.pressedCell !== null && (e.buttons & 1) === 1) this.press(id);
   }
 

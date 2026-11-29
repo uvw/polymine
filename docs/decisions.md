@@ -22,8 +22,8 @@ file current.
 | [11](#11-twin-cells-never-hold-a-mine)                                           | Twin cells never hold a mine                                            |
 | [12](#12-obtuse-triangles-come-from-rhombuses-and-the-cube-pattern-is-out)       | Obtuse triangles come from rhombuses, and the cube pattern is out       |
 | [13](#13-difficulty-is-the-level-plus-the-tilings-complexity)                    | Difficulty is the level plus the tiling's complexity                    |
-| [14](#14-fastmines-click-and-pause-behavior)                                     | FastMines click and pause behavior                                      |
-| [15](#15-deliberate-differences-from-fastmines)                                  | Deliberate differences from FastMines                                   |
+| [14](#14-right-click-restart-and-when-a-game-pauses)                             | Right-click restart, and when a game pauses                             |
+| [15](#15-loss-reveal-press-tracking-clock-hints-and-smart-click)                 | Loss reveal, press tracking, clock, hints, and smart click              |
 | [16](#16-history-keeps-every-finished-game-and-ranks-unaided-ones)               | History keeps every finished game and ranks unaided ones                |
 | [17](#17-autosave-by-replay-every-5-seconds)                                     | Autosave by replay, every 5 seconds                                     |
 | [18](#18-rules-changes-are-logged-with-the-moves)                                | Rules changes are logged with the moves                                 |
@@ -106,11 +106,13 @@ The engine has no I/O, so a WASM build stays possible.
 
 **Date:** 2026-11-02
 
-**Decision:** `App` in `src-tauri/src/app.rs` holds the session, settings, and
-history, and implements every command. The Tauri commands are one-line wrappers.
+**Decision:** `App` in `src-tauri/src/app.rs` holds the session, settings,
+history, and saves, and implements the game commands, each a one-line wrapper.
+The window, theme-folder, icon, link, and updater commands live in their own
+modules.
 
-**Why:** Tests can drive the whole shell without a window, which took its
-coverage from zero to over 90%.
+**Why:** Tests can drive the whole game without a window, which keeps the
+shell's coverage over 90%.
 
 ## 5. Types and commands come from tauri-specta
 
@@ -122,7 +124,7 @@ delegates to the generated `commands`. Commands throw on error, as `invoke`
 does. The versions are pinned exactly while specta 2 is a release candidate.
 
 **Why:** A renamed command or argument fails the build instead of a click. The
-maintainer prefers the cleaner code over waiting for specta 2 to ship.
+cleaner code is worth an exact pin until specta 2 ships.
 
 **Alternatives:** `ts-rs` for the types with hand-written `invoke` wrappers,
 which is stable but leaves every command name and argument unchecked.
@@ -132,10 +134,12 @@ which is stable but leaves every command name and argument unchecked.
 **Date:** 2026-11-03
 
 **Decision:** The shell logs with the `log` macros, written by
-`tauri-plugin-log` to stdout and the platform log directory. `ui/src/lib/log.ts`
-forwards console warnings and errors, uncaught errors, and unhandled promise
-rejections to `@tauri-apps/plugin-log`, the plugin's JavaScript half. Its npm
-version matches the crate's major and minor version.
+`tauri-plugin-log` to stdout and to rotated files in the instance's log folder:
+`logs` in its data folder when it has one of its own, else the platform log
+directory. `ui/src/lib/log.ts` forwards console warnings and errors, uncaught
+errors, and unhandled promise rejections to `@tauri-apps/plugin-log`, the
+plugin's JavaScript half. Its npm version matches the crate's major and minor
+version.
 
 **Why:** Release builds on Windows have no console, so `eprintln!` messages are
 lost. Release builds have no devtools either, so UI warnings and errors would
@@ -186,8 +190,9 @@ moves them by hand too, so only a toolbar AppKit sizes itself keeps them still.
 **Date:** 2026-11-03
 
 **Decision:** `npm run notices` generates one notices file. cargo-about lists
-the Rust crates that ship on the release targets, and the Vite build lists the
-npm packages that reach the bundle. The file is committed, CI fails on drift,
+the Rust crates that ship on the release targets, the Vite build lists the npm
+packages that reach the bundle, and `hack/notices.mjs` adds the editor color
+schemes the built-in themes borrow. The file is committed, CI fails on drift,
 and the About window shows it.
 
 **Why:** The installers ship hundreds of crates and the bundled PixiJS and
@@ -236,8 +241,8 @@ break saved games, shared seeds, and replays.
 **Date:** 2026-11-02
 
 **Decision:** Mine placement skips twin cells, which have exactly the same
-neighbors as another cell, whenever the board has room for the mines without
-them.
+neighbors as another cell, whenever the cells that are neither twins nor next to
+the first click can hold every mine.
 
 The rule follows from the board, the first click, and the mine count, so a
 player can know when it applied. The solver uses it too: when it applied, every
@@ -272,53 +277,51 @@ of games even at 6% density.
 measured complexity rating from 1 to 5, shown in the picker. Complex shapes are
 meant to play harder.
 
-**Why:** FastMines tuned a mine percentage per tiling, rising with the neighbor
-count, so its levels felt alike across tilings. The maintainer prefers shape to
-count as difficulty, and the rating tells players what they're choosing. At
-Professional, the assistant wins 64% of square games and 2% on Rosettes.
+**Why:** A density that rises with the neighbor count makes every tiling feel
+alike. Shape, not neighbor count, sets the difficulty, and the rating tells
+players what they're choosing. At Professional, the assistant wins 64% of square
+games and 2% on Rosettes.
 
-**Alternatives:** a mine density per tiling that rises with the neighbor count,
-as FastMines' levels do.
+**Alternatives:** a mine density per tiling that rises with the neighbor count.
 
-## 14. FastMines click and pause behavior
-
-**Date:** 2026-11-02
-
-**Decision:** Polymine follows FastMines here. Right click restarts an ended
-game and resumes a paused one. Marks wait for the first open. Losing focus,
-minimizing, or opening a dialog pauses the game, and Esc pauses and minimizes. A
-setting turns off the pause on focus loss.
-
-**Why:** A behavior audit of FastMines found these were part of its feel, and
-the maintainer missed the right-click restart first.
-
-## 15. Deliberate differences from FastMines
+## 14. Right-click restart, and when a game pauses
 
 **Date:** 2026-11-02
 
-**Decision:** Polymine keeps these differences:
+**Decision:** Right click restarts an ended game and resumes a paused one. Marks
+wait for the first open. Losing focus or minimizing pauses the game unless the
+focus-loss setting is off. Opening a dialog always pauses, and Esc pauses and
+minimizes.
+
+**Why:** A restart stays one click away, and a game left behind another window
+or a dialog doesn't lose time.
+
+## 15. Loss reveal, press tracking, clock, hints, and smart click
+
+**Date:** 2026-11-02
+
+**Decision:**
 
 1. A loss reveals mines and wrong flags only, marks the mine that exploded, and
-   animates by distance. FastMines reveals the whole board.
-2. A press follows the pointer while the left button is held, as in classic
-   Windows Minesweeper, and releasing elsewhere cancels the click.
-3. The clock counts milliseconds across pauses; FastMines drops part of a second
-   at each pause.
-4. Hints also suggest flags, wrong-flag removals, and best guesses with their
-   risk, instead of only certain safe opens.
+   animates by distance.
+2. A press follows the pointer while the left button is held, and releasing
+   elsewhere cancels the click.
+3. The clock counts milliseconds across pauses.
+4. Hints suggest flags, wrong-flag removals, and best guesses with their risk,
+   as well as certain safe opens.
 5. The window doesn't stay on top while active.
-6. The idle assistant is off by default. FastMines takes over after 30 seconds
-   out of the box, which surprises new players.
-7. Two FastMines bugs, seen in play, are not ported: a loss with as many flags
-   as mines counts as a win, and the assistant reads the hidden mine count.
+6. The idle assistant is off by default.
+7. A loss is a loss whatever the flags, and the assistant never reads the hidden
+   mine count.
 8. The click that opens a number runs only smart click's flagging step. It never
-   opens the neighbors; a second click on the open number does. FastMines runs
-   the whole smart click on the opening click, so with a wrong flag nearby a
-   click that opened a safe cell could hit a mine. The maintainer is trying this
-   and may revisit it.
+   opens the neighbors; a second click on the open number does, so a wrong flag
+   nearby can't turn a safe click into a loss.
 
-**Why:** Each one either gives the player more information, matches current
-platform conventions, or fixes a bug or a loophole.
+**Why:** A full reveal hides which mine ended the game, and a lost fraction of a
+second at each pause would make times unfair. Hints that only open cells leave a
+player stuck when the next safe move is a flag. An assistant that takes over
+unasked surprises new players, and one that reads hidden state would play a
+different game from the player's.
 
 ## 16. History keeps every finished game and ranks unaided ones
 
@@ -334,11 +337,10 @@ rename. Only ranked records are held in memory. Abandoned records in older files
 count as unranked.
 
 **Why:** Appending never rewrites earlier games, and new views need no
-migration. Records should reflect unaided play on comparable boards. FastMines
-records no unfinished game, and recording one on a new game but not on exit
-would be inconsistent. Idle autoplay can add about 2 MB of assisted games a
-night. Statistics never read unranked records, so trimming them changes no
-number the player sees.
+migration. Records should reflect unaided play on comparable boards. Recording
+an unfinished game on a new game but not on exit would be inconsistent. Idle
+autoplay can add about 2 MB of assisted games a night. Statistics never read
+unranked records, so trimming them changes no number the player sees.
 
 **Alternatives:** recording abandoned games as played, and keeping every
 unranked record.
@@ -350,11 +352,10 @@ unranked record.
 **Decision:** An unfinished game is saved as its seed and moves every 5 seconds
 when it changed, on pause, and on exit. It is restored paused on the next start.
 
-**Why:** The maintainer wants closing and reopening to pick up the game with no
-questions asked. Saving only on exit would lose games to crashes and forced
-restarts, while writing on every move is needless for a game. Saving every 5
-seconds bounds the loss. A seed and moves are a few kilobytes and rebuild the
-board exactly.
+**Why:** Closing and reopening picks up the game with no questions asked. Saving
+only on exit would lose games to crashes and forced restarts, while writing on
+every move is needless for a game. Saving every 5 seconds bounds the loss. A
+seed and moves are a few kilobytes and rebuild the board exactly.
 
 ## 18. Rules changes are logged with the moves
 
@@ -408,9 +409,9 @@ Theme, rules, and the other settings stay shared by everyone on the computer.
 Stats open on the active player, with "All players" one click away.
 
 **Why:** Records already carry a player name, so a list of names is enough to
-tell people apart in stats and the champions table. The maintainer picked the
-smaller version. Per-player settings would need overrides layered over the
-shared ones, and a story for what changes when the player switches mid-game.
+tell people apart in stats and the champions table. Per-player settings would
+need overrides layered over the shared ones, and a story for what changes when
+the player switches mid-game.
 
 **Alternatives:** profiles that carry their own theme and rules, which can still
 grow from this list later; and filtering stats by name in the UI, which would
@@ -422,21 +423,22 @@ miss a player's wins outside the overall top 10.
 
 **Decision:** Agents play through `polymine-cli`, a separate console program
 that prints JSON, and a `SKILL.md` it prints on request. Every app launch is a
-named instance, `default` unless set, and the CLI addresses one by name over a
-local socket. Moves from the CLI count as assisted.
+named instance: `default` for a release build and `dev` for a debug build,
+unless `--instance` or `POLYMINE_INSTANCE` names one. The CLI addresses one by
+name over a local socket. Moves from the CLI count as assisted.
 
 **Why:** An MCP server puts every tool's schema in every session's context; a
 skill costs one line until it's used, and the same JSON works for people,
-scripts, and CI. The design follows PecoFence's `pecofence-cli`. Instance names
-let tests run an isolated copy beside the player's own, which a singleton app
-can't. Counting CLI games as assisted keeps the champions table human.
+scripts, and CI. Instance names let tests run an isolated copy beside the
+player's own, which a singleton app can't. Counting CLI games as assisted keeps
+the champions table human.
 
 ## 23. A full instance answers busy
 
 **Date:** 2026-11-05
 
 **Decision:** An instance answers up to 16 requests at once. It turns more away
-with the `busy` error code, and the CLI exits with code 5. `busy` is part of
+with the `busy` error code, and the CLI exits with code 5. `busy` arrived in
 protocol version 2. `describe` lists the error codes from the `ErrorCode` enum,
 and a test pins every error code to its exit code.
 
@@ -558,9 +560,10 @@ the clipboard shortcuts stop working in text fields.
 **Decision:** Settings, history, the saved game, named saves, player themes, and
 the window state live in a `Polymine` folder in the platform's config and data
 folders, such as `%APPDATA%\Polymine`. They don't go in folders named after the
-app identifier `dev.uvw.polymine`. The folders Tauri manages from the identifier
-keep its name: the runtime folder, the logs, and the WebView cache.
-[design.md](design.md#data-and-runtime-folders) lists every path.
+app identifier `dev.uvw.polymine`. The runtime folder, the logs, and the WebView
+cache keep the identifier's name: Tauri manages the WebView cache, and Polymine
+names the other two to match. [design.md](design.md#data-and-runtime-folders)
+lists every path.
 
 **Why:** The player sees these folders, and the reverse-domain name reads like
 noise. Tauri derives its own folders from the identifier, and the macOS bundle
@@ -585,9 +588,9 @@ WebGL, and native `wgpu` were weighed and rejected.
 **Decision:** Cells shrink to fit down to a 5 px inradius; larger boards scroll.
 The window's minimum size is 800 x 600.
 
-**Why:** An 11 px floor kept dense boards from fitting a smaller window, which
-the maintainer wanted more than readable digits at a glance. Zoom brings digits
-back when they get too small.
+**Why:** An 11 px floor kept dense boards from fitting a smaller window, and
+fitting matters more than readable digits at a glance. Zoom brings digits back
+when they get too small.
 
 ## 32. Results show in the toolbar
 
@@ -620,20 +623,20 @@ Each side stops at its own limit, the 800 by 600 minimum or the work area, and
 input past the point where both sides stop is dropped. Nothing happens while the
 window is maximized or fullscreen, or while a dialog is open.
 
-**Why:** The maintainer wanted the window, not the cells, to follow the wheel,
-and the board already refits its cells whenever the window resizes. Ctrl and the
-wheel resize too, because WebView2 sends a precision-touchpad pinch that way, as
-all Chromium builds do. WKWebView sends a pinch as WebKit gesture events
-instead, since wry leaves `allowsMagnification` off. Letting one side stop at
-its limit while the other carries on keeps the ratio between the screen's and
-the minimum's. The scale is measured from the frame when the input began, so
-turning back within one gesture restores the ratio. A mouse wheel notch resizes
-by 4%: at 10% each notch jumped too far, the maintainer found on 2026-11-14.
+**Why:** The window, not the cells, follows the wheel, since the board already
+refits its cells whenever the window resizes. Ctrl and the wheel resize too,
+because WebView2 sends a precision-touchpad pinch that way, as all Chromium
+builds do. WKWebView sends a pinch as WebKit gesture events instead, since wry
+leaves `allowsMagnification` off. Letting one side stop at its limit while the
+other carries on keeps the ratio between the screen's and the minimum's. The
+scale is measured from the frame when the input began, so turning back within
+one gesture restores the ratio. A mouse wheel notch resizes by 4%: at 10% each
+notch jumps too far.
 
-**Alternatives:** a modifier for the wheel, which the maintainer turned down;
-anchoring at the pointer or a corner instead of the center; fixed 25% steps; and
-stopping both sides as soon as either reaches a limit, which leaves a tall
-window at the minimum width unable to shrink at all.
+**Alternatives:** a modifier for the wheel; anchoring at the pointer or a corner
+instead of the center; fixed 25% steps; and stopping both sides as soon as
+either reaches a limit, which leaves a tall window at the minimum width unable
+to shrink at all.
 
 ## 35. Themes are folders of CSS variables that pair chrome and board
 
@@ -684,9 +687,10 @@ app's tokens and the Reduce Motion transitions, which delay every read.
 
 **Decision:** Board colors are opaque; one with alpha loses it, with a warning.
 See-through layers come from `--board-plate-opacity`, `--cell-closed-opacity`,
-and `--cell-open-opacity`. The sheen is the one board color with alpha. Each
-built-in theme writes its accent tint in its CSS as
-`color-mix(in srgb, <color>, var(--system-accent, <color>) <amount>)`.
+and `--cell-open-opacity`. The sheen is the one board color with alpha. A
+built-in theme that takes the accent writes it in its own CSS through
+`var(--system-accent, <fallback>)`, usually inside `color-mix(in srgb, …)`.
+Themes with a fixed look ignore it.
 
 **Why:** Mixing a see-through color with the opaque accent changes its alpha, so
 Frost would turn more solid when tinted. One opacity per layer also reads better
@@ -735,9 +739,8 @@ effects may ignore the readability and flash limits the theme tests apply, until
 one ships in a bundled theme.
 
 **Why:** A shader can't reach files or the network, but a bad one can hang the
-GPU or lose the WebGL context. Theme folders are meant to be safe to share. The
-maintainer wants experiments free of guardrails while keeping player themes to
-data.
+GPU or lose the WebGL context. Theme folders are meant to be safe to share.
+Experiments stay free of guardrails, and player themes stay data.
 
 ## 40. Experimental themes show only in development builds
 
@@ -746,14 +749,13 @@ data.
 **Decision:** A built-in theme that tries out a board effect, such as
 Ferrofluid, is a folder in `ui/src/themes` named in `EXPERIMENTAL_THEMES`.
 Development builds list it after the other built-in themes; release builds leave
-it out unless built with `VITE_EXPERIMENTS=1`, which the maintainer uses to try
-an experiment in an installed app. The theme tests and the color filter tests
-skip it.
+it out unless built with `VITE_EXPERIMENTS=1`, for trying an experiment in an
+installed app. The theme tests and the color filter tests skip it.
 
 **Why:** A hidden setting needs a field in Rust, a control, and a story for
 release builds, all for a look still changing every hour. A folder listed only
-where the maintainer and agents run lets the effect be tried in the real app,
-and decision 39 already frees experiments from the readability checks.
+in development builds lets the effect be tried in the real app, and decision 39
+already frees experiments from the readability checks.
 
 **Alternatives:** a hidden setting, which can come once an experiment is worth
 trying in a release build; a player theme in the data folder, which the repo
@@ -781,7 +783,8 @@ inks sit too close for some pairs, and the dot-matrix glyph's shape carries the
 count. Rupture and Diode relax `cell-contrast` for dark tiles on a black board,
 which their rim light or dome highlight sets apart, and Deboss for one khaki
 card pressed up and in. Frost, Swatch, Glass, and the editor themes give their
-reasons in decisions 45, 46, 48, 50, and 53.
+reasons in decisions 45, 46, 48, 50, and 53. Experimental themes need no reason
+here, since the tests skip them (decision 40).
 
 **Why:** Testing themes as data keeps a new theme from regressing legibility.
 Digits need only side-by-side separation, about one just-noticeable step. A
@@ -804,12 +807,11 @@ any theme, built-in or a player's, for deuteranopia, protanopia, or tritanopia.
 It checks the pairs of colors a player must tell apart against the theme tests'
 bars (decision 41), under the Machado simulation and in normal vision. A failing
 pair's two colors take the smallest step in OKLab that clears the bar with some
-headroom, in the manner of Kuhn, Oliveira, and Fernandes's mass-spring
-recoloring for dichromats. A board that passes comes back unchanged, and a pair
-the theme keeps below a bar keeps most of what it has. SVG glyphs get an
-error-shifting daltonization per pixel when their textures are drawn. A theme
-may still relax the separation check for its look, because a player who needs
-the separation turns on the filter.
+headroom. A board that passes comes back unchanged, and a pair the theme keeps
+below a bar keeps most of what it has. SVG glyphs get an error-shifting
+daltonization per pixel when their textures are drawn. A theme may still relax
+the separation check for its look, because a player who needs the separation
+turns on the filter.
 [How theming works](themes/how-theming-works.md#color-filters) gives the pairs,
 the bars, the headroom, and the solver.
 
@@ -883,8 +885,8 @@ textures take most of them. Baking the shade into the fill adds no vertices. On
 a 200 by 200 board, a theme with every layer on took 430 to 476 ms per theme
 switch and 394 MB of heap. Graphite took 414 to 455 ms and 362 MB. Checking
 marks against the glare shows that a lit tile puts the flag's cloth on the
-glare, so only a dark outline keeps it visible there. Checking marks on the flat
-sheen too would fail Catppuccin Latte's flag, at 2.2:1 on its 30% sheen.
+glare, so only a dark outline keeps it visible there. The flat sheen is a faint
+highlight over the whole cell, so the checks skip it.
 
 **Alternatives:** a Pixi `FillGradient` per layer, which builds a texture per
 gradient and fits it to each shape's bounding box, not along the light; a blur
@@ -899,9 +901,9 @@ which Pixi `Graphics` doesn't take.
 `number-readability`, the check that see-through numbers reach 4.5:1 over a
 white or a black desktop.
 
-**Why:** The maintainer wants Frost to look like glass. A dark tint on open
-cells or a halo around each digit kept the numbers readable but made the theme
-look opaque. Players who need the contrast can pick Graphite or Datum.
+**Why:** Frost is meant to look like glass. A dark tint on open cells or a halo
+around each digit kept the numbers readable but made the theme look opaque.
+Players who need the contrast can pick Graphite or Datum.
 
 ## 46. Swatch fills closed cells with the system accent
 
@@ -969,13 +971,12 @@ closed cells are white, and dark mode tints them with the accent. Glass relaxes
 reach 1.51:1, against 3:1. Digits over a black desktop reach 1.44:1 in light
 mode, and over a white one 1.00:1 in dark mode, against 4.5:1.
 
-**Why:** The maintainer wants glass that remixes Glossy with Frost. The glare
-and the rim draw at their own opacity over the cell, so they brighten the glass
-instead of graying it. A shade would mix into the cell's fill and fade with it.
-Closed cells read as glass by their light, not by a darker or lighter fill, so
-3:1 between the two layers' colors would need an opaque tile. Digits are chosen
-for the material in each mode, so the opposite desktop washes them out, as in
-Frost (decision 45).
+**Why:** Glass remixes Glossy with Frost. The glare and the rim draw at their
+own opacity over the cell, so they brighten the glass instead of graying it. A
+shade would mix into the cell's fill and fade with it. Closed cells read as
+glass by their light, not by a darker or lighter fill, so 3:1 between the two
+layers' colors would need an opaque tile. Digits are chosen for the material in
+each mode, so the opposite desktop washes them out, as in Frost (decision 45).
 
 **Alternatives:** Frost's light pastels in both modes, which vanish on the light
 material; and a stronger closed fill, which reads as a gray film.
@@ -999,15 +1000,15 @@ closed-cell hover. The third-party notices list each palette with its license.
 Folder ids are kebab case. Older custom ids, such as `velvet`, map to them, and
 a player's folder can't take one.
 
-**Why:** The maintainer decided popular coding themes need no custom names, and
-a name that promises Dracula should deliver Dracula's colors. Syntax hues sit at
-one lightness, while numbers need 4.5:1 on an open cell and must stay apart
-under color vision deficiency. Moving lightness alone keeps each color
-recognizable while it clears the bar. Tinting more than the hover would pull a
-scheme's signature colors toward the player's accent. The id map keeps players
-on the theme they chose, and reserving the old ids stops a player's folder from
-taking over that choice. Monokai's theme file carries no license, so Polymine
-uses only its color values and says so in the notices.
+**Why:** Popular coding themes need no custom names, and a name that promises
+Dracula should deliver Dracula's colors. Syntax hues sit at one lightness, while
+numbers need 4.5:1 on an open cell and must stay apart under color vision
+deficiency. Moving lightness alone keeps each color recognizable while it clears
+the bar. Tinting more than the hover would pull a scheme's signature colors
+toward the player's accent. The id map keeps players on the theme they chose,
+and reserving the old ids stops a player's folder from taking over that choice.
+Monokai's theme file carries no license, so Polymine uses only its color values
+and says so in the notices.
 
 **Alternatives:** custom names that never use the scheme's name, which hides
 where the colors come from; relaxing the checks to keep every official color
@@ -1028,21 +1029,21 @@ Each editor theme relaxes `pane-contrast`, which lowers the floor between closed
 and open cells to 1.06:1, in normal vision and under each filter's simulation.
 The question mark must reach 3:1 on a closed cell.
 
-**Why:** The maintainer found gray closed cells far too bright against the
-syntax colors. A 3:1 edge in the comment gray made a bright grid on a dark
-editor, and a shade's gradient on closed cells looked ugly. The maintainer asked
-for separation like VS Code's panes. An editor's surfaces sit within 1.3:1 of
-its background, and even black reaches only 1.50:1 on One Dark's background, so
-no honest fill reaches 3:1. GitHub Dark's inset canvas on its canvas, 1.09:1, is
-the closest pair of panes among the editors, and the filters pull a pair about
-0.02 closer. So 1.06:1 keeps every theme at least that far apart. Editors draw
-their panes flat, and the fills alone reach 1.09 to 1.24:1.
+**Why:** Gray closed cells are far too bright against the syntax colors. A 3:1
+edge in the comment gray makes a bright grid on a dark editor, and a shade's
+gradient on closed cells looks ugly. Separation like an editor's panes fits
+instead. An editor's surfaces sit within 1.3:1 of its background, and even black
+reaches only 1.50:1 on One Dark's background, so no honest fill reaches 3:1.
+GitHub Dark's inset canvas on its canvas, 1.09:1, is the closest pair of panes
+among the editors, and the filters pull a pair about 0.02 closer. So 1.06:1
+keeps every theme at least that far apart. Editors draw their panes flat, and
+the fills alone reach 1.09 to 1.24:1.
 
-**Alternatives:** a 3:1 closed edge in the comment gray, which the maintainer
-found too bright; no floor at all, which would let a closed cell vanish into the
-board; a shade at a quarter of the strength, which the maintainer turned down in
-side-by-side samples of One Dark Pro and GitHub Light; and lighter open cells,
-which leave the editor background and weaken the digits.
+**Alternatives:** a 3:1 closed edge in the comment gray, which is too bright; no
+floor at all, which would let a closed cell vanish into the board; a shade at a
+quarter of the strength, which looked muddy beside One Dark Pro and GitHub
+Light; and lighter open cells, which leave the editor background and weaken the
+digits.
 
 ## 51. Editor theme counts follow the syntax colors
 
@@ -1054,10 +1055,11 @@ count took. The colors come from each editor's published theme.
 [How theming works](themes/how-theming-works.md#adding-an-editor-theme) gives
 the order.
 
-**Why:** The maintainer found the classic blue, green, red count order unrelated
-to how the editors look, since the keyword color dominates their code views.
+**Why:** The usual blue, green, red count order is unrelated to how the editors
+look, since the keyword color dominates their code views.
 
-**Alternatives:** the classic minesweeper order in each scheme's nearest hues.
+**Alternatives:** the usual blue, green, red order in each scheme's nearest
+hues.
 
 ## 52. Themes get a page of their own, in sections by where they come from
 
@@ -1076,26 +1078,24 @@ its count. Signature holds the app's own looks, Code the editor themes (decision
 49), and Custom the player's themes; `EDITOR_THEMES` in `builtin.ts` sends each
 built-in theme to its section, and Custom shows only when the themes folder
 holds a theme. A card draws a small hex board with the theme's own glyphs and
-light, and its name. A click chooses the theme, and nothing happens on hover.
-The shell keeps the recent list, and the window can't write it.
+light, its name, its description, and a star on favorites. The Recent chip shows
+once a theme has been used. A click chooses the theme, and nothing happens on
+hover. The shell keeps the recent list, and the window can't write it.
 
-**Why:** Ten signature themes brought the count to 31, and the maintainer wants
-room for many more. A page of its own scrolls freely, and search, chips, and
-favorites keep any theme a few clicks away. The first version stacked three
-option cards, a search, and two rows of chips above the grid, so one row of
-themes showed. Its cards cut each description off mid-word. Hover flyouts and a
-try-on that redrew the board behind Settings made the page lag. The maintainer
-rejected that version on 2026-11-14, and approved this one from a mockup. The
-current theme leads because the dialog covers the board, so the page is the only
-place to see what's chosen, and the options sit beside it so their effect shows
-at once. Source chips went because the sections already name the source. The
-previews are drawn rather than cut from screenshots: a picture can't follow the
-accent, the light or dark mode, or the color filter, which Glossy, Swatch, and
-Frost all depend on, and it goes stale when a theme changes. A player's
-`preview.png` still replaces the drawn board. Player themes get their own
-section because a player looks for a theme they added in one place. The group
-list lives in code, not in a `Group:` header line, because only built-in themes
-need a group.
+**Why:** The page leaves room for many more themes. A page of its own scrolls
+freely, and search, chips, and favorites keep any theme a few clicks away.
+Option cards, a search, and two rows of chips stacked above the grid would leave
+one row of themes showing, and hover flyouts or a try-on that redraws the board
+behind Settings make the page lag. The current theme leads because the dialog
+covers the board, so the page is the only place to see what's chosen, and the
+options sit beside it so their effect shows at once. Source chips went because
+the sections already name the source. The previews are drawn rather than cut
+from screenshots: a picture can't follow the accent, the light or dark mode, or
+the color filter, which Glossy, Swatch, and Frost all depend on, and it goes
+stale when a theme changes. A player's `preview.png` still replaces the drawn
+board. Player themes get their own section because a player looks for a theme
+they added in one place. The group list lives in code, not in a `Group:` header
+line, because only built-in themes need a group.
 
 **Alternatives:** keeping Appearance as its own section, which left two switches
 on a page; tabs on Appearance, which scroll at 31 themes and hide the other
@@ -1126,16 +1126,17 @@ Dracula's order. Solarized Dark is Solarized's own dark mode. Monokai has no
 light variant, so Monokai Light is Polymine's: Monokai's foreground becomes the
 background, and its syntax colors keep their hues and darken to 4.5:1. Solarized
 Dark relaxes `number-separation`, because Solarized's fixed accents run together
-for deuteranopes, and Monokai Light passes every check.
+for deuteranopes, and Monokai Light relaxes only `pane-contrast`, as every
+editor theme does (decision 50).
 
-**Why:** The maintainer asked for matching themes to sit one above the other.
-Explicit rows and columns keep that at any column count, while the page's order
-stays the reading order for the keyboard and screen readers. One Dark Pro ships
-dark variants only, so Catppuccin Latte, which has no dark sibling here, fills
-its column. Solarized Dark keeps Solarized's published accents rather than
-bending them apart, as decision 41 allows for a look kept on purpose; the
-maintainer asked that color-blind tuning go to the main themes first. A player
-who needs the separation turns on the color filter (decision 42).
+**Why:** Matching themes sit one above the other. Explicit rows and columns keep
+that at any column count, while the page's order stays the reading order for the
+keyboard and screen readers. One Dark Pro ships dark variants only, so
+Catppuccin Latte, which has no dark sibling here, fills its column. Solarized
+Dark keeps Solarized's published accents rather than bending them apart, as
+decision 41 allows for a look kept on purpose, since color-blind tuning goes to
+the main themes first. A player who needs the separation turns on the color
+filter (decision 42).
 
 **Alternatives:** pairs side by side, two to a row, which loses the column; six
 columns, which shrinks every card on the page; a popular light theme with no
@@ -1174,11 +1175,10 @@ gets one, and a theme may set `--icon-plate`, `--icon-metal`, `--icon-mine`, and
 `--icon-spark` to choose its colors. The icon is drawn from a template, never
 from a theme's own SVG.
 
-**Why:** The maintainer wanted the icon to match the theme, and picked the dark
-"Poly grid" plate from the concept sheets in `docs/icons`. Deriving the colors
-gives player themes an icon for free. Variables keep a theme's input to colors
-that pass the usual checks. An `icon.svg` would need a new file type, its own
-size limits, and a way to read well at 16 pixels.
+**Why:** The icon matches the theme, on the dark "Poly grid" plate. Deriving the
+colors gives player themes an icon for free. Variables keep a theme's input to
+colors that pass the usual checks. An `icon.svg` would need a new file type, its
+own size limits, and a way to read well at 16 pixels.
 
 Setting the Dock's icon needs one unsafe `AppKit` call (decision 7). The UI
 sends it as a PNG, since raw pixels at that size would be 4 MB, and several
@@ -1235,14 +1235,13 @@ key, since Tauri writes them only when it can sign. A separate job, the only one
 that sees `TAURI_SIGNING_PRIVATE_KEY`, signs them again with the release key and
 writes `latest.json`.
 
-**Why:** The maintainer wanted updates from the day the repository goes public.
-Players otherwise stay on whatever they first installed, since neither the DMG
-nor the NSIS installer updates itself. The plugin knows each platform's install
-step: replacing the app bundle on macOS, and handing over to the installer on
-Windows. A signed version stops a tampered manifest from pairing a new version
-number with an older release. Keeping the key out of the build jobs means
-nothing compiled from a pull request's dependencies runs beside it. Named and
-portable copies are for tests, agents, and USB sticks, where an update the
+**Why:** Players otherwise stay on whatever they first installed, since neither
+the DMG nor the NSIS installer updates itself. The plugin knows each platform's
+install step: replacing the app bundle on macOS, and handing over to the
+installer on Windows. A signed version stops a tampered manifest from pairing a
+new version number with an older release. Keeping the key out of the build jobs
+means nothing compiled from a pull request's dependencies runs beside it. Named
+and portable copies are for tests, agents, and USB sticks, where an update the
 player didn't ask for would surprise. The plugin's reqwest client is the one
 place outside `polymine-net`: wrapping it would mean writing the download,
 signature, and install steps again, and it already uses rustls with ring and the
@@ -1288,12 +1287,12 @@ which would cut short the update download.
 **Decision:** `polymine-cli theme use` and `theme list` ask the running
 instance, which checks ids against its own copy of the window's catalog in
 `src-tauri/src/theme_catalog.rs`. `build.rs` lists the built-in ids from the
-folders in `ui/src/themes`. The experiments and the renamed ids are lists there
-that a test holds to `EXPERIMENTAL_THEMES` and `RENAMED_BUILT_INS` in
-`ui/src/lib/themes/builtin.ts`. Player themes come from the themes folder,
-through the same folder rules as the window's. A switch goes through
-`App::update_settings`, as Settings does, and tells the window to read the
-settings and the themes folder again, so using the current theme reloads its
+folders in `ui/src/themes`. The experiments and the renamed ids are lists in
+`theme_catalog.rs` that a test holds to `EXPERIMENTAL_THEMES` and
+`RENAMED_BUILT_INS` in `ui/src/lib/themes/builtin.ts`. Player themes come from
+the themes folder, through the same folder rules as the window's. A switch goes
+through `App::update_settings`, as Settings does, and tells the window to read
+the settings and the themes folder again, so using the current theme reloads its
 files. It never marks the game as assisted.
 
 **Why:** The window bundles the built-in themes, and the shell can't ask it
