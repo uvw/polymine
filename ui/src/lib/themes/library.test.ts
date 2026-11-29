@@ -84,7 +84,13 @@ describe("ThemeLibrary", () => {
         summary("frost"),
         { id: "broken", css: ":root {}", preview: null, glyphs: [] },
       ],
-      skipped: [{ id: "Bad", reason: "the folder name must be lowercase" }],
+      skipped: [
+        {
+          id: "Bad",
+          reason: "the folder name must be lowercase",
+          problem: { code: "invalidId", params: { max: 40 } },
+        },
+      ],
     });
     const library = new ThemeLibrary(BUILT_IN_THEMES);
     await library.load();
@@ -96,9 +102,21 @@ describe("ThemeLibrary", () => {
       glyphNames: ["flag"],
     });
     expect(library.skipped).toEqual([
-      { id: "Bad", reason: "the folder name must be lowercase" },
-      { id: "frost", reason: "a built-in theme has this name" },
-      { id: "broken", reason: "theme.css must start with a header comment" },
+      {
+        id: "Bad",
+        reason: "the folder name must be lowercase",
+        problem: { code: "invalidId", params: { max: 40 } },
+      },
+      {
+        id: "frost",
+        reason: "a built-in theme has this name",
+        problem: { code: "builtInName", params: {} },
+      },
+      {
+        id: "broken",
+        reason: "theme.css must start with a header comment",
+        problem: { code: "noHeader", params: {} },
+      },
     ]);
     expect(warn).toHaveBeenCalledWith(
       "skipped theme broken: theme.css must start with a header comment",
@@ -110,7 +128,13 @@ describe("ThemeLibrary", () => {
     const library = new ThemeLibrary(BUILT_IN_THEMES);
     await library.load();
     expect(library.user).toEqual([]);
-    expect(library.skipped).toEqual([{ id: "velvet", reason: "a built-in theme has this name" }]);
+    expect(library.skipped).toEqual([
+      {
+        id: "velvet",
+        reason: "a built-in theme has this name",
+        problem: { code: "builtInName", params: {} },
+      },
+    ]);
   });
 
   it("keeps the entries of themes that didn't change, and logs a problem once", async () => {

@@ -6,6 +6,8 @@
 //! skips a theme whose file breaks the format, so the CSS checks here only
 //! refuse what must never reach it.
 
+use std::collections::BTreeMap;
+use std::fmt;
 use std::fs::{self, File, Metadata};
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
@@ -99,7 +101,7 @@ pub enum ThemeError {
     #[error("{0} is not an SVG image")]
     NotSvg(String),
     #[error("{name} contains {what}, which themes can't use")]
-    Refused { name: String, what: &'static str },
+    Refused { name: String, what: Refusal },
     #[error("{name} points outside the file with {reference}, which themes can't use")]
     OutsideReference { name: String, reference: String },
     #[error("{PREVIEW_FILE} is not a PNG image")]
@@ -114,6 +116,198 @@ pub enum ThemeError {
     TooMany,
     #[error("could not read {name}: {source}")]
     Io { name: String, source: io::Error },
+}
+
+/// Something in a theme file that could reach outside it, and that themes
+/// therefore can't use.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Refusal {
+    Url,
+    Import,
+    Backslash,
+    VariableCall,
+    Doctype,
+    Entity,
+    Script,
+    ForeignObject,
+    JavascriptLink,
+    ProcessingInstruction,
+    XmlBase,
+    AnimatedLink,
+    ImageSet,
+}
+
+impl Refusal {
+    /// The name the window keys this refusal's sentence by.
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::Url => "url",
+            Self::Import => "import",
+            Self::Backslash => "backslash",
+            Self::VariableCall => "variableCall",
+            Self::Doctype => "doctype",
+            Self::Entity => "entity",
+            Self::Script => "script",
+            Self::ForeignObject => "foreignObject",
+            Self::JavascriptLink => "javascriptLink",
+            Self::ProcessingInstruction => "processingInstruction",
+            Self::XmlBase => "xmlBase",
+            Self::AnimatedLink => "animatedLink",
+            Self::ImageSet => "imageSet",
+        }
+    }
+}
+
+impl fmt::Display for Refusal {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::Url => "url()",
+            Self::Import => "@import",
+            Self::Backslash => "a backslash escape",
+            Self::VariableCall => "a call built from a variable",
+            Self::Doctype => "a DOCTYPE",
+            Self::Entity => "an entity declaration",
+            Self::Script => "a script",
+            Self::ForeignObject => "a foreignObject",
+            Self::JavascriptLink => "a javascript: link",
+            Self::ProcessingInstruction => "a processing instruction",
+            Self::XmlBase => "xml:base",
+            Self::AnimatedLink => "an animated link",
+            Self::ImageSet => "image-set()",
+        })
+    }
+}
+
+/// What the window words a [`ThemeError`] with: a code and the values its
+/// sentence names.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, specta::Type)]
+pub struct ThemeProblem {
+    pub code: ThemeErrorCode,
+    pub params: BTreeMap<String, ProblemValue>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub enum ThemeErrorCode {
+    InvalidId,
+    NotFound,
+    NotAFolder,
+    Link,
+    Subfolder,
+    NotAFile,
+    UnexpectedFile,
+    TooManyFiles,
+    TooLarge,
+    FolderTooLarge,
+    MissingCss,
+    NotText,
+    NotSvg,
+    Refused,
+    OutsideReference,
+    NotPng,
+    PreviewSize,
+    Changed,
+    TooMany,
+    Unreadable,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, specta::Type)]
+#[serde(untagged)]
+pub enum ProblemValue {
+    Number(u32),
+    Text(String),
+}
+
+impl ThemeError {
+    /// The code and values the window words this error with.
+    pub fn problem(&self) -> ThemeProblem {
+        let mut params = BTreeMap::new();
+        let mut text = |key: &str, value: &str| {
+            params.insert(key.to_owned(), ProblemValue::Text(value.to_owned()));
+        };
+        let code = match self {
+            Self::InvalidId => ThemeErrorCode::InvalidId,
+            Self::NotFound(id) => {
+                text("id", id);
+                ThemeErrorCode::NotFound
+            }
+            Self::NotAFolder => ThemeErrorCode::NotAFolder,
+            Self::Link(name) => {
+                text("name", name);
+                ThemeErrorCode::Link
+            }
+            Self::Subfolder(name) => {
+                text("name", name);
+                ThemeErrorCode::Subfolder
+            }
+            Self::NotAFile(name) => {
+                text("name", name);
+                ThemeErrorCode::NotAFile
+            }
+            Self::UnexpectedFile(name) => {
+                text("name", name);
+                ThemeErrorCode::UnexpectedFile
+            }
+            Self::TooManyFiles => ThemeErrorCode::TooManyFiles,
+            Self::TooLarge { name, .. } => {
+                text("name", name);
+                ThemeErrorCode::TooLarge
+            }
+            Self::FolderTooLarge => ThemeErrorCode::FolderTooLarge,
+            Self::MissingCss => ThemeErrorCode::MissingCss,
+            Self::NotText(name) => {
+                text("name", name);
+                ThemeErrorCode::NotText
+            }
+            Self::NotSvg(name) => {
+                text("name", name);
+                ThemeErrorCode::NotSvg
+            }
+            Self::Refused { name, what } => {
+                text("name", name);
+                text("kind", what.code());
+                ThemeErrorCode::Refused
+            }
+            Self::OutsideReference { name, reference } => {
+                text("name", name);
+                text("reference", reference);
+                ThemeErrorCode::OutsideReference
+            }
+            Self::NotPng => ThemeErrorCode::NotPng,
+            Self::PreviewSize { .. } => ThemeErrorCode::PreviewSize,
+            Self::Changed(name) => {
+                text("name", name);
+                ThemeErrorCode::Changed
+            }
+            Self::TooMany => ThemeErrorCode::TooMany,
+            Self::Io { name, .. } => {
+                text("name", name);
+                ThemeErrorCode::Unreadable
+            }
+        };
+        let mut number = |key: &str, value: u32| {
+            params.insert(key.to_owned(), ProblemValue::Number(value));
+        };
+        match self {
+            Self::TooLarge { limit_kib, .. } => {
+                number("limit", u32::try_from(*limit_kib).unwrap_or(u32::MAX));
+            }
+            Self::TooManyFiles => number("count", u32::try_from(MAX_ENTRIES).unwrap_or(u32::MAX)),
+            Self::FolderTooLarge => number(
+                "limit",
+                u32::try_from(MAX_THEME_BYTES / 1024).unwrap_or(u32::MAX),
+            ),
+            Self::TooMany => number("count", u32::try_from(MAX_THEMES).unwrap_or(u32::MAX)),
+            Self::PreviewSize { width, height } => {
+                number("width", *width);
+                number("height", *height);
+                number("max", MAX_PREVIEW_SIDE);
+            }
+            Self::InvalidId => number("max", u32::try_from(MAX_ID_LEN).unwrap_or(u32::MAX)),
+            _ => {}
+        }
+        ThemeProblem { code, params }
+    }
 }
 
 /// One SVG glyph from a theme.
@@ -147,11 +341,13 @@ pub struct ListedTheme {
     pub glyphs: Vec<String>,
 }
 
-/// A theme left out of a listing, and why.
+/// A theme left out of a listing, and why: the English reason for the log and
+/// the CLI, and the problem the window words in the player's language.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Skipped {
     pub id: String,
     pub reason: String,
+    pub problem: ThemeProblem,
 }
 
 /// Every usable theme in a themes folder, and the ones that aren't.
@@ -234,6 +430,7 @@ pub fn list(themes_dir: &Path) -> io::Result<Listing> {
             Err(e) => listing.skipped.push(Skipped {
                 id,
                 reason: e.to_string(),
+                problem: e.problem(),
             }),
         }
     }
@@ -495,10 +692,10 @@ fn text(name: &str, bytes: Vec<u8>) -> Result<String, ThemeError> {
 fn check_css(css: &str) -> Result<(), ThemeError> {
     let lower = without_comments(&css.to_ascii_lowercase());
     for (needle, what) in [
-        ("url(", "url()"),
-        ("@import", "@import"),
-        ("\\", "a backslash escape"),
-        (")(", "a call built from a variable"),
+        ("url(", Refusal::Url),
+        ("@import", Refusal::Import),
+        ("\\", Refusal::Backslash),
+        (")(", Refusal::VariableCall),
     ] {
         if lower.contains(needle) {
             return Err(ThemeError::Refused {
@@ -534,11 +731,11 @@ fn check_svg(name: &str, svg: &str) -> Result<(), ThemeError> {
         return Err(ThemeError::NotSvg(name.to_owned()));
     }
     for (needle, what) in [
-        ("<!doctype", "a DOCTYPE"),
-        ("<!entity", "an entity declaration"),
-        ("<script", "a script"),
-        ("<foreignobject", "a foreignObject"),
-        ("javascript:", "a javascript: link"),
+        ("<!doctype", Refusal::Doctype),
+        ("<!entity", Refusal::Entity),
+        ("<script", Refusal::Script),
+        ("<foreignobject", Refusal::ForeignObject),
+        ("javascript:", Refusal::JavascriptLink),
     ] {
         if lower.contains(needle) {
             return Err(ThemeError::Refused {
@@ -923,5 +1120,80 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         assert_eq!(list(&root.path().join("none")).unwrap(), Listing::default());
         assert_eq!(themes_dir(root.path()), root.path().join("themes"));
+    }
+
+    #[test]
+    fn a_skipped_theme_carries_the_problem_the_window_words() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir(dir.path().join("plain")).unwrap();
+        fs::write(
+            dir.path().join("plain/theme.css"),
+            "a { background: url(x.png) }",
+        )
+        .unwrap();
+        let listing = list(dir.path()).unwrap();
+        let skipped = &listing.skipped[0];
+        assert_eq!(
+            skipped.reason,
+            "theme.css contains url(), which themes can't use"
+        );
+        assert_eq!(skipped.problem.code, ThemeErrorCode::Refused);
+        assert_eq!(
+            skipped.problem.params,
+            BTreeMap::from([
+                ("kind".to_owned(), ProblemValue::Text("url".to_owned())),
+                (
+                    "name".to_owned(),
+                    ProblemValue::Text("theme.css".to_owned())
+                ),
+            ])
+        );
+    }
+
+    #[test]
+    fn problems_name_the_limits_their_sentences_quote() {
+        let preview = ThemeError::PreviewSize {
+            width: 2000,
+            height: 10,
+        }
+        .problem();
+        assert_eq!(preview.code, ThemeErrorCode::PreviewSize);
+        assert_eq!(
+            preview.params["max"],
+            ProblemValue::Number(MAX_PREVIEW_SIDE)
+        );
+        assert_eq!(preview.params["width"], ProblemValue::Number(2000));
+        let large = ThemeError::TooLarge {
+            name: "a.svg".into(),
+            limit_kib: 64,
+        }
+        .problem();
+        assert_eq!(large.params["limit"], ProblemValue::Number(64));
+        assert_eq!(
+            ThemeError::InvalidId.problem().params["max"],
+            ProblemValue::Number(40)
+        );
+    }
+
+    #[test]
+    fn every_refusal_has_a_code_and_english_words() {
+        let all = [
+            Refusal::Url,
+            Refusal::Import,
+            Refusal::Backslash,
+            Refusal::VariableCall,
+            Refusal::Doctype,
+            Refusal::Entity,
+            Refusal::Script,
+            Refusal::ForeignObject,
+            Refusal::JavascriptLink,
+            Refusal::ProcessingInstruction,
+            Refusal::XmlBase,
+            Refusal::AnimatedLink,
+            Refusal::ImageSet,
+        ];
+        let codes: std::collections::HashSet<_> = all.iter().map(|r| r.code()).collect();
+        assert_eq!(codes.len(), all.len());
+        assert!(all.iter().all(|r| !r.to_string().is_empty()));
     }
 }

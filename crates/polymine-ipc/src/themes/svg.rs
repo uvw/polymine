@@ -12,6 +12,8 @@
 
 use std::borrow::Cow;
 
+use super::Refusal;
+
 #[derive(Debug, PartialEq, Eq)]
 pub(super) enum Problem {
     /// Markup no XML parser accepts, so no viewer would draw it either.
@@ -19,7 +21,7 @@ pub(super) enum Problem {
     /// A reference to something outside the file, as the player wrote it.
     Outside(String),
     /// Something else that can reach outside the file.
-    Refused(&'static str),
+    Refused(Refusal),
 }
 
 /// The longest part of a reference an error message quotes.
@@ -45,7 +47,7 @@ pub(super) fn check(svg: &str) -> Result<(), Problem> {
             // `<?xml-stylesheet?>` would load a file.
             let target = body.split(is_xml_space).next().unwrap_or_default();
             if !target.eq_ignore_ascii_case("xml") {
-                return Err(Problem::Refused("a processing instruction"));
+                return Err(Problem::Refused(Refusal::ProcessingInstruction));
             }
             after
         } else if let Some(after) = rest.strip_prefix("</") {
@@ -109,7 +111,7 @@ fn check_attribute(name: &str, value: &str) -> Result<(), Problem> {
         return Ok(());
     }
     if name.eq_ignore_ascii_case("xml:base") {
-        return Err(Problem::Refused("xml:base"));
+        return Err(Problem::Refused(Refusal::XmlBase));
     }
     let local_name = local(name);
     let links = ["href", "src"]
@@ -122,7 +124,7 @@ fn check_attribute(name: &str, value: &str) -> Result<(), Problem> {
     if local_name.eq_ignore_ascii_case("attributeName")
         && local(value.trim_matches(is_xml_space)).eq_ignore_ascii_case("href")
     {
-        return Err(Problem::Refused("an animated link"));
+        return Err(Problem::Refused(Refusal::AnimatedLink));
     }
     check_css(value)
 }
@@ -162,10 +164,10 @@ fn check_css(text: &str) -> Result<(), Problem> {
     let css = decode_css_escapes(text);
     let lower = css.to_ascii_lowercase();
     if lower.contains("@import") {
-        return Err(Problem::Refused("@import"));
+        return Err(Problem::Refused(Refusal::Import));
     }
     if lower.contains("image-set(") {
-        return Err(Problem::Refused("image-set()"));
+        return Err(Problem::Refused(Refusal::ImageSet));
     }
     let mut from = 0;
     while let Some(at) = lower[from..].find("url(") {
@@ -377,21 +379,24 @@ mod tests {
         for (svg, what) in [
             (
                 "<?xml-stylesheet href='x.css'?><svg/>",
-                "a processing instruction",
+                Refusal::ProcessingInstruction,
             ),
-            ("<svg xml:base='http://example.com/'/>", "xml:base"),
+            ("<svg xml:base='http://example.com/'/>", Refusal::XmlBase),
             (
                 "<svg><a href='#a'><set attributeName='href' to='x.svg'/></a></svg>",
-                "an animated link",
+                Refusal::AnimatedLink,
             ),
             (
                 "<svg><a><animate attributeName='xlink:href' values='x'/></a></svg>",
-                "an animated link",
+                Refusal::AnimatedLink,
             ),
-            ("<svg><style>@import 'x.css';</style></svg>", "@import"),
+            (
+                "<svg><style>@import 'x.css';</style></svg>",
+                Refusal::Import,
+            ),
             (
                 "<svg><style>a{fill:image-set('x.png' 1x)}</style></svg>",
-                "image-set()",
+                Refusal::ImageSet,
             ),
         ] {
             assert_eq!(check(svg), Err(Problem::Refused(what)), "{svg}");

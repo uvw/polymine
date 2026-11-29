@@ -5,7 +5,7 @@ import { RENAMED_BUILT_INS } from "./builtin";
 import { warnOnce } from "./catalog";
 import { isGlyphName, themeEntry } from "./entry";
 import { ThemeError, type GlyphName } from "./format";
-import type { SkippedTheme, ThemeEntry } from "./types";
+import type { SkippedTheme, ThemeEntry, ThemeProblemView } from "./types";
 
 const glyphNamesOf = (summary: ThemeSummary): GlyphName[] => summary.glyphs.filter(isGlyphName);
 
@@ -38,8 +38,8 @@ export class ThemeLibrary {
       return;
     }
     const skipped: SkippedTheme[] = [...list.skipped];
-    const skip = (id: string, reason: string) => {
-      skipped.push({ id, reason });
+    const skip = (id: string, reason: string, problem: ThemeProblemView) => {
+      skipped.push({ id, reason, problem });
       warnOnce(`skipped theme ${id}: ${reason}`);
     };
     const next: ThemeEntry[] = [];
@@ -47,7 +47,7 @@ export class ThemeLibrary {
       const { id } = summary;
       const old = this.user.find((entry) => entry.id === id);
       if (this.builtIn.some((entry) => entry.id === id) || RENAMED_BUILT_INS.has(id)) {
-        skip(id, "a built-in theme has this name");
+        skip(id, "a built-in theme has this name", { code: "builtInName", params: {} });
       } else if (old && unchanged(old, summary)) {
         next.push(old);
       } else {
@@ -60,7 +60,7 @@ export class ThemeLibrary {
           );
         } catch (error) {
           if (!(error instanceof ThemeError)) throw error;
-          skip(id, error.message);
+          skip(id, error.message, { code: error.code, params: error.params });
         }
       }
     }
