@@ -129,8 +129,7 @@ problem privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Credits
 
-Inspired by FastMines by Sergey Krivulya. Polymine is a new implementation and
-shares no code with it.
+Inspired by FastMines by Sergey Krivulya.
 
 ## License
 
