@@ -1,0 +1,50 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { en, languages } from "../../features.ts";
+
+const sections = ["Every language", "Translation", "Right-to-left languages"];
+---
+
+<FeaturePage slug="languages" sections={sections}>
+  <p>
+    Polymine speaks the languages below. It starts in your system's language when it has it, and
+    English otherwise. The {en("settings.language")} setting in Settings picks another.
+  </p>
+
+  <Section title="Every language">
+    <table>
+      <thead>
+        <tr>
+          <th>Language</th>
+          <th>In itself</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          languages.map((language) => (
+            <tr>
+              <td>{language.english}</td>
+              <td lang={language.code}>{language.name}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section title="Translation">
+    <p>
+      Every language but English was translated by AI and hasn't been reviewed by a native speaker.
+      Corrections are welcome in <a href="https://github.com/uvw/polymine/issues/7">issue #7</a>.
+    </p>
+  </Section>
+
+  <Section title="Right-to-left languages">
+    <p>
+      In Arabic, Hebrew, and Persian, the window's content mirrors: the toolbar and dialogs run right to
+      left. The board stays as it is, since it's geometry, not text. The Windows installer offers the
+      same languages.
+    </p>
+  </Section>
+</FeaturePage>

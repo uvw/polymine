@@ -49,6 +49,8 @@ A release installer also bundles `polymine-cli`. Build the CLI first, copy it to
 | `npm run lint:md`                                       | Lints the Markdown                                      |
 | `npm run format`                                        | Formats the UI code and docs with Prettier              |
 | `cargo clippy --workspace --all-targets -- -D warnings` | Lints the Rust code                                     |
+| `npm run dev --prefix site`                             | Runs the website with hot reload                        |
+| `npm run build --prefix site`                           | Builds the website into `site/dist`                     |
 
 From a checkout, run the CLI with `cargo run -p polymine-cli -- <command>`.
 
@@ -72,6 +74,15 @@ To measure each tiling's complexity rating, using every CPU core:
 cargo run --release -p polymine-core --example complexity -- 400
 ```
 
+To rewrite the tiling data and pictures the website's feature pages read, in
+`site/src/generated`, after changing a tiling, a level, or a complexity rating:
+
+```sh
+cargo run -p polymine-core --example site_data
+```
+
+CI runs it with `--check` and fails when the committed files are out of date.
+
 ## Project layout
 
 | Path                   | Contents                                                                                                                |
@@ -86,6 +97,7 @@ cargo run --release -p polymine-core --example complexity -- 400
 | `ui/src/lib/bindings`  | TypeScript types generated from the Rust types by `cargo test`                                                          |
 | `ui/src/themes`        | The built-in themes, one folder each                                                                                    |
 | `docs`                 | The documents the [docs index](docs/README.md) lists                                                                    |
+| `site`                 | The website: an Astro Starlight project that publishes the player docs, with `site/src/pages.ts` listing them           |
 | `hack`                 | Housekeeping scripts: notices, versions, the CLI smoke test, the app icon, release tokens, and Windows builds and tests |
 | `.github`              | CI, release, and security workflows, their helpers in `workflows/hack`, release settings, rulesets, and Dependabot      |
 
@@ -106,11 +118,13 @@ cargo build -p polymine -p polymine-cli && node hack/cli-smoke.mjs
 node hack/check-versions.mjs
 cargo deny check
 npm run notices
+npm ci --prefix site && npm run check --prefix site && npm run build --prefix site
 ```
 
 `cargo deny check` needs `cargo-deny` and `npm run notices` needs `cargo-about`;
 [Prerequisites](#prerequisites) covers installing both. Commit any change
-`npm run notices` makes to the notices file.
+`npm run notices` makes to the notices file. The website's line matters when you
+change `site/` or a file it publishes.
 
 ## Tests
 
@@ -137,9 +151,9 @@ Use Conventional Commits with a scope: `type(scope): subject`, with the subject
 in lowercase imperative, for example `fix(ui): keep menus inside the window`.
 Types are `feat`, `fix`, `docs`, `test`, `refactor`, `ci`, and `chore`. The
 scope names the area: `core`, `app`, `ui`, `cli`, `ipc`, `net`, `tilings`,
-`themes`, `windows`, `macos`, `release`, `docs`, `todo`, or `deps`. Leave the
-scope out only when a commit spans several areas. Keep the body to one or two
-sentences about what changed and why.
+`themes`, `windows`, `macos`, `release`, `docs`, `site`, `todo`, or `deps`.
+Leave the scope out only when a commit spans several areas. Keep the body to one
+or two sentences about what changed and why.
 
 The type decides the release: release-please makes one for `feat` and `fix`, and
 lists them in `CHANGELOG.md` ([releasing.md](docs/releasing.md)).
@@ -234,7 +248,8 @@ changelog of anything that changes behavior before merging.
    win rate far below similar tilings at low density points to cells no number
    can tell apart.
 5. Rate it: run the `complexity` example and add its rating to
-   `TilingId::complexity`.
+   `TilingId::complexity`. Then run the `site_data` example, which draws the
+   tiling for the website.
 6. Add the `tiling.<id>` string to `en.json` and the id to `TILINGS` in
    `ui/src/lib/menu.ts`.
 7. Add it to `TilingArg` in `crates/polymine-cli/src/cli.rs`; the
@@ -293,7 +308,8 @@ explains the format and the code, and
 `ui/public/icon-small.svg` is its simpler form for 16 and 24 pixels, where the
 full mine blurs. The favicon and the About dialog use `icon.svg` as is. After
 changing either, run `node hack/app-icon.mjs` to regenerate the window,
-installer, and store icons in `src-tauri/icons`, and commit them with the SVGs.
+installer, and store icons in `src-tauri/icons` and the website's icons in
+`site/public/assets`, and commit them with the SVGs.
 
 ## Docs
 
@@ -316,6 +332,12 @@ Update a doc in the same change as the code it describes.
    steps.
 7. `docs/releasing.md` describes how a release is made: release-please, the
    release workflow, and the repository settings they need.
+8. The website publishes the player docs `site/src/pages.ts` lists, so a change
+   to one reaches the site when it merges. Write relative links between docs;
+   the site turns them into its own pages or GitHub links. The feature pages
+   under `site/src/pages/features` are written for the site alone, and read
+   their numbers and names from the repository: `site/src/features.ts` lists the
+   sources.
 
 Each repeated fact has one home, and other docs link to it instead of copying
 it:

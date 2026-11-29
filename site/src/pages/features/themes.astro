@@ -1,0 +1,66 @@
+---
+import FeaturePage from "../../components/FeaturePage.astro";
+import Section from "../../components/Section.astro";
+import { en, themes } from "../../features.ts";
+import { BASE } from "../../pages.ts";
+
+const sections = ["Polymine's themes", "Code editor themes", "Light and dark", "Make your own"];
+const [first] = themes.own;
+---
+
+<FeaturePage slug="themes" sections={sections}>
+  <p>
+    Polymine comes with the themes below. Pick one on the Themes
+    page in Settings. A theme sets the board's colors, shapes, and font, and some also set the window's
+    look.
+  </p>
+
+  <Section title="Polymine's themes">
+    <p>{first?.name} is the default.</p>
+    <dl class="facts">
+      {
+        themes.own.map((theme) => (
+          <>
+            <dt>{theme.name}</dt>
+            <dd>{theme.description}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section title="Code editor themes">
+    <p>These take their colors from code editor color schemes, each dark one listed before its light partner.</p>
+    <dl class="facts">
+      {
+        themes.editor.map((theme) => (
+          <>
+            <dt>{theme.name}</dt>
+            <dd>
+              {theme.description}
+              <br />
+              <small>{theme.author}</small>
+            </dd>
+          </>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section title="Light and dark">
+    <p>
+      Some themes follow the system's light or dark mode, and others keep one look in both. On Windows
+      11 and macOS, the see-through themes show the blurred desktop behind the board.
+      {en("settings.accentTint")} is a setting on the Themes page.
+    </p>
+  </Section>
+
+  <Section title="Make your own">
+    <p>
+      A theme is a folder with a <code>theme.css</code> of CSS variables, plus optional pictures for the
+      mine, the flag, and the numbers. Put it in the <code>themes</code> folder in your data folder, and
+      it shows up in Settings beside the built-in ones.
+      <a href={`${BASE}creating-a-theme/`}>Creating a theme</a> walks through one and lists every variable.
+    </p>
+  </Section>
+</FeaturePage>

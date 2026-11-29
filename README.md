@@ -1,8 +1,9 @@
 # Polymine
 
-Minesweeper on many tilings, with an assistant that can hint or play the whole
-game. Polymine is a desktop game for Windows and macOS, built with Rust, Tauri,
-and Svelte.
+**Squares were just the beginning.** Hexagons, kites, florets, and mines.
+
+Polymine is minesweeper for Windows and macOS, with an assistant that can hint
+or play the whole game. It's built with Rust, Tauri, and Svelte.
 
 ![The assistant clears a professional game on hexagons in the Rupture theme](docs/media/demo.gif)
 
@@ -48,6 +49,12 @@ on first launch. Each release page says how to open the app anyway.
   support.
 - A command line, `polymine-cli`, that plays from a terminal or a coding agent
   and shares a history across machines through a GitHub gist.
+- English and 17 other languages: Arabic, Chinese (Simplified and Traditional),
+  French, German, Hebrew, Indonesian, Italian, Japanese, Korean, Persian,
+  Polish, Portuguese (Brazil), Russian, Spanish, Turkish, and Ukrainian. Every
+  language but English was translated by AI and hasn't been reviewed by a native
+  speaker. Corrections are welcome in
+  [issue #7](https://github.com/uvw/polymine/issues/7).
 
 ## Keys
 
@@ -123,8 +130,7 @@ problem privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Credits
 
-Inspired by FastMines by Sergey Krivulya. Polymine is a new implementation and
-shares no code with it.
+Inspired by FastMines by Sergey Krivulya.
 
 ## License
 

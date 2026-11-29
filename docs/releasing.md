@@ -130,6 +130,11 @@ token that can write.
    ([Homebrew](#homebrew)).
 8. **winget:** opens a pull request on microsoft/winget-pkgs for the new version
    ([winget](#winget)).
+9. **Website:** runs the Pages workflow, which rebuilds the website from `main`
+   and pushes it to `gh-pages`. The site takes its version, its download file
+   names, and its newest changelog entry from the latest published release, so
+   it names the new version only once its files are up. A push to `main` that
+   changes the site or a doc it publishes also runs the Pages workflow.
 
 Running the Release workflow by hand with an existing tag (re)publishes it.
 

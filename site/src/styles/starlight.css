@@ -1,0 +1,9 @@
+/* Starlight's own look, with the colors the shared header and footer use. */
+@import "./tokens.css";
+
+:root,
+:root[data-theme] {
+  --text: var(--sl-color-white);
+  --dim: var(--sl-color-gray-3);
+  --line: var(--sl-color-hairline);
+}

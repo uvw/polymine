@@ -1,0 +1,46 @@
+/* Plain light and dark colors for the home page and the shared header and footer. Starlight sets
+   data-theme from its theme picker; without it, the system's mode applies. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f4f6;
+  --text: #17181c;
+  --dim: #545861;
+  --line: rgb(23 24 28 / 0.12);
+  --accent: #2f55d4;
+  --on-accent: #ffffff;
+
+  --wrap: 68rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --font:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171c;
+    --surface: #1f232a;
+    --text: #e8eaf0;
+    --dim: #a3aab8;
+    --line: rgb(232 234 240 / 0.12);
+    --accent: #8ea8ff;
+    --on-accent: #15171c;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1f232a;
+  --text: #e8eaf0;
+  --dim: #a3aab8;
+  --line: rgb(232 234 240 / 0.12);
+  --accent: #8ea8ff;
+  --on-accent: #15171c;
+
+  color-scheme: dark;
+}

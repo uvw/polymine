@@ -1,0 +1,30 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { featurePages } from "../../featurePages.ts";
+import { BASE } from "../../pages.ts";
+import "../../styles/features.css";
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Features",
+    description:
+      "Everything Polymine does: its tilings, four levels and custom boards, an assistant that hints or plays, built-in themes, statistics, accessibility, languages, and a command line.",
+  }}
+>
+  <p>
+    Polymine is minesweeper on hexagons, kites, florets, and other tilings, with an assistant that can
+    hint or play the whole game.
+    Each page below covers one part of it.
+  </p>
+  <ul class="feature-cards">
+    {
+      featurePages.map((page) => (
+        <li>
+          <a href={`${BASE}features/${page.slug}/`}>{page.title}</a>
+          <p>{page.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</StarlightPage>

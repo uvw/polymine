@@ -54,10 +54,14 @@ message. If you find a bug, fix it in the same change or leave a new item.
    - **What:** the idle fixes in `ui/src/lib/board/BoardView.ts`, which stop
      Pixi's system ticker and its global move events. A Windows session on
      2026-11-28 compared release builds of v0.1.1 and v0.2.0 as named instances:
-     on an idle board, the WebView2 renderer fell from 3 to 9% of a core to 0.2
-     to 0.6%, and the GPU process to about zero. Play through `polymine-cli`
-     halved the renderer, and a resize cost about the same in both. Three
-     scenarios didn't measure, and the rest weren't tried.
+     on an idle board with Frost, the WebView2 renderer fell from 3 to 9% of a
+     core to 0.2 to 0.6%, and the GPU process to about zero. A 120×80 board fell
+     from 4.7% to 0.3%. Graphite idled near zero in both builds, so Frost's
+     Acrylic was what kept the old ticker busy. Play through `polymine-cli`
+     halved the renderer, and a resize cost about the same in both. With the
+     pointer circling a beginner board, both builds used about 2%, so the
+     hit-test fix shows no gain on a board that small. The paused run didn't
+     measure: the scripted P never reached the window.
    - **Verify:**
      1. Sample CPU and GPU for `polymine.exe`, the `msedgewebview2.exe`
         processes, and `dwm.exe`, 20 seconds per scenario, with Polymine in
@@ -67,9 +71,9 @@ message. If you find a bug, fix it in the same change or leave a new item.
         Get-Counter '\Process(*)\% Processor Time','\GPU Engine(*)\Utilization Percentage' -SampleInterval 1 -MaxSamples 20
         ```
 
-     2. Scenarios: paused with P, the pointer circling over the board, and a
-        120×80 board. Then repeat idle with Transparency effects
-        (Personalization, Colors) off, and with Animation effects
+     2. Scenarios: paused with P, and the pointer circling over a 120×80 board,
+        where the hit-test fix should show. Then repeat idle with Transparency
+        effects (Personalization, Colors) off, and with Animation effects
         (Accessibility, Visual effects) off.
      3. Behavior: a left-button press dragged across cells moves the press, a
         middle-button drag pans and keeps panning when the pointer leaves the

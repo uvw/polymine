@@ -5,12 +5,13 @@ once, under the reader it's written for.
 
 ## Players
 
-| Document                     | What it covers                                                |
-| ---------------------------- | ------------------------------------------------------------- |
-| [README](../README.md)       | Downloads, features, keys, where your data lives, and the CLI |
-| [Command line](CLI.md)       | `polymine-cli` commands, replies, exit codes, and `sync`      |
-| [Changelog](../CHANGELOG.md) | What changed in each release                                  |
-| [Security](../SECURITY.md)   | How to report a problem, and how to check a download          |
+| Document                                   | What it covers                                                  |
+| ------------------------------------------ | --------------------------------------------------------------- |
+| [Website](https://uvw.github.io/polymine/) | Downloads, features, the CLI, and themes, built from these docs |
+| [README](../README.md)                     | Downloads, features, keys, where your data lives, and the CLI   |
+| [Command line](CLI.md)                     | `polymine-cli` commands, replies, exit codes, and `sync`        |
+| [Changelog](../CHANGELOG.md)               | What changed in each release                                    |
+| [Security](../SECURITY.md)                 | How to report a problem, and how to check a download            |
 
 ## Theme makers
 

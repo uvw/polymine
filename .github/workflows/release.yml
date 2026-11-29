@@ -358,6 +358,14 @@ jobs:
             { echo "::error::$TAG moved to $tagged after the build of $SHA"; exit 1; }
           gh release edit "$TAG" --draft=false --latest
 
+  # The website names the latest published release, so it publishes after it.
+  site:
+    name: Website
+    needs: publish
+    uses: ./.github/workflows/pages.yml # zizmor: ignore[self-repository]
+    permissions:
+      contents: write # pages.yml pushes the gh-pages branch
+
   # The package managers point at the published release, so they come after it.
   homebrew:
     name: Homebrew tap

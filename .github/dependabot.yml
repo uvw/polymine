@@ -64,6 +64,23 @@ updates:
     groups:
       release-notes:
         patterns: ["*"]
+  # The website's build: Astro and Starlight. The site isn't part of a release,
+  # so its updates make none.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci(deps)
+    ignore:
+      # @astrojs/check supports TypeScript up to 6.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+    groups:
+      site:
+        patterns: ["*"]
   # The workflows' actions never reach the app, so their updates make no
   # release. The prefix holds the deps scope itself, so titles start ci(deps):.
   - package-ecosystem: github-actions
