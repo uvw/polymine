@@ -187,7 +187,7 @@
   }
 
   th {
-    text-align: left;
+    text-align: start;
     font-weight: 600;
     color: var(--text-dim);
     padding: 6px 8px;
@@ -200,7 +200,7 @@
   }
 
   .num {
-    text-align: right;
+    text-align: end;
     font-variant-numeric: tabular-nums;
   }
 

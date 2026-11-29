@@ -44,7 +44,7 @@
     content: "";
     position: absolute;
     top: 50%;
-    left: var(--switch-inset);
+    inset-inline-start: var(--switch-inset);
     width: var(--switch-knob);
     height: var(--switch-knob);
     border-radius: 50%;
@@ -65,7 +65,10 @@
   input[role="switch"]:checked::before {
     background: var(--switch-on-knob);
     transform: translate(
-      calc(var(--switch-width) - var(--switch-knob) - 2 * var(--switch-inset) - 2px),
+      calc(
+        var(--inline-sign) *
+          (var(--switch-width) - var(--switch-knob) - 2 * var(--switch-inset) - 2px)
+      ),
       -50%
     );
   }
@@ -74,6 +77,6 @@
   :global(.platform-windows) .setting-row:hover input[role="switch"]::before {
     width: calc(var(--switch-knob) + 2px);
     height: calc(var(--switch-knob) + 2px);
-    margin-left: -1px;
+    margin-inline-start: -1px;
   }
 </style>

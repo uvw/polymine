@@ -4,6 +4,7 @@
   import { hasShell } from "../lib/api";
   import { BoardView } from "../lib/board/BoardView";
   import { formatNumber } from "../lib/format";
+  import { shortcutKey } from "../lib/keys";
   import type { Direction } from "../lib/board/navigation";
   import { game } from "../lib/game.svelte";
   import { t } from "../lib/i18n";
@@ -108,7 +109,7 @@
   /** The move a key makes on the board. Modifier chords stay with the shortcuts. */
   function moveFor(event: KeyboardEvent): Direction | undefined {
     if (event.ctrlKey || event.metaKey || event.altKey) return undefined;
-    return MOVES[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+    return MOVES[event.key.length === 1 ? shortcutKey(event) : event.key];
   }
 
   /** Shows the focus ring only for keyboard focus, never after a mouse click. */
@@ -127,7 +128,7 @@
       game.moveFocus(direction);
     } else if (event.key === "Enter" || event.key === " ") {
       game.openFocused();
-    } else if (event.key.toLowerCase() === "f") {
+    } else if (shortcutKey(event) === "f") {
       game.flagFocused();
     } else {
       return;

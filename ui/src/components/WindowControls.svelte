@@ -59,7 +59,7 @@
   .controls {
     display: flex;
     align-self: stretch;
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
 
   .control {

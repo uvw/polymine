@@ -272,9 +272,12 @@
     padding: 0 12px;
   }
 
-  /* The window buttons sit flush in the top-right corner, as Windows draws them. */
+  /*
+   * The window buttons sit flush in the corner, as Windows draws them: top
+   * right, or top left in a right-to-left language, where Windows mirrors them.
+   */
   :global(.platform-windows) .toolbar {
-    padding-right: 0;
+    padding-inline-end: 0;
   }
 
   :global(.platform-windows) .end {
@@ -287,7 +290,8 @@
    * toolbar, from `src-tauri/src/traffic_lights.rs`, puts the close button
    * 12 px from the left edge; this clears the zoom button with a small gap.
    */
-  :global(.platform-macos) .start {
+  :global(html.platform-macos:not([dir="rtl"])) .start,
+  :global(html.platform-macos[dir="rtl"]) .end {
     padding-left: 74px;
   }
 
@@ -352,7 +356,7 @@
     flex-shrink: 0;
     width: var(--control-height);
     height: var(--control-height);
-    margin-left: 4px;
+    margin-inline-start: 4px;
     border-radius: var(--radius);
     background: var(--accent);
     color: var(--on-accent);

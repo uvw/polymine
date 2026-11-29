@@ -18,6 +18,7 @@
   import { t } from "./lib/i18n";
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { LEVELS, installMacMenu, type MenuState } from "./lib/menu";
+  import { shortcutKey } from "./lib/keys";
   import { applyEnvironment, platform, prefersReducedMotion } from "./lib/platform.svelte";
   import { updates } from "./lib/updates.svelte";
   import type { ChampionHighlight } from "./components/StatsDialog.svelte";
@@ -282,7 +283,7 @@
   }
 
   function onKeydown(event: KeyboardEvent) {
-    const key = event.key.toLowerCase();
+    const key = shortcutKey(event);
     const dialog = dialogFor(event, key);
     if (dialog) {
       event.preventDefault();

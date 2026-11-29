@@ -548,6 +548,18 @@ describe("BoardCanvas", () => {
     expect(flag).toHaveBeenCalledOnce();
   });
 
+  it("reads the physical keys on a layout without Latin letters", async () => {
+    const move = vi.spyOn(game, "moveFocus").mockImplementation(noop);
+    const flag = vi.spyOn(game, "flagFocused").mockImplementation(noop);
+    game.focusedCell = 4;
+    render(BoardCanvas);
+    const field = screen.getByRole("application");
+    await fireEvent.keyDown(field, { key: "ص", code: "KeyW" }); // Arabic
+    await fireEvent.keyDown(field, { key: "ב", code: "KeyF" }); // Hebrew
+    expect(move.mock.calls).toEqual([["up"]]);
+    expect(flag).toHaveBeenCalledOnce();
+  });
+
   it("ignores board keys while paused, so hidden cells stay unread", async () => {
     const board = vi.spyOn(game, "focusBoard").mockImplementation(noop);
     const move = vi.spyOn(game, "moveFocus").mockImplementation(noop);
