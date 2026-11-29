@@ -946,6 +946,22 @@ mod tests {
     }
 
     #[test]
+    fn flagging_exactly_the_mines_wins_and_ranks() {
+        let app = App::load(None, None);
+        app.new_game_with_seed(request(Level::Beginner), 5).unwrap();
+        app.primary(CellId(0)).unwrap();
+        let mines = lock(&app.session).game().mines();
+        let mut last = None;
+        for mine in mines {
+            last = Some(app.secondary(mine).unwrap());
+        }
+        let over = last.and_then(|r| r.game_over).expect("the last flag wins");
+        assert_eq!(over.record.outcome, Outcome::Won);
+        assert!(!over.record.assisted);
+        assert_eq!(over.champion_rank, Some(1));
+    }
+
+    #[test]
     fn assist_holds_back_guesses_when_asked() {
         let app = App::load(None, None);
         app.new_game_with_seed(request(Level::Crazy), 2).unwrap();

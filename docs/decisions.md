@@ -308,10 +308,7 @@ or a dialog doesn't lose time.
 6. The idle assistant is off by default.
 7. A loss is a loss whatever the flags, and the assistant never reads the hidden
    mine count.
-8. Only opening every safe cell wins. A win when the flags sit on exactly the
-   mines would let a player settle any guess by trying flag layouts until one
-   wins.
-9. The click that opens a number runs only smart click's flagging step. It never
+8. The click that opens a number runs only smart click's flagging step. It never
    opens the neighbors; a second click on the open number does, so a wrong flag
    nearby can't turn a safe click into a loss.
 

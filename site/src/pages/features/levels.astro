@@ -142,7 +142,7 @@ const size = (b: { cols: number; rows: number; mines: number }) =>
 
   <Section title="Winning and losing">
     <p>
-      You win when every safe cell is open; flags alone never win. A win flags every mine. Opening a mine
+      You win when every safe cell is open, or when your flags sit on exactly the mines. A win flags every mine and opens the rest. Opening a mine
       loses, and the board reveals every mine and wrong flag, starting from the explosion.
     </p>
   </Section>
