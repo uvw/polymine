@@ -327,7 +327,8 @@ Update a doc in the same change as the code it describes.
 4. `docs/handoffs.md` holds work one machine leaves for another, such as a
    Windows-only change made on a Mac.
 5. `docs/architecture/overview.html` maps the components and the flows between
-   them. Update it when a component is added, removed, or wired differently.
+   them, and the website serves it at `/architecture/`. Update it when a
+   component is added, removed, or wired differently.
 6. `docs/windows.md` holds the Windows installer test and the Windows release
    steps.
 7. `docs/releasing.md` describes how a release is made: release-please, the

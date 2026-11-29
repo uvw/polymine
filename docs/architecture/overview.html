@@ -634,7 +634,10 @@
     <header class="bar">
       <div>
         <h1>Polymine architecture</h1>
-        <div class="sub">click a box or a flow · see <a href="../design.md">docs/design.md</a></div>
+        <div class="sub">
+          click a box or a flow · see
+          <a href="https://github.com/uvw/polymine/blob/main/docs/design.md">docs/design.md</a>
+        </div>
       </div>
       <div class="spacer"></div>
       <nav class="chips" id="chips" aria-label="Flows">
@@ -648,6 +651,7 @@
         <button class="chip" data-flow="sync" aria-pressed="false">Sync</button>
         <button class="chip" data-flow="release" aria-pressed="false">Release</button>
         <button class="chip" data-flow="update" aria-pressed="false">Update</button>
+        <button class="chip" data-flow="site" aria-pressed="false">Website</button>
       </nav>
       <div class="tools">
         <button class="btn" id="legendBtn" aria-expanded="false" aria-controls="legend">
@@ -767,6 +771,7 @@
           emph: true,
         },
         { title: "ENGINE", sub: "crates/polymine-core · no I/O", x: 1720, y: 960, w: 520, h: 420 },
+        { title: "WEBSITE", sub: "site · astro starlight", x: 2300, y: 40, w: 520, h: 400 },
       ];
 
       const NODES = [
@@ -982,6 +987,51 @@
           k: "draft release",
           m: ["dmg · setup.exe · zip", "signed updates · latest.json"],
         },
+        // Website
+        {
+          id: "w-data",
+          cls: "worker",
+          x: 2340,
+          y: 110,
+          w: 200,
+          h: 112,
+          t: "Site data",
+          k: "examples/site_data.rs",
+          m: ["tilings, levels, pictures", "CI runs it with --check"],
+        },
+        {
+          id: "w-site",
+          cls: "svc",
+          x: 2580,
+          y: 110,
+          w: 200,
+          h: 112,
+          t: "Website",
+          k: "site/src",
+          m: ["player docs become pages", "feature pages read the repo"],
+        },
+        {
+          id: "w-pages",
+          cls: "worker",
+          x: 2340,
+          y: 290,
+          w: 200,
+          h: 112,
+          t: "Pages workflow",
+          k: "pages.yml",
+          m: ["on main, and after a release", "replaces the gh-pages tree"],
+        },
+        {
+          id: "w-host",
+          cls: "ext",
+          x: 2580,
+          y: 290,
+          w: 200,
+          h: 112,
+          t: "GitHub Pages",
+          k: "uvw.github.io/polymine",
+          m: ["gh-pages branch", "static files only"],
+        },
         // IPC crate
         {
           id: "ipc-inst",
@@ -1159,7 +1209,7 @@
           h: 112,
           t: "Tauri commands",
           k: "commands.rs · lib.rs",
-          m: ["26 typed commands", "slow ones on a thread pool"],
+          m: ["typed commands", "slow ones on a thread pool"],
         },
         {
           id: "sh-window",
@@ -1466,6 +1516,40 @@
           from: ["b-release", "bottom", 0.5],
           to: ["b-gh", "top", 0.5],
           label: "uploads",
+        },
+        // Website
+        {
+          id: "e-release-pages",
+          from: ["b-release", "right", 0.8],
+          to: ["w-pages", "left", 0.5],
+          via: [
+            [2270, 200],
+            [2270, 346],
+          ],
+          label: "after publish",
+          la: "end",
+        },
+        {
+          id: "e-data-site",
+          from: ["w-data", "right", 0.5],
+          to: ["w-site", "left", 0.5],
+          label: "writes",
+        },
+        {
+          id: "e-pages-site",
+          from: ["w-pages", "top", 0.5],
+          to: ["w-site", "bottom", 0.5],
+          via: [
+            [2440, 256],
+            [2680, 256],
+          ],
+          label: "builds",
+        },
+        {
+          id: "e-pages-host",
+          from: ["w-pages", "right", 0.5],
+          to: ["w-host", "left", 0.5],
+          label: "deploys",
         },
         // CLI
         {
@@ -2078,12 +2162,13 @@
         "ui-i18n": {
           t: "Strings",
           m: "ui/src/lib/i18n",
-          owns: "`t()` and the language files. main.ts sets the language before the app mounts.",
-          files: ["ui/src/lib/i18n/index.ts", "ui/src/lib/i18n/en.json"],
+          owns: "`t()` and the language files, one per locale. main.ts sets the language and the text direction before the app mounts. errors.ts words the app's error codes.",
+          files: ["ui/src/lib/i18n/index.ts", "ui/src/lib/i18n/en.json", "ui/src/lib/errors.ts"],
           rules: [
-            "Every UI string goes through `t()`.",
+            "Every UI string goes through `t()`, which picks the plural form for a count and formats numbers for the locale.",
             "English in en.json is the baseline and the fallback for missing keys.",
-            "Changing the language reloads the window.",
+            "Right-to-left languages mirror the window through logical CSS; the board stays as it is.",
+            "Changing the language reloads the window. Development builds also list a pseudo-locale.",
           ],
         },
         "b-notices": {
@@ -2123,6 +2208,7 @@
             "No release from a commit that hasn't passed CI.",
             "The tag must be on main and match every version file release-please bumps.",
             "Build jobs hold no token that can write; publishing comes last, after the attestations (docs/releasing.md).",
+            "After Publish it updates the Homebrew cask and runs the Pages workflow, so the site names the new version.",
           ],
         },
         "b-bindings": {
@@ -2147,6 +2233,50 @@
           rules: [
             "Test a running app as a named instance, never the default one, so the player's settings and history stay untouched.",
           ],
+        },
+        "w-data": {
+          t: "Site data",
+          m: "crates/polymine-core/examples/site_data.rs",
+          owns: "Writes the tiling and level data and the tiling pictures the website's feature pages show, straight from the engine.",
+          files: ["crates/polymine-core/examples/site_data.rs", "site/src/generated/core.json"],
+          rules: [
+            "Rerun it after changing a tiling, a level, or a complexity rating.",
+            "CI runs it with `--check` and fails when the committed files are out of date.",
+          ],
+        },
+        "w-site": {
+          t: "Website",
+          m: "site · Astro Starlight",
+          owns: "The player docs as site pages, a landing page, feature pages, and this overview at /architecture/. Built to static files.",
+          files: [
+            "site/src/pages.ts",
+            "site/src/features.ts",
+            "site/src/content.config.ts",
+            "site/src/pages/index.astro",
+            "site/src/pages/architecture/index.html.ts",
+          ],
+          rules: [
+            "pages.ts lists the repository files the site publishes; relative links between them become site pages or GitHub links.",
+            "features.ts parses design.md's tiling table, the theme headers, and the language files, and fails the build when one changes shape.",
+            "The site names the latest published release's version, never one whose files aren't up yet.",
+          ],
+        },
+        "w-pages": {
+          t: "Pages workflow",
+          m: ".github/workflows/pages.yml",
+          owns: "Builds the site and replaces the gh-pages branch's whole tree with the result.",
+          files: [".github/workflows/pages.yml", ".github/workflows/release.yml"],
+          rules: [
+            "Runs on a push to main that touches the site or a file it publishes, and from the release workflow after Publish.",
+            "Never edit gh-pages by hand: each run replaces it.",
+          ],
+        },
+        "w-host": {
+          t: "GitHub Pages",
+          m: "uvw.github.io/polymine",
+          owns: "Serves the gh-pages branch as static files.",
+          files: [".github/workflows/pages.yml"],
+          rules: ["Pages runs in branch mode, so the workflow's push is the deploy."],
         },
         "b-gh": {
           t: "GitHub Releases",
@@ -2268,22 +2398,28 @@
           t: "Remote server",
           m: "src-tauri/src/remote.rs",
           owns: "Answers polymine-cli requests through the same App methods the window uses, then tells the window what changed.",
-          files: ["src-tauri/src/remote.rs", "src-tauri/src/lib.rs"],
+          files: [
+            "src-tauri/src/remote.rs",
+            "src-tauri/src/theme_catalog.rs",
+            "src-tauri/src/lib.rs",
+          ],
           rules: [
             "A named instance whose socket fails to start exits. The default instance plays on without the CLI.",
             "Moves from the CLI mark the game assisted, so it never ranks. A move resumes a paused game.",
             "Events go out after the game lock is released, so they can arrive out of order. The window checks revisions.",
+            "`polymine-cli theme` lists and switches themes through theme_catalog.rs, which accepts the same ids the window shows.",
           ],
         },
         "sh-commands": {
           t: "Tauri commands",
           m: "commands.rs \u00b7 themes.rs \u00b7 lib.rs",
-          owns: "The 29 commands the window calls: thin wrappers over App, the named-save, player-theme, and update commands, and the environment, material, accent, foreground, link, taskbar icon, and Dock icon commands.",
+          owns: "The commands the window calls: thin wrappers over App, the named-save, player-theme, and update commands, and the environment, material, accent, foreground, link, taskbar icon, and Dock icon commands.",
           files: ["src-tauri/src/commands.rs", "src-tauri/src/themes.rs", "src-tauri/src/lib.rs"],
           rules: [
             "src-tauri stays thin. Game rules belong in the engine.",
             "Moves, hints, new games, snapshots, and theme reads run on Tauri's thread pool, so the window stays responsive.",
             "A new command goes into `specta_builder`, which feeds the bindings.",
+            "A failed command returns an error code with its values, not English text, so the window can word it in the player's language.",
           ],
         },
         "sh-saves": {
@@ -2326,8 +2462,9 @@
           t: "Startup",
           m: "src-tauri/src/lib.rs run()",
           owns: "Builds the Tauri app, registers the plugins, prepares the window, then starts App, the remote server, and the autosave thread.",
-          files: ["src-tauri/src/lib.rs", "src-tauri/src/main.rs"],
+          files: ["src-tauri/src/lib.rs", "src-tauri/src/main.rs", "src-tauri/src/fatal.rs"],
           rules: [
+            "A failure before the window opens shows a message box in the system's language (fatal.rs).",
             "For the default instance the single-instance plugin comes first, so a second launch only focuses the running window.",
             "A named instance that is already running exits.",
             "Untested on purpose: it needs a real window and is checked by running the app.",
@@ -2439,6 +2576,17 @@
       };
 
       const FLOWS = {
+        site: {
+          name: "Website",
+          edges: ["e-data-site", "e-release-pages", "e-pages-site", "e-pages-host"],
+          nodes: ["b-release", "w-data", "w-site", "w-pages", "w-host"],
+          steps: [
+            "The site_data example writes the engine's tilings, levels, and pictures into site/src/generated, and CI checks the committed copy.",
+            "A push to main that touches the site or a published doc runs pages.yml, and so does the release workflow once a release is published.",
+            "Astro builds the player docs, the feature pages, and this overview into static files, naming the latest published version.",
+            "The workflow replaces the gh-pages tree with the build, and GitHub Pages serves it.",
+          ],
+        },
         click: {
           name: "Click a cell",
           edges: [
