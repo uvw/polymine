@@ -116,7 +116,8 @@ polymine-cli step                 # the assistant plays one move
   be mines, so `open` can place flags.
 - `flag` does nothing before the first open and replies `changed: false`.
 - `unflag` also clears a `?`.
-- Only opening every safe cell wins; flags never win on their own.
+- Opening every safe cell wins, and so does a `flag` that leaves the flags on
+  exactly the mines.
 - A move resumes a paused game. A list stops at the move that ends the game.
 
 A move replies with `changed`, the changed `cells`, `status`, and `counters`.
