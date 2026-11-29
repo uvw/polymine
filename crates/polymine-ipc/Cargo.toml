@@ -12,6 +12,7 @@ publish.workspace = true
 polymine-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+specta.workspace = true
 thiserror.workspace = true
 interprocess = "2.4"
 dirs = "7"

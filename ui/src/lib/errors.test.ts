@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ErrorCode, ErrorReply } from "./bindings";
-import { errorText, isErrorReply } from "./errors";
+import { REFUSALS, errorText, isErrorReply, themeProblemText } from "./errors";
 import en from "./i18n/en.json";
 
 const reply = (code: ErrorCode, params: ErrorReply["params"] = {}): ErrorReply => ({
@@ -67,5 +67,59 @@ describe("isErrorReply", () => {
     expect(isErrorReply({ code: "internal" })).toBe(false);
     expect(isErrorReply(null)).toBe(false);
     expect(isErrorReply("internal")).toBe(false);
+  });
+});
+
+describe("themeProblemText", () => {
+  it("words a folder problem from the shell", () => {
+    expect(themeProblemText({ code: "missingCss", params: {} })).toBe(
+      "The folder has no theme.css.",
+    );
+    expect(
+      themeProblemText({ code: "previewSize", params: { width: 2000, height: 10, max: 1024 } }),
+    ).toBe("preview.png is 2,000 by 10 pixels; the most is 1,024 by 1,024.");
+  });
+
+  it("words each refusal as its own sentence", () => {
+    expect(
+      themeProblemText({ code: "refused", params: { name: "flag.svg", kind: "script" } }),
+    ).toBe("flag.svg contains a script, which themes can't use.");
+  });
+
+  it("words a format problem from the UI's check, and a built-in name", () => {
+    expect(themeProblemText({ code: "noValue", params: { name: "--board" } })).toBe(
+      "--board has no value.",
+    );
+    expect(themeProblemText({ code: "builtInName", params: {} })).toBe(
+      "A built-in theme already has this name.",
+    );
+  });
+
+  it("falls back to the generic sentence for a refusal it doesn't know", () => {
+    expect(themeProblemText({ code: "refused", params: { name: "a.svg", kind: "new" } })).toBe(
+      "a.svg contains something themes can't use.",
+    );
+  });
+
+  it("has a sentence for every code and refusal", () => {
+    const keys = Object.keys(en);
+    const codes = [
+      ...["invalidId", "notFound", "notAFolder", "link", "subfolder", "notAFile"],
+      ...["unexpectedFile", "tooManyFiles", "tooLarge", "folderTooLarge", "missingCss"],
+      ...["notText", "notSvg", "outsideReference", "notPng", "previewSize", "changed"],
+      ...["tooMany", "unreadable", "builtInName", "cssTooLarge", "cssBackslash"],
+      ...["noHeader", "notOneRule", "missingHeaderField", "badFormat", "newerFormat"],
+      ...["headerFieldTooLong", "unknownRelaxation", "unclosedComment", "unclosedString"],
+      ...["notADeclaration", "notACustomProperty", "nameTooLong", "systemAccent"],
+      ...["tooManyVariables", "noValue", "valueTooLong", "brokenQuote", "badCharacter"],
+      ...["forbiddenCall", "callAfterValue", "unbalancedParentheses"],
+    ];
+    for (const code of codes) {
+      expect(
+        keys.some((k) => k.startsWith(`theme.problem.${code}`)),
+        code,
+      ).toBe(true);
+    }
+    for (const kind of REFUSALS) expect(`theme.refused.${kind}` in en, kind).toBe(true);
   });
 });
