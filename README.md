@@ -48,6 +48,12 @@ on first launch. Each release page says how to open the app anyway.
   support.
 - A command line, `polymine-cli`, that plays from a terminal or a coding agent
   and shares a history across machines through a GitHub gist.
+- English and 17 other languages: Arabic, Chinese (Simplified and Traditional),
+  French, German, Hebrew, Indonesian, Italian, Japanese, Korean, Persian,
+  Polish, Portuguese (Brazil), Russian, Spanish, Turkish, and Ukrainian. Every
+  language but English was translated by AI and hasn't been reviewed by a native
+  speaker. Corrections are welcome in
+  [issue #7](https://github.com/uvw/polymine/issues/7).
 
 ## Keys
 
