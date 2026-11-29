@@ -6,7 +6,6 @@ export const SITE = "https://uvw.github.io";
 export const BASE = "/polymine/";
 export const REPO = "https://github.com/uvw/polymine";
 export const LATEST_RELEASE = `${REPO}/releases/latest`;
-export const HOMEBREW = "brew install --cask uvw/tap/polymine";
 
 // Found from the working directory, which Astro sets to site/, since the built pages run from
 // site/dist/ and import.meta.url would point there.
@@ -31,6 +30,11 @@ export const version: string =
   process.env.POLYMINE_RELEASE_VERSION ||
   JSON.parse(readRepoFile(".github/release-please-manifest.json"))["."];
 
+/** A file of the release the site names, such as `Polymine_VERSION_x64-setup.exe`. */
+export function releaseFile(name: string): string {
+  return `${REPO}/releases/download/v${version}/${name.replaceAll("VERSION", version)}`;
+}
+
 export interface DocPage {
   /** The page's path under the base, without slashes. */
   slug: string;
@@ -54,7 +58,7 @@ export const docPages: Record<string, DocPage> = {
     slug: "download",
     title: "Download and install",
     description:
-      "Download Polymine for Windows or macOS, install it with Homebrew, and open the unsigned build on first launch.",
+      "Download Polymine for Windows or macOS, or install it with Homebrew on a Mac, and open the unsigned build on first launch.",
     intro: `Get the files from the [latest release](${LATEST_RELEASE}). Polymine ${version} is the current version.`,
     versioned: true,
   },
