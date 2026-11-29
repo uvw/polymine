@@ -1,12 +1,12 @@
 // Regenerates the app's icons in src-tauri/icons from ui/public/icon.svg, then
 // puts ui/public/icon-small.svg into icon.ico's 16 and 24 pixel slots, where
-// the full mine blurs into a blob.
+// the full mine blurs into a blob. Also copies the icons into the website.
 //
 //   node hack/app-icon.mjs
 
 import { Buffer } from "node:buffer";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
@@ -54,6 +54,16 @@ writeFileSync(
   join(icons, "icon.ico"),
   Buffer.concat([ico.subarray(0, 6), ...images.map((i) => i.entry), ...images.map((i) => i.data)]),
 );
+
+// The website's icons: the SVG, a 32 pixel favicon, and Apple's 180 pixel touch icon.
+const site = "site/public/assets";
+copyFileSync("ui/public/icon.svg", join(site, "icon.svg"));
+copyFileSync(join(icons, "32x32.png"), join(site, "favicon-32.png"));
+const touch = mkdtempSync(join(tmpdir(), "polymine-icon-"));
+tauriIcon(["ui/public/icon.svg", "-o", touch, "-p", "180"]);
+copyFileSync(join(touch, "180x180.png"), join(site, "apple-touch-icon.png"));
+rmSync(touch, { recursive: true, force: true });
+
 console.log(
-  `Wrote ${icons}, with icon-small.svg at ${SMALL_SIZES.join(" and ")} pixels in icon.ico.`,
+  `Wrote ${icons}, with icon-small.svg at ${SMALL_SIZES.join(" and ")} pixels in icon.ico, and the website's icons in ${site}.`,
 );
