@@ -49,57 +49,34 @@ message. If you find a bug, fix it in the same change or leave a new item.
      2. Repeat with Windows in light mode.
    - **Added:** 2026-11-03, macOS; narrowed on Windows.
 
-3. **Updating from one release to the next.**
-   - **What:** the updater (`src-tauri/src/updates.rs`, `UpdateNotice.svelte`)
-     with the NSIS installer in passive mode. Signing was checked locally with
-     throwaway keys; no installed copy has updated yet.
-   - **Verify:** install the first public release with its setup `.exe`, then
-     publish the next one. On launch, the notice offers it; Install and restart
-     shows the download, the installer's progress window, and then the new
-     version, with the game, the window's place, and `polymine-cli` on `PATH`
-     kept.
-   - **Added:** 2026-11-22, Windows.
-
-4. **Board CPU and GPU before and after the idle fixes.**
-   - **What:** two pull requests cut the board's work in
-     `ui/src/lib/board/BoardView.ts`.
-     `fix(ui): stop pixi's system ticker so an idle board draws no frames` stops
-     Pixi's system ticker, which asked for a frame 60 times a second while
-     nothing moved.
-     `fix(ui): hit-test the board only for pointer moves that need it` turns off
-     Pixi's global move events, which walked every cell on each pointer move. On
-     a Mac, idle CPU fell from 7.6% to 1.2%, paused from 7.7% to 0.1%,
-     WindowServer's extra load from 19 points to 0.7, and hover on a 30×20 board
-     from 23.3% to 14.2%.
+3. **Board work the 2026-11-28 measurements left open.**
+   - **What:** the idle fixes in `ui/src/lib/board/BoardView.ts`, which stop
+     Pixi's system ticker and its global move events. A run on Windows on
+     2026-11-28 compared release builds of v0.1.1 and v0.2.0 as named instances:
+     on an idle board, the WebView2 renderer fell from 3 to 9% of a core to 0.2
+     to 0.6%, and the GPU process to about zero. Play through `polymine-cli`
+     halved the renderer, and a resize cost about the same in both. Three
+     scenarios didn't measure, and the rest weren't tried.
    - **Verify:**
-     1. Compare v0.1.1, installed today, with a build from `main` once both pull
-        requests merge. Run the `main` build as a named instance.
-     2. Measure CPU and GPU for `polymine.exe`, the `msedgewebview2.exe`
-        processes (browser, renderer, and GPU), and `dwm.exe`. Take a baseline
-        with Polymine closed, then sample each scenario for 15 to 30 seconds
-        rather than reading Task Manager:
+     1. Sample CPU and GPU for `polymine.exe`, the `msedgewebview2.exe`
+        processes, and `dwm.exe`, 20 seconds per scenario, with Polymine in
+        front and nobody using the machine:
 
         ```powershell
         Get-Counter '\Process(*)\% Processor Time','\GPU Engine(*)\Utilization Percentage' -SampleInterval 1 -MaxSamples 20
         ```
 
-     3. Scenarios: idle while playing, paused, the window in the background, the
-        pointer moving over the board, play through `polymine-cli`, a window
-        resize, and a 120×80 board.
-     4. Run them with Frost (Acrylic) and Graphite (Mica), with Transparency
-        effects (Personalization, Colors) on and off, and with Animation effects
-        (Accessibility, Visual effects) on and off. Note the display scaling and
-        refresh rate.
-     5. After the hit-test fix: a left-button press dragged across cells moves
-        the press, a middle-button drag pans and keeps panning when the pointer
-        leaves the window mid-drag, a release outside the window ends the press
-        or the drag, and hover highlights cells. On a touch screen, a hold flags
-        and a pinch zooms.
-     6. After the ticker fix: the board still animates when it should, such as
-        on a win or a hint, and idle CPU is near zero.
-     7. Reply with the numbers in a table, one row per scenario and process, so
-        they line up with the Mac profile.
-   - **Added:** 2026-11-23, macOS.
+     2. Scenarios: paused with P, the pointer circling over the board, and a
+        120×80 board. Then repeat idle with Transparency effects
+        (Personalization, Colors) off, and with Animation effects
+        (Accessibility, Visual effects) off.
+     3. Behavior: a left-button press dragged across cells moves the press, a
+        middle-button drag pans and keeps panning when the pointer leaves the
+        window, a release outside the window ends the press or the drag, and
+        hover highlights cells. On a touch screen, a hold flags and a pinch
+        zooms.
+     4. The board still animates when it should, such as on a win or a hint.
+   - **Added:** 2026-11-23, macOS; narrowed on Windows on 2026-11-28.
 
 ## macOS only
 
