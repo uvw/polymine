@@ -19,6 +19,7 @@ import { centroid } from "./board/geometry";
 import { neighborToward, type Direction } from "./board/navigation";
 import { describeCell, describeHint } from "./describe";
 import { formatDuration, formatPercent } from "./format";
+import { errorText } from "./errors";
 import { t } from "./i18n";
 import { BUILT_IN_THEMES, findTheme, themeFor } from "./themes/catalog";
 import { filterTheme } from "./themes/filter";
@@ -567,7 +568,7 @@ export class GameStore {
 
   /** Shows a failed backend call to the player for a few seconds. */
   reportError(error: unknown): void {
-    this.showError(t("error.generic", { message: String(error) }));
+    this.showError(errorText(error));
   }
 
   /** Shows `text`, already a whole sentence, for a few seconds. */

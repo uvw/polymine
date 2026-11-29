@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { errorReply } from "../test/fixtures";
 
 const api = vi.hoisted(() => ({
   checkForUpdate: vi.fn(),
@@ -59,11 +60,13 @@ describe("UpdateNotice", () => {
 
   it("says why an install failed and offers to try again", async () => {
     const user = userEvent.setup();
-    api.installUpdate.mockRejectedValueOnce("could not install the update: disk full");
+    api.installUpdate.mockRejectedValueOnce(
+      errorReply("updateFailed", "could not install the update: disk full"),
+    );
     render(UpdateNotice);
     await user.click(screen.getByRole("button", { name: "Install and restart" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "The update didn't install: could not install the update: disk full",
+      "The update didn't install: The update ran into a problem. The log has the details.",
     );
     api.installUpdate.mockReturnValueOnce(new Promise(() => {}));
     await user.click(screen.getByRole("button", { name: "Try again" }));
