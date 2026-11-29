@@ -47,8 +47,9 @@ function cli(...args) {
 const paths = cli("paths").out;
 
 try {
+  // A cold start on a CI runner has taken over 30 seconds, so wait a minute.
   let ready = cli("status");
-  for (let i = 0; i < 60 && ready.code !== 0; i++) {
+  for (let i = 0; i < 120 && ready.code !== 0; i++) {
     await new Promise((resolve) => setTimeout(resolve, 500));
     ready = cli("status");
   }
