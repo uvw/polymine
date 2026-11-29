@@ -2,10 +2,11 @@
 
 ## [0.4.0](https://github.com/uvw/polymine/compare/v0.3.0...v0.4.0) (2026-11-29)
 
-
 ### Features
 
-* **core:** win when the flags sit on exactly the mines ([#75](https://github.com/uvw/polymine/issues/75)) ([3170dd9](https://github.com/uvw/polymine/commit/3170dd9b2740b33ecebbce880b2061cdb175ea7b))
+- **core:** win when the flags sit on exactly the mines
+  ([#75](https://github.com/uvw/polymine/issues/75))
+  ([3170dd9](https://github.com/uvw/polymine/commit/3170dd9b2740b33ecebbce880b2061cdb175ea7b))
 
 ## [0.3.0](https://github.com/uvw/polymine/compare/v0.2.0...v0.3.0) (2026-11-29)
 
