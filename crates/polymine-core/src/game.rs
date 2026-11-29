@@ -360,11 +360,18 @@ impl Game {
         if !changes.is_empty() {
             self.clicks += 1;
         }
-        if self.status == GameStatus::Playing && self.opened == self.safe_cells() {
+        if self.status == GameStatus::Playing
+            && (self.opened == self.safe_cells() || self.flags_on_exactly_the_mines())
+        {
             let last = changes.last().map_or(CellId(0), |c| c.cell);
             changes.extend(self.win(last));
         }
         self.update(changes)
+    }
+
+    fn flags_on_exactly_the_mines(&self) -> bool {
+        self.flags == self.config.mines
+            && self.cells.iter().all(|c| c.mine == (c.mark == Mark::Flag))
     }
 
     fn update(&self, changes: Vec<CellChange>) -> Update {
@@ -560,15 +567,27 @@ impl Game {
             .collect()
     }
 
-    /// Ends the game as won, once every safe cell is open: flags every mine,
+    /// Ends the game as won, once every safe cell is open or the flags sit on
+    /// exactly the mines: flags every mine and opens every safe cell left,
     /// rippling out from `origin`.
     fn win(&mut self, origin: CellId) -> Vec<CellChange> {
         self.status = GameStatus::Won;
         let distance = self.distances_from(origin);
         let mut changes = Vec::new();
         for cell in self.board.cells() {
-            if self.cells[cell.index()].mine {
-                changes.extend(self.mark(cell, Mark::Flag, distance[cell.index()]));
+            let wave = distance[cell.index()];
+            let c = self.cells[cell.index()];
+            if c.mine {
+                changes.extend(self.mark(cell, Mark::Flag, wave));
+            } else if !c.open {
+                self.mark(cell, Mark::None, wave);
+                self.cells[cell.index()].open = true;
+                self.opened += 1;
+                changes.push(CellChange {
+                    cell,
+                    view: self.view(cell),
+                    wave,
+                });
             }
         }
         changes
@@ -864,20 +883,41 @@ mod tests {
     }
 
     #[test]
-    fn marks_alone_never_win() {
-        // A win by marks would let a player settle any guess by trying flag
-        // layouts until one wins, so only opening every safe cell wins.
+    fn flags_on_exactly_the_mines_win_and_open_the_rest() {
+        let mut game = square_game(&["*..", "...", "..*"]);
+        game.primary(at(&game, 1, 1));
+        let update = game.secondary(at(&game, 0, 0));
+        assert_eq!(update.status, GameStatus::Playing);
+        let update = game.secondary(at(&game, 2, 2));
+        assert_eq!(update.status, GameStatus::Won);
+        assert_eq!(update.counters.opened, update.counters.safe_cells);
+        assert_eq!(update.counters.mines_left, 0);
+        assert_eq!(game.view(at(&game, 2, 0)), CellView::Open { adjacent: 0 });
+        assert!(update.changes.iter().any(|c| c.cell == at(&game, 2, 0)));
+    }
+
+    #[test]
+    fn a_wrong_flag_keeps_the_game_going() {
         let mut game = square_game(&["*..", "...", "..*"]);
         game.primary(at(&game, 1, 1));
         game.secondary(at(&game, 0, 0));
-        let update = game.secondary(at(&game, 2, 2));
+        let update = game.secondary(at(&game, 1, 0));
         assert_eq!(update.status, GameStatus::Playing);
-        game.set_mark(at(&game, 2, 2), Mark::Question);
-        assert_eq!(game.status(), GameStatus::Playing);
         game.set_mark(at(&game, 2, 2), Mark::Flag);
-        let update = game.primary(at(&game, 1, 1));
+        assert_eq!(game.status(), GameStatus::Playing);
+        game.set_mark(at(&game, 1, 0), Mark::None);
+        assert_eq!(game.status(), GameStatus::Won);
+    }
+
+    #[test]
+    fn a_question_mark_on_a_mine_does_not_count_as_a_flag() {
+        let mut game = square_game(&["*..", "...", "..*"]);
+        game.primary(at(&game, 1, 1));
+        game.secondary(at(&game, 0, 0));
+        let update = game.set_mark(at(&game, 2, 2), Mark::Question);
+        assert_eq!(update.status, GameStatus::Playing);
+        let update = game.set_mark(at(&game, 2, 2), Mark::Flag);
         assert_eq!(update.status, GameStatus::Won);
-        assert_eq!(update.counters.opened, update.counters.safe_cells);
     }
 
     #[test]

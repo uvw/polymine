@@ -188,9 +188,10 @@ thumbnail.
    match.
 7. Opening a mine loses and reveals every mine and wrong flag, ordered by
    distance from the explosion.
-8. The game is won when every safe cell is open. Marks never win on their own,
-   since flags on the mines would let a player settle any guess by trying
-   layouts until one wins. A win flags every mine.
+8. The game is won when every safe cell is open, or when the flags sit on
+   exactly the mines, with no wrong flag. A win flags every mine and opens every
+   safe cell left. A flag win ranks like any other: trying flag layouts costs
+   clock time.
 
 ### Solver
 

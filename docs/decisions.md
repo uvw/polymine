@@ -311,11 +311,7 @@ the maintainer missed the right-click restart first.
    out of the box, which surprises new players.
 7. Two FastMines bugs, seen in play, are not ported: a loss with as many flags
    as mines counts as a win, and the assistant reads the hidden mine count.
-8. Only opening every safe cell wins. FastMines also wins when the flags sit on
-   exactly the mines, which lets a player settle any guess by trying flag
-   layouts until one wins. A test that way settled 117 of 117 end-game guesses,
-   and those wins counted for champions.
-9. The click that opens a number runs only smart click's flagging step. It never
+8. The click that opens a number runs only smart click's flagging step. It never
    opens the neighbors; a second click on the open number does. FastMines runs
    the whole smart click on the opening click, so with a wrong flag nearby a
    click that opened a safe cell could hit a mine. The maintainer is trying this
