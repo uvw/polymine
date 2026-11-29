@@ -74,6 +74,10 @@ updates:
       default-days: 7
     commit-message:
       prefix: ci(deps)
+    ignore:
+      # @astrojs/check supports TypeScript up to 6.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       site:
         patterns: ["*"]
