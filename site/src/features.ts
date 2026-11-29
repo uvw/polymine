@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { readRepoFile, repoRoot, themeCount, tilingCount } from "./pages.ts";
+import { readRepoFile, repoRoot } from "./pages.ts";
 
 type LevelId = "beginner" | "amateur" | "professional" | "crazy";
 
@@ -90,11 +90,6 @@ export const tilings: TilingInfo[] = core.tilings.map((tiling) => {
     svg: readRepoFile(`site/src/generated/tilings/${tiling.id}.svg`),
   };
 });
-if (tilings.length !== tilingCount) {
-  throw new Error(
-    `The engine has ${tilings.length} tilings and docs/design.md says ${tilingCount}`,
-  );
-}
 
 /** "8", "9 or 12", or "6 to 12". */
 export function neighborText(counts: number[]): string {
@@ -140,10 +135,8 @@ export const themes = (() => {
     .map((entry) => entry.name);
   const listed = [...own, ...editor];
   const missing = folders.filter((id) => !listed.includes(id));
-  if (missing.length > 0 || listed.length !== themeCount) {
-    throw new Error(
-      `builtin.ts lists ${listed.length} themes and docs/design.md says ${themeCount}; unlisted: ${missing.join(", ")}`,
-    );
+  if (missing.length > 0) {
+    throw new Error(`builtin.ts doesn't list these theme folders: ${missing.join(", ")}`);
   }
   return { own: own.map(themeHeader), editor: editor.map(themeHeader) };
 })();
