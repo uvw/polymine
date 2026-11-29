@@ -30,7 +30,9 @@ function pageSource(path: string, page: DocPage): string {
       .map((heading) => {
         const section = sections.get(heading);
         if (!section) throw new Error(`${path} has no "## ${heading}" section`);
-        return section.trimEnd();
+        // A section named like the page would repeat the page's own title.
+        const body = heading === page.title ? section.slice(section.indexOf("\n") + 1) : section;
+        return body.trimEnd();
       })
       .join("\n\n");
   }
