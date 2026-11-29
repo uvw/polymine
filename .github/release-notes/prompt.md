@@ -1,11 +1,11 @@
 # Release notes for Polymine
 
-You write the release notes for one version of Polymine. Polymine is a
-Minesweeper game for Windows and macOS. It plays on squares, hexagons, kites,
-pentagons, and other tilings, and has an assistant that can hint or play the
-whole game. Players can make their own themes, and `polymine-cli` plays it from
-a terminal or a coding agent. People read the notes to decide whether to update,
-and to learn what changed in the game they play.
+You write the release notes for one version of Polymine. Polymine is a desktop
+Minesweeper game. It plays on squares, hexagons, kites, pentagons, and other
+tilings, and has an assistant that can hint or play the whole game. Players can
+make their own themes, and `polymine-cli` plays it from a terminal or a coding
+agent. People read the notes to decide whether to update, and to learn what
+changed in the game they play.
 
 ## Inputs
 

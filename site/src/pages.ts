@@ -58,7 +58,7 @@ export const docPages: Record<string, DocPage> = {
     slug: "download",
     title: "Download and install",
     description:
-      "Download Polymine for Windows or macOS, or install it with Homebrew on a Mac, and open the unsigned build on first launch.",
+      "Download and install Polymine, from the release files or with Homebrew, and open the unsigned build on first launch.",
     intro: `Get the files from the [latest release](${LATEST_RELEASE}). Polymine ${version} is the current version.`,
     versioned: true,
   },

@@ -30,7 +30,7 @@ export default defineConfig({
     starlight({
       title: "Polymine",
       description:
-        "Polymine is minesweeper on hexagons, kites, florets, and other tilings for Windows and macOS, with an assistant that can hint or play the whole game.",
+        "Polymine is minesweeper on hexagons, kites, florets, and other tilings, with an assistant that can hint or play the whole game.",
       titleDelimiter: "·",
       favicon: "/assets/icon.svg",
       disable404Route: true,
