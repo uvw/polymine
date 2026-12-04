@@ -32,9 +32,6 @@ const { variant } = Astro.props;
         }
       </ul>
     </nav>
-    <p class="legal">
-      Inspired by FastMines by Sergey Krivulya.
-    </p>
   </div>
 </footer>
 
@@ -70,7 +67,7 @@ const { variant } = Astro.props;
     text-decoration: none;
   }
 
-  .site-footer :is(.footer-text, .legal) {
+  .site-footer .footer-text {
     margin-top: 0.75rem;
     color: var(--dim);
   }
@@ -90,10 +87,5 @@ const { variant } = Astro.props;
 
   .footer-links a {
     color: var(--text);
-  }
-
-  .legal {
-    grid-column: 1 / -1;
-    font-size: 0.8125rem;
   }
 </style>
