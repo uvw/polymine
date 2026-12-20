@@ -397,3 +397,6 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/rust,node,svelte,macos,windows,linux,visualstudiocode,jetbrains
+
+# gitignore.io serves macOS's Icon\r\r rule as a bare Icon; cancel it here.
+!Icon
