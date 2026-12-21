@@ -210,35 +210,12 @@ jobs:
       - name: Scan the history
         run: gitleaks git --redact .
 
-  # Commits on main follow Conventional Commits (CONTRIBUTING.md), and a pull
-  # request's title becomes its commit when it's squash-merged.
-  pr-title:
-    name: Pull request title
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - name: The title is a Conventional Commit
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-          # The pull request's author, not github.actor, who may be anyone that
-          # reran the checks.
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: |
-          pattern='^(feat|fix|docs|test|refactor|ci|chore)(\([a-z0-9-]+\))?!?: [a-z].*[^.]$'
-          [[ "$TITLE" =~ $pattern ]] && exit 0
-          # Dependabot writes "Bump" with a capital, and has no setting to change it.
-          dependabot='^(fix|chore|ci)\(deps(-dev)?\): Bump '
-          [[ "$AUTHOR" == "dependabot[bot]" && "$TITLE" =~ $dependabot ]] && exit 0
-          echo "::error::Use type(scope): lowercase imperative subject, such as fix(ui): keep menus inside the window"
-          exit 1
-
-  # The one check to require. A skipped or cancelled job would otherwise count
-  # as passing; only the title check may be skipped, outside pull requests.
+  # The check to require, beside the Pull request title workflow's. A skipped or
+  # cancelled job would otherwise count as passing.
   all-green:
     name: CI (all green)
     if: always()
-    needs: [web, rust, site, notices, licenses, zizmor, gitleaks, pr-title]
+    needs: [web, rust, site, notices, licenses, zizmor, gitleaks]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
@@ -246,5 +223,4 @@ jobs:
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "$NEEDS" | jq -e 'to_entries | all(.value.result == "success"
-            or (.key == "pr-title" and .value.result == "skipped"))'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")'

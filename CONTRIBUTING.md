@@ -168,7 +168,8 @@ no session links.
 
 Every change reaches `main` through a pull request, which squash-merges: the
 ruleset on `main` refuses a direct push. The pull request title becomes the
-commit on `main`, so it follows the commit rules above, and CI checks it.
+commit on `main`, so it follows the commit rules above, and the Pull request
+title workflow checks it.
 
 With write access to the repository:
 
@@ -177,7 +178,7 @@ With write access to the repository:
    apart from other work in the checkout.
 2. Run the [checks](#checks), push, and open the pull request with
    `gh pr create --fill`. Turn on auto-merge with `gh pr merge --squash --auto`;
-   it merges once "CI (all green)" passes.
+   it merges once "CI (all green)" and "Pull request title" pass.
 
 ### From a fork
 
@@ -189,7 +190,7 @@ Without write access, work from a fork:
 3. On your first pull request, CI waits until a maintainer approves its runs.
    Later ones run on every push. Runs from a fork get a read-only token and none
    of the repository's secrets.
-4. A maintainer merges it once "CI (all green)" passes.
+4. A maintainer merges it once "CI (all green)" and "Pull request title" pass.
 
 Dependabot opens grouped pull requests weekly. Their titles start `fix(deps):`,
 `chore(deps-dev):`, or `ci(deps):`, which the title check accepts. Read the
