@@ -144,16 +144,20 @@ token that can write.
 Each release waits once for approval, at Sign updates. GitHub notifies the
 reviewer once the builds finish; open the run, choose Review deployments, and
 approve `update-signing`. Until then the release stays a draft. Rejecting it, or
-leaving it for 30 days, fails the run and publishes nothing.
+leaving it for 30 days, fails the run and publishes nothing. A version rejected
+for a bad build is skipped, not reused: its tag is already public, so the fix
+ships as the next version.
 
 A published release is immutable: GitHub refuses any change to its files or its
 tag, though its notes stay editable. The workflow refuses a tag whose release is
 already published, so a bad file, `latest.json` included, needs a new version.
 
 When a run stops before Publish, rerun its failed jobs, or run the Release
-workflow by hand with the tag. If release-please made the draft release without
-its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or expired, create
-the tag as an admin on the release commit first.
+workflow by hand from `main`, with the tag as its input:
+`gh workflow run release.yml -R uvw/polymine -f tag=vX.Y.Z`. A run started from
+the tag itself can't reach the environments. If release-please made the draft
+release without its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or
+expired, create the tag as an admin on the release commit first.
 
 Publish only what the workflow builds. A build made on a developer's machine
 records that machine's home folder in the binaries, and nothing attests it.
@@ -243,9 +247,11 @@ These live in GitHub's settings, not in the repository.
 1. **Immutable releases:** Settings, General, Releases. Turn on "Enable release
    immutability", so nobody can swap a published release's files.
 2. **The `release` environment:** Settings, Environments. Limit its deployment
-   branches and tags to `main` and `v*`, so a run from any other branch can't
-   publish or read its secrets.
-3. **The `update-signing` environment:** the same branches and tags, with a
+   branches and tags to the `main` branch, so a run from any other branch or
+   from a tag can't publish or read its secrets. A tag carries its own copy of
+   the workflows, so an old one could otherwise read the secrets without today's
+   checks.
+3. **The `update-signing` environment:** also limited to `main`, with a
    maintainer as required reviewer. It holds only `TAURI_SIGNING_PRIVATE_KEY`,
    which GitHub hands to a job only after the reviewer approves it.
 4. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a

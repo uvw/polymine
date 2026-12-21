@@ -296,8 +296,9 @@ jobs:
           if-no-files-found: error
 
   # Runs last, so a release is only ever published complete, with every asset
-  # already attested. The release environment admits only main and v* tags
-  # (docs/releasing.md), so a dispatch from another branch can't publish.
+  # already attested. The release environment admits only main
+  # (docs/releasing.md), so a dispatch from another branch or a tag can't
+  # publish.
   publish:
     name: Publish
     needs: [eligibility, attest]
