@@ -240,16 +240,19 @@ These live in GitHub's settings, not in the repository.
 2. **The `release` environment:** Settings, Environments. Limit its deployment
    branches and tags to `main` and `v*`, so a run from any other branch can't
    publish or read its secrets.
-3. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
+3. **The `update-signing` environment:** the same branches and tags, with a
+   maintainer as required reviewer. It holds only `TAURI_SIGNING_PRIVATE_KEY`,
+   which GitHub hands to a job only after the reviewer approves it.
+4. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
    fine-grained personal access token for this repository with Contents and Pull
    requests set to read and write. A pull request opened with the workflow's own
    token starts no workflows, so without it the release pull request's checks
    never run: a maintainer then has to approve them, or close and reopen the
    pull request. [Tokens](#tokens) covers it and the other release secrets.
-4. **Actions, General:** allow GitHub Actions to create and approve pull
+5. **Actions, General:** allow GitHub Actions to create and approve pull
    requests, which release-please needs when it falls back to the workflow's
    token. Require actions to be pinned to a full-length commit SHA.
-5. **Rulesets:** import each file in `.github/rulesets` under Settings, Rules,
+6. **Rulesets:** import each file in `.github/rulesets` under Settings, Rules,
    Rulesets. GitHub offers rulesets on private repositories only with a paid
    plan.
    - `main.json` requires a pull request, squash merges, no CodeQL errors, and
@@ -277,14 +280,14 @@ The release workflows read four tokens and a signing key, all secrets of the
 Each token is optional: without it, its step is skipped with a notice, or, for
 `RELEASE_PLEASE_TOKEN`, falls back to the workflow's own token.
 
-`hack/release-tokens.sh` sets them up. Run it once the `release` environment
-exists. It forks microsoft/winget-pkgs when the fork is missing, opens each
-token's page with its fields filled in, checks the token you paste, and saves it
-as a secret of the `release` environment. It never prints a token or passes one
-on a command line, and skips any secret that's already set. For the signing key
-it reads `~/.tauri/polymine-updater.key`, or the file `--updater-key PATH`
-names, checks its `.pub` against `tauri.conf.json`, and reminds you to back it
-up.
+`hack/release-tokens.sh` sets them up. Run it once both environments exist
+([Repository settings](#repository-settings)). It forks microsoft/winget-pkgs
+when the fork is missing, opens each token's page with its fields filled in,
+checks the token you paste, and saves it as a secret of its environment. It
+never prints a token or passes one on a command line, and skips any secret
+that's already set. For the signing key it reads
+`~/.tauri/polymine-updater.key`, or the file `--updater-key PATH` names, checks
+its `.pub` against `tauri.conf.json`, and reminds you to back it up.
 
 When a token expires, run it again with the secret's name, such as
 `hack/release-tokens.sh WINGET_TOKEN`. Each token's name ends in the day it was
