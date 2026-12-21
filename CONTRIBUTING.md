@@ -193,8 +193,10 @@ Without write access, work from a fork:
 4. A maintainer merges it once "CI (all green)" and "Pull request title" pass.
 
 Dependabot opens grouped pull requests weekly. Their titles start `fix(deps):`,
-`chore(deps-dev):`, or `ci(deps):`, which the title check accepts. Read the
-changelog of anything that changes behavior before merging.
+`chore(deps-dev):`, or `ci(deps):`, which the title check accepts. When one
+fails only on the third-party notices, the Dependabot notices workflow commits
+the regenerated file, and CI runs again. Read the changelog of anything that
+changes behavior before merging.
 
 ## Architecture rules
 
