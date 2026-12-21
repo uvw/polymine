@@ -42,6 +42,19 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
+      # Only an admin can create a v* tag. When GitHub refuses the tag,
+      # release-please still makes the draft release, so this stops the Release
+      # workflow from starting without one.
+      - name: The release's tag exists
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent; then
+            echo "::error::release-please made the draft release, but $TAG doesn't exist. Create the tag as an admin, then run release.yml with it (docs/releasing.md, The release workflow)."
+            exit 1
+          fi
 
   # release-please writes the changelog with long lines, which the Markdown
   # checks refuse, so this job formats the release pull request's copy for the

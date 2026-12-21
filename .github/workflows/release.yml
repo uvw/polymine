@@ -1,7 +1,8 @@
 name: Release
 
 # release-please calls this once its release pull request merges and the draft
-# release and tag exist. Running it by hand (re)publishes an existing tag.
+# release and tag exist. Running it by hand releases an existing tag whose
+# release isn't published yet: a published one is immutable (docs/releasing.md).
 on:
   workflow_call:
     inputs:
@@ -46,6 +47,7 @@ jobs:
       - name: The tag is a version on main, and every version file agrees
         id: check
         env:
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         # Prereleases are refused: publish marks the release as latest.
         run: |
@@ -54,6 +56,11 @@ jobs:
           git merge-base --is-ancestor "refs/tags/$TAG" origin/main ||
             { echo "::error::$TAG is not on main"; exit 1; }
           node hack/check-versions.mjs "$TAG"
+          # This endpoint finds only published releases, never drafts.
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --silent 2>/dev/null; then
+            echo "::error::$TAG is already published, so its files can't change; release a new version"
+            exit 1
+          fi
           echo "sha=$(git rev-parse "refs/tags/$TAG^{commit}")" >> "$GITHUB_OUTPUT"
 
   ci:
@@ -125,6 +132,21 @@ jobs:
           mkdir -p src-tauri/binaries
           cp "target/$TARGET/release/polymine-cli$ext" \
             "src-tauri/binaries/polymine-cli-$TARGET$ext"
+      # A wrong version or an executable that can't start stops the release here.
+      # Rosetta runs the Intel build, since the runner is Apple silicon.
+      - name: The built polymine-cli prints the tag's version
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          if [[ $TARGET == x86_64-apple-darwin ]] && ! arch -x86_64 /usr/bin/true; then
+            softwareupdate --install-rosetta --agree-to-license
+          fi
+          printed=$("target/$TARGET/release/polymine-cli" --version | tr -d '\r')
+          echo "$printed"
+          [[ $printed == "polymine-cli ${TAG#v}" ]] ||
+            { echo "::error::polymine-cli --version printed '$printed', not 'polymine-cli ${TAG#v}'"; exit 1; }
       # The Tauri CLI runs `npm run build` itself through `beforeBuildCommand`.
       # It writes the updater artifacts only when it can sign them, so it signs
       # with a key made for this run and thrown away. The sign job replaces
@@ -308,7 +330,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
         run: |
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
+          if draft=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null); then
+            [[ $draft == true ]] ||
+              { echo "::error::$TAG is already published, so its files stay as they are"; exit 1; }
+          else
             gh release create "$TAG" --draft --verify-tag --generate-notes
           fi
           gh release upload "$TAG" dist/* --clobber
