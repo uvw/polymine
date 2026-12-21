@@ -8,20 +8,20 @@
   copies stay apart. Then it updates the package in place and uninstalls it.
 
   It uses the default instance and its real folders, so it refuses to run anywhere but a
-  GitHub-hosted runner. The package is unsigned, so it registers the layout folders that
-  hack/store-package.ps1 leaves beside each package, which needs Developer Mode.
+  GitHub-hosted runner. Windows installs only signed packages, so the test signs copies of
+  the two packages with a certificate it makes and trusts, which needs an elevated shell.
 
   Run it with Windows PowerShell, whose Appx cmdlets work without a compatibility session.
 
 .EXAMPLE
-  powershell -File hack/store-install-test.ps1 -Bin target/release -Layout target/store/layout -NextLayout target/store-next/layout
+  powershell -File hack/store-install-test.ps1 -Bin target/release -Package target/store/Polymine_0.5.0_x64.msix -NextPackage target/store-next/Polymine_999.0.0_x64.msix
 #>
 param(
   # The folder with the ordinary polymine.exe and polymine-cli.exe.
   [Parameter(Mandatory)][string]$Bin,
   # The package to install, and the same one with a higher version.
-  [Parameter(Mandatory)][string]$Layout,
-  [Parameter(Mandatory)][string]$NextLayout
+  [Parameter(Mandatory)][string]$Package,
+  [Parameter(Mandatory)][string]$NextPackage
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,12 +31,17 @@ if ($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hoste
 
 $repo = Split-Path -Parent $PSScriptRoot
 $Bin = (Resolve-Path $Bin).Path
-$Layout = (Resolve-Path $Layout).Path
-$NextLayout = (Resolve-Path $NextLayout).Path
+$Package = (Resolve-Path $Package).Path
+$NextPackage = (Resolve-Path $NextPackage).Path
+# Windows hides new files a packaged program writes under AppData, so this is elsewhere.
+$scratch = Join-Path $env:RUNNER_TEMP "store-install-test"
+New-Item -ItemType Directory -Force $scratch | Out-Null
 $installedCli = Join-Path $Bin "polymine-cli.exe"
 $storeCli = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\polymine-cli.exe"
 $installedData = Join-Path $env:APPDATA "Polymine"
-$name = ([xml](Get-Content -Raw (Join-Path $Layout "AppxManifest.xml"))).Package.Identity.Name
+# hack/store-package.ps1 leaves what it packed beside the package.
+$identity = ([xml](Get-Content -Raw (Join-Path (Split-Path $Package) "layout\AppxManifest.xml"))).Package.Identity
+$name = $identity.Name
 $failures = 0
 
 function Check([string]$what, [bool]$ok, $detail) {
@@ -71,6 +76,25 @@ function Get-PlayerFiles([string]$folder) {
     Sort-Object
 }
 
+# Signs a copy of a package, and returns the copy's path.
+function New-SignedCopy([string]$from, [string]$to) {
+  $copy = Join-Path $scratch $to
+  Copy-Item $from $copy
+  & $signTool sign /q /fd SHA256 /sha1 $certificate.Thumbprint $copy | Out-Host
+  if ($LASTEXITCODE -ne 0) { throw "signtool failed with exit code $LASTEXITCODE" }
+  $copy
+}
+
+# What a CLI's paths command says when a program of the package starts it.
+function Get-PathsFromPackage([string]$cli) {
+  $reply = Join-Path $scratch "paths.json"
+  if (Test-Path $reply) { Remove-Item $reply }
+  Invoke-CommandInDesktopPackage -PackageFamilyName $family -AppId Polymine -PreventBreakaway -Command "cmd.exe" -Args "/c `"`"$cli`" --compact paths > `"$reply`"`""
+  if (-not (Wait-Until 20 { (Test-Path $reply) -and (Get-Item $reply).Length -gt 0 })) { return }
+  Start-Sleep -Seconds 1
+  Get-Content -Raw $reply | ConvertFrom-Json
+}
+
 function Start-StoreApp { Start-Process "shell:AppsFolder\$family!Polymine" }
 
 function Stop-StoreApp {
@@ -81,9 +105,20 @@ function Stop-StoreApp {
   if (-not $process.WaitForExit(15000)) { $process.Kill() }
 }
 
+if (Get-AppxPackage -Name $name) { throw "$name is already installed." }
+$signTool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+  Sort-Object FullName | Select-Object -Last 1).FullName
+$certificate = $null
 $installedApp = $null
 try {
-  if (Get-AppxPackage -Name $name) { throw "$name is already installed." }
+  # The extensions say it's for signing code and can't issue other certificates.
+  $certificate = New-SelfSignedCertificate -Type Custom -KeyUsage DigitalSignature -Subject $identity.Publisher `
+    -FriendlyName "Polymine install test" -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddDays(1) `
+    -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+  Export-Certificate -Cert $certificate -FilePath "$scratch\test.cer" | Out-Null
+  Import-Certificate -FilePath "$scratch\test.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+  $signed = New-SignedCopy $Package "first.msix"
+  $signedNext = New-SignedCopy $NextPackage "next.msix"
 
   # An ordinary copy with something of everything the import brings over. The history line
   # isn't a real game: the app keeps lines it can't read.
@@ -100,9 +135,10 @@ try {
   $userPath = (Get-ItemProperty "HKCU:\Environment").Path
 
   Write-Host "`nInstall"
-  Add-AppxPackage -Register (Join-Path $Layout "AppxManifest.xml")
-  $package = Get-AppxPackage -Name $name
-  $family = $package.PackageFamilyName
+  Add-AppxPackage -Path $signed
+  $installed = Get-AppxPackage -Name $name
+  Write-Host "$($installed.PackageFullName) in $($installed.InstallLocation)"
+  $family = $installed.PackageFamilyName
   $own = Join-Path $env:LOCALAPPDATA "Packages\$family"
   $data = Join-Path $own "LocalState\Polymine"
   Start-StoreApp
@@ -118,12 +154,25 @@ try {
   Check "the game in play came along" ($game.tiling -eq "kite" -and $game.status -eq "playing") ($game | ConvertTo-Json)
   $imported = Get-PlayerFiles $data
   Check "the other files came along unchanged" (($imported -join "`n") -eq ($before -join "`n")) ($imported -join "; ")
+  $record = Get-Content -Raw "$data\imported.json" | ConvertFrom-Json
+  Check "nothing is left to import" (@($record.missing).Count -eq 0) ($record.missing -join ", ")
   $after = Get-PlayerFiles $installedData
   Check "the originals are unchanged" (($after -join "`n") -eq ($before -join "`n")) ($after -join "; ")
 
   Write-Host "`nSide by side"
   $status = Invoke-Cli $installedCli @("status")
   Check "the ordinary copy still runs on its own data" ($status.dataDir -eq $installedData) $status.dataDir
+  # A program can inherit the package of the one that starts it. An ordinary copy keeps its
+  # own folder even then. With a manifest beside it, the same program takes the package's
+  # folder, which shows that it did inherit one.
+  $fromPackage = Get-PathsFromPackage $installedCli
+  Check "the ordinary CLI keeps its folder when a packaged program starts it" ($fromPackage.dataDir -eq $installedData) $fromPackage.dataDir
+  $control = Join-Path $scratch "with-manifest"
+  New-Item -ItemType Directory -Force $control | Out-Null
+  Copy-Item $installedCli $control
+  Set-Content "$control\AppxManifest.xml" "" -Encoding ASCII
+  $fromPackage = Get-PathsFromPackage "$control\polymine-cli.exe"
+  Check "that check ran with the package's identity" ($fromPackage.dataDir -eq $data) $fromPackage.dataDir
   # This shell isn't packaged, so what it writes and reads is what Explorer shows.
   New-Item -ItemType Directory -Force "$($paths.themes)\from-outside" | Out-Null
   Copy-Item "$repo\ui\src\themes\graphite\theme.css" "$($paths.themes)\from-outside"
@@ -137,7 +186,6 @@ try {
   Check "Windows redirected none of its own files" (@($redirected -match "polymine").Count -eq 0) "see the notes above"
   $stray = Join-Path $env:LOCALAPPDATA "dev.uvw.polymine.store"
   Check "it left no folder outside its package" (-not (Test-Path $stray)) $stray
-  Check "it never checked for an update" (-not (Test-Path "$data\updates.json")) "updates.json exists"
   # The manifest lets Windows start the app more than once, so the app's own lock has to
   # end the second copy and bring back the first one's window.
   $running = (Invoke-Cli $storeCli @("status")).pid
@@ -147,7 +195,7 @@ try {
   Check "its window minimizes" (Wait-Until 10 { [Win32.Window]::IsIconic($window) }) "it stayed open"
   Start-StoreApp
   Check "a second launch brings the window back" (Wait-Until 20 { -not [Win32.Window]::IsIconic($window) }) "still minimized"
-  $copies = { @(Get-Process polymine | Where-Object { $_.Path -like "$Layout\*" }) }
+  $copies = { @(Get-Process polymine | Where-Object { $_.Path -like "$($installed.InstallLocation)\*" }) }
   Check "the second copy ends" (Wait-Until 20 { (& $copies).Count -eq 1 }) "$((& $copies).Count) running"
   Check "the first copy is the one left" ((& $copies)[0].Id -eq $running) "process $((& $copies)[0].Id), not $running"
   $link = Invoke-Cli $storeCli @("link")
@@ -159,18 +207,28 @@ try {
   Invoke-Cli $storeCli @("open", "20") | Out-Null
   Start-Sleep -Seconds 8
   Stop-StoreApp
+  # An imported save the player deletes must not come back.
+  Remove-Item "$data\saves\kept.json"
   $before = Get-PlayerFiles $data
-  Add-AppxPackage -Register (Join-Path $NextLayout "AppxManifest.xml") -ForceApplicationShutdown
+  Add-AppxPackage -Path $signedNext -ForceApplicationShutdown
   $updated = Get-AppxPackage -Name $name
-  Check "the version went up" ([version]$updated.Version -gt [version]$package.Version) $updated.Version
+  Check "the version went up" ([version]$updated.Version -gt [version]$installed.Version) $updated.Version
   Start-StoreApp
   Check "the updated copy starts" (Wait-Until 90 { Invoke-Cli $storeCli @("status") }) "no answer"
   $game = (Invoke-Cli $storeCli @("status")).game
   Check "its own game is still there, with nothing imported over it" ($game.tiling -eq "cairo") ($game | ConvertTo-Json)
   $kept = Get-PlayerFiles $data
-  Check "its files are unchanged" (($kept -join "`n") -eq ($before -join "`n")) ($kept -join "; ")
+  Check "its files are unchanged, and the deleted save stays deleted" (($kept -join "`n") -eq ($before -join "`n")) ($kept -join "; ")
+
+  # The ordinary copy records its check for an update, which shows that one had time to run.
+  if (Test-Path "$installedData\updates.json") {
+    Check "it never checked for an update" (-not (Test-Path "$data\updates.json")) "updates.json exists"
+  } else {
+    Write-Host "::warning::The ordinary copy reached no update server, so the Store edition's silence proves nothing."
+  }
 
   Write-Host "`nUninstall"
+  Check "polymine-cli is on PATH before it" (Test-Path $storeCli) $storeCli
   Stop-StoreApp
   Remove-AppxPackage -Package $updated.PackageFullName
   Check "Windows removed the package's folder" (Wait-Until 30 { -not (Test-Path $own) }) $own
@@ -182,7 +240,11 @@ try {
 } finally {
   Get-AppxPackage -Name $name | Remove-AppxPackage
   if ($installedApp -and -not $installedApp.HasExited) { $installedApp.Kill() }
+  if ($certificate) {
+    Remove-Item "Cert:\CurrentUser\My\$($certificate.Thumbprint)", "Cert:\LocalMachine\TrustedPeople\$($certificate.Thumbprint)" -ErrorAction SilentlyContinue
+  }
 }
 
 if ($failures) { Write-Host "::error::$failures checks failed"; exit 1 }
 Write-Host "`nEvery check passed."
+exit 0

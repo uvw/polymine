@@ -54,12 +54,9 @@ jobs:
           path: target/store/*.msix
           if-no-files-found: error
           retention-days: 14
-      # Developer Mode lets the runner install an unsigned package from its folder.
       - name: Install, update, and uninstall it
         shell: powershell
-        run: |
-          reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
-          ./hack/store-install-test.ps1 -Bin target/release -Layout target/store/layout -NextLayout target/store-next/layout
+        run: ./hack/store-install-test.ps1 -Bin target/release -Package (Get-Item target/store/*.msix).FullName -NextPackage (Get-Item target/store-next/*.msix).FullName
       - name: Run the Windows App Certification Kit
         if: success() || failure()
         run: ./hack/store-certify.ps1 -Package (Get-Item target/store/*.msix).FullName -Report target/store/certification.xml
