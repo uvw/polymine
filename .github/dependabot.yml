@@ -13,6 +13,11 @@ updates:
     commit-message:
       prefix: fix
       include: scope
+    ignore:
+      # Tauri's own version, which hands the app its window handles. Move it
+      # by hand when Tauri does (src-tauri/Cargo.toml).
+      - dependency-name: windows
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     # A dependency joins the first group that matches it, so the narrow groups
     # come first and each gets a pull request of its own.
     groups:
