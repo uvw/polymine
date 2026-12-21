@@ -13,6 +13,7 @@ pub mod history;
 pub mod instance;
 pub mod moves;
 pub mod names;
+pub mod package;
 pub mod protocol;
 pub mod themes;
 pub mod transport;

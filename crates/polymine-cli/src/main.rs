@@ -308,6 +308,9 @@ fn internal(e: std::io::Error) -> ErrorBody {
 /// by default, so it adds the executable's own folder to the user's PATH.
 #[cfg(windows)]
 fn link(_dir: Option<&std::path::Path>) -> Result<Value, ErrorBody> {
+    if polymine_ipc::package::current().is_some() {
+        return Ok(store_link());
+    }
     let folder = exe_folder()?;
     let (path, expand) = user_path::registry::read().map_err(internal)?;
     let next = user_path::with_folder(&path, &folder);
@@ -326,6 +329,9 @@ fn link(_dir: Option<&std::path::Path>) -> Result<Value, ErrorBody> {
 /// runs it.
 #[cfg(windows)]
 fn unlink(_dir: Option<&std::path::Path>) -> Result<Value, ErrorBody> {
+    if polymine_ipc::package::current().is_some() {
+        return Ok(store_link());
+    }
     let folder = exe_folder()?;
     let (path, expand) = user_path::registry::read().map_err(internal)?;
     let next = user_path::without_folder(&path, &folder);
@@ -333,6 +339,18 @@ fn unlink(_dir: Option<&std::path::Path>) -> Result<Value, ErrorBody> {
         user_path::registry::write(next, expand).map_err(internal)?;
     }
     Ok(json!({ "changed": next.is_some(), "folder": folder }))
+}
+
+/// The reply to `link` and `unlink` in the Microsoft Store edition. Windows puts
+/// its `polymine-cli` on PATH, and keeps a package's registry changes from
+/// reaching the real one.
+#[cfg(windows)]
+fn store_link() -> Value {
+    json!({
+        "changed": false,
+        "onPath": true,
+        "hint": "the Microsoft Store edition comes with polymine-cli on PATH; turn it on or off in Windows Settings, under App execution aliases",
+    })
 }
 
 /// The folder this executable sits in, as text for the PATH.

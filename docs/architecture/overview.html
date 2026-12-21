@@ -1184,7 +1184,7 @@
             "window.json",
             "saves/",
             "",
-            "portable: data/ beside exe",
+            "portable, Store: their own",
             "named: instances/<name>",
           ],
         },
@@ -1995,8 +1995,8 @@
         "ipc-inst": {
           t: "Instances",
           m: "crates/polymine-ipc/src/instance.rs",
-          owns: "Instance names, the folders each instance uses, the portable and `POLYMINE_DATA_DIR` overrides, and the registry of running instances.",
-          files: ["crates/polymine-ipc/src/instance.rs"],
+          owns: "Instance names, the folders each instance uses, the portable, Microsoft Store, and `POLYMINE_DATA_DIR` ones included, and the registry of running instances.",
+          files: ["crates/polymine-ipc/src/instance.rs", "crates/polymine-ipc/src/package.rs"],
           rules: [
             "The crate is shared by the app and the CLI and has no Tauri dependency.",
             "Names use 1 to 24 ASCII letters, digits, `-`, or `_`.",
@@ -2331,7 +2331,7 @@
             "ui/src/components/UpdateNotice.svelte",
           ],
           rules: [
-            "Only the default instance of an installed release build checks: never a named, portable, or debug copy.",
+            "Only the default instance of an installed release build checks: never a named, portable, Microsoft Store, or debug copy.",
             "On startup at most once a day, with the checkForUpdates setting on, and from Settings at any time.",
             "Nothing installs until the player chooses Install and restart. The download must carry a signature from the key in tauri.conf.json that names its version.",
             "The one request the app makes outside polymine-net, from Rust; the webview has no updater permission.",
@@ -2391,7 +2391,7 @@
             "settings.json, game.json, and history rewrites go through a synced temporary file and a rename, so a crash leaves the old file or the new one.",
             "history.jsonl is append-only. Unreadable lines are skipped on load.",
             "Named saves go in `saves/`, and player themes in `themes/`.",
-            "A portable copy keeps everything in `data/` beside the executable. A named instance uses `instances/<name>`.",
+            "A portable copy keeps everything in `data/` beside the executable. A Microsoft Store copy uses its package's `LocalState`. A named instance uses `instances/<name>`.",
           ],
         },
         "sh-remote": {

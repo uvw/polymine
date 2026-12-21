@@ -25,6 +25,7 @@ widestring = "1.2"
 winapi-util = "0.1"
 # The version src-tauri uses, so only one copy builds.
 windows = { version = "0.62", features = [
+  "ApplicationModel",
   "Win32_Foundation",
   "Win32_Security",
   "Win32_Security_Authorization",
