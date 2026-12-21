@@ -29,8 +29,8 @@
 
 <!-- The outer box keeps the figure's width as digits come and go; the button
      inside hugs its content, so the highlight stays tight. -->
-<span class="figure" class:negative>
-  <button class:accent {title} {disabled} {onclick}>
+<span class={["figure", { negative }]}>
+  <button class={{ accent }} {title} {disabled} {onclick}>
     <span class="glyph">
       <Icon name={icon} size={15} />
       {#if hoverIcon !== icon}

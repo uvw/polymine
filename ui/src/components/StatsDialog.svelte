@@ -115,9 +115,10 @@
           <tr><td colspan="5" class="none">{t("stats.noChampions")}</td></tr>
         {/if}
         {#each view.champions as entry, i (i)}
-          {@const isNew =
-            highlight?.tiling === tiling && highlight.level === level && highlight.rank === i + 1}
-          <tr class:gold={i === 0} class:new={isNew} aria-current={isNew ? "true" : undefined}>
+          {const isNew = $derived(
+            highlight?.tiling === tiling && highlight.level === level && highlight.rank === i + 1,
+          )}
+          <tr class={{ gold: i === 0, new: isNew }} aria-current={isNew ? "true" : undefined}>
             <td class="num">{formatNumber(i + 1)}</td>
             <td>{entry.player}</td>
             <td class="num">{formatDuration(entry.durationMs)}</td>

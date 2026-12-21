@@ -12,8 +12,8 @@
 </script>
 
 {#if updates.notice}
-  {@const release = updates.notice}
-  {@const installation = updates.installation}
+  {const release = $derived(updates.notice)}
+  {const installation = $derived(updates.installation)}
   <section
     class="notice"
     aria-labelledby="{id}-title"

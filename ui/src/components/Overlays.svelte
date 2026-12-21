@@ -47,8 +47,7 @@
 {#if game.paused}
   <!-- Right click resumes, as on the board itself. -->
   <div
-    class="pause"
-    class:settled
+    class={["pause", { settled }]}
     role="presentation"
     oncontextmenu={(e) => {
       e.preventDefault();

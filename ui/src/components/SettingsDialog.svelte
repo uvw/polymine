@@ -379,7 +379,7 @@
                 {/each}
               </select>
             </div>
-            <div class="setting-row" class:disabled={draft.assistant.idleAction === "off"}>
+            <div class={["setting-row", { disabled: draft.assistant.idleAction === "off" }]}>
               <label for="{id}-idle-time">{t("settings.idleSeconds")}</label>
               <span class="slider">
                 <input

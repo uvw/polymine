@@ -43,7 +43,7 @@ updates:
       prefix-development: chore
       include: scope
     ignore:
-      # svelte-check supports TypeScript up to 6.
+      # typescript-eslint supports TypeScript up to 6.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     groups:

@@ -58,7 +58,7 @@
                 style:border-color={hex(board.mineSpark)}
               ></span>{/if}
           {:else if typeof cell === "number" && cell > 0 && !filled(cell)}
-            {@const own = glyph(String(cell) as GlyphName)}
+            {const own = $derived(glyph(String(cell) as GlyphName))}
             {#if own}<img src={own} alt="" />{:else}{cell}{/if}
           {/if}
         </span>

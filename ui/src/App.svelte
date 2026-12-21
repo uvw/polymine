@@ -345,7 +345,7 @@
 {:else if startupError}
   <main class="message" role="alert"><p>{startupError}</p></main>
 {:else}
-  <div class="app" class:ready class:toolbar-hidden={game.settings?.hideToolbar === true}>
+  <div class={["app", { ready, "toolbar-hidden": game.settings?.hideToolbar === true }]}>
     <TopBar
       onCustomLevel={() => (dialogs.custom = true)}
       onSaves={() => (dialogs.saves = true)}

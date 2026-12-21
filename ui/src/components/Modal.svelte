@@ -60,8 +60,7 @@
 
 <dialog
   bind:this={dialog}
-  class:closing
-  class:title-bar={titleBar}
+  class={{ closing, "title-bar": titleBar }}
   data-tauri-drag-region={drag}
   aria-labelledby={titleId}
   oncancel={onCancel}
@@ -71,7 +70,7 @@
   }}
 >
   {#if content}
-    <div class="box" class:wide class:fixed>
+    <div class={["box", { wide, fixed }]}>
       <h2 id={titleId} data-tauri-drag-region={drag}>{title}</h2>
       <div class="body">{@render children()}</div>
       <footer>{@render footer()}</footer>

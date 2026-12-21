@@ -207,13 +207,15 @@
     </h4>
     <div class="theme-grid" role="radiogroup" aria-label={t(GROUP_LABELS[section.group])}>
       {#each section.themes as theme (theme.id)}
-        {@const place = section.group === "editor" && !filtering ? editorPlacement(theme.id) : null}
+        {const place = $derived(
+          section.group === "editor" && !filtering ? editorPlacement(theme.id) : null,
+        )}
         <div
           class="card"
           style:grid-row={place ? place.row + 1 : null}
           style:grid-column={place ? place.column + 1 : null}
         >
-          <label class="theme" class:on={draft.theme === theme.id}>
+          <label class={["theme", { on: draft.theme === theme.id }]}>
             <input
               type="radio"
               name="theme"

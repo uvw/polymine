@@ -13,7 +13,7 @@
   <TilingThumb polygons={preview.polygons} board={game.theme.board} />
   <span class="pips" aria-hidden="true">
     {#each PIPS as i (i)}
-      <i class:on={i < preview.complexity}></i>
+      <i class={{ on: i < preview.complexity }}></i>
     {/each}
   </span>
 {/if}
