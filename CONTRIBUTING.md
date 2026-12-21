@@ -123,8 +123,10 @@ npm ci --prefix site && npm run check --prefix site && npm run build --prefix si
 
 `cargo deny check` needs `cargo-deny` and `npm run notices` needs `cargo-about`;
 [Prerequisites](#prerequisites) covers installing both. Commit any change
-`npm run notices` makes to the notices file. The website's line matters when you
-change `site/` or a file it publishes.
+`npm run notices` makes to the notices file. CI's `cargo deny` leaves out the
+advisories, so a new one can't fail an unrelated pull request; the Security
+workflow checks them daily. The website's line matters when you change `site/`
+or a file it publishes.
 
 ## Tests
 
