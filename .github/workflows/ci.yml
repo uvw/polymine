@@ -182,7 +182,17 @@ jobs:
       - run: cargo fetch --locked
       - run: npm run notices
       - name: Third-party notices are up to date
+        id: current
         run: git diff --exit-code -- ui/src/lib/notices
+      # Dependabot can't run cargo-about, so its updates fail the step above.
+      # notices.yml commits this copy to its pull request.
+      - if: failure() && steps.current.outcome == 'failure' && github.event_name == 'pull_request' && startsWith(github.head_ref, 'dependabot/')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: third-party-notices
+          path: ui/src/lib/notices/THIRD-PARTY-NOTICES.txt
+          if-no-files-found: error
+          retention-days: 1
 
   # New advisories arrive with no change here, so the Security workflow checks
   # them daily instead, where they can't turn an unrelated pull request red.

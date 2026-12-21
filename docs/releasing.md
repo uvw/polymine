@@ -280,7 +280,9 @@ and a signing key, the one secret of `update-signing`. None belong to the
 repository:
 
 1. `RELEASE_PLEASE_TOKEN` opens and updates the release pull request, so its
-   checks start without a maintainer's approval.
+   checks start without a maintainer's approval. The Dependabot notices workflow
+   uses it too, to commit the regenerated third-party notices to a Dependabot
+   pull request.
 2. `HOMEBREW_TAP_TOKEN` pushes the cask to `uvw/homebrew-tap`
    ([Homebrew](#homebrew)).
 3. `WINGET_TOKEN` opens the winget-pkgs pull requests from the uvw/winget-pkgs
