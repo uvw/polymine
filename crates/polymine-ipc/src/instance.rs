@@ -8,9 +8,16 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
+use crate::package::{self, Package};
+
 /// The app's identifier. It names the Windows pipes, the folders Tauri
 /// manages, and the runtime folder.
 pub const APP_ID: &str = "dev.uvw.polymine";
+/// The identifier a Microsoft Store copy runs under. The one-per-user lock is
+/// named after it, so a Store copy and an installed one run side by side.
+pub const STORE_APP_ID: &str = "dev.uvw.polymine.store";
+/// The [`data_scope`] of a Microsoft Store copy.
+const STORE_SCOPE: &str = "store";
 /// The folder for settings, history, the saved game, and the window state.
 pub const DIR_NAME: &str = "Polymine";
 /// Names the instance to start or to talk to.
@@ -92,15 +99,31 @@ impl From<InstanceName> for String {
 /// The per-user folder for files that only matter while instances run, such
 /// as the registry.
 pub fn runtime_dir() -> PathBuf {
-    dirs::data_local_dir()
-        .unwrap_or_else(std::env::temp_dir)
-        .join(APP_ID)
+    runtime_dir_for(package::current())
+}
+
+fn runtime_dir_for(package: Option<&Package>) -> PathBuf {
+    package.map_or_else(
+        || {
+            dirs::data_local_dir()
+                .unwrap_or_else(std::env::temp_dir)
+                .join(APP_ID)
+        },
+        |p| p.cache.clone(),
+    )
 }
 
 /// The default instance's settings and data folders: `Polymine` in the
 /// platform's config and data folders, which are one folder on Windows and
-/// macOS.
+/// macOS. A Microsoft Store copy has a folder of its own.
 pub fn app_dirs() -> (Option<PathBuf>, Option<PathBuf>) {
+    app_dirs_for(package::current())
+}
+
+fn app_dirs_for(package: Option<&Package>) -> (Option<PathBuf>, Option<PathBuf>) {
+    if let Some(package) = package {
+        return (Some(package.data.clone()), Some(package.data.clone()));
+    }
     (
         dirs::config_dir().map(|d| d.join(DIR_NAME)),
         dirs::data_dir().map(|d| d.join(DIR_NAME)),
@@ -132,12 +155,15 @@ pub fn data_dir_override() -> Option<PathBuf> {
         .or_else(|| portable_data_dir(&std::env::current_exe().ok()?))
 }
 
-/// A short tag for a portable copy's data folder, or `None` for any other
-/// instance. A portable copy and an installed one then answer on different
-/// pipes and registry entries, and the CLI shipped beside each copy finds the
-/// same marker and computes the same tag. `POLYMINE_DATA_DIR` adds no tag, so a
+/// A short tag for a portable or Microsoft Store copy, or `None` for any other
+/// instance. Such a copy and an installed one then answer on different pipes
+/// and registry entries, and the CLI shipped with each copy computes the same
+/// tag: a portable copy's comes from its data folder. `POLYMINE_DATA_DIR` adds no tag, so a
 /// CLI started without it still reaches a named test instance.
 pub fn data_scope() -> Option<String> {
+    if package::current().is_some() {
+        return Some(STORE_SCOPE.to_owned());
+    }
     let exe = std::env::current_exe().ok()?;
     portable_data_dir(&exe).map(|dir| scope_for(&dir))
 }
@@ -206,7 +232,7 @@ pub fn log_dir() -> Option<PathBuf> {
     #[cfg(target_os = "macos")]
     let dir = dirs::home_dir().map(|h| h.join("Library/Logs").join(APP_ID));
     #[cfg(not(target_os = "macos"))]
-    let dir = dirs::data_local_dir().map(|d| d.join(APP_ID).join("logs"));
+    let dir = Some(runtime_dir().join("logs"));
     dir
 }
 
@@ -352,6 +378,27 @@ mod tests {
         let default = InstanceName::default_instance();
         let (config, _) = instance_dirs(&default, Some(PathBuf::from("cfg")), None);
         assert_eq!(config.as_deref(), Some(Path::new("cfg")));
+    }
+
+    #[test]
+    fn a_store_copy_uses_only_its_packages_folders() {
+        let package = Package::new(Path::new("local"), "Some.App_abc123");
+        let data = Some(package.data.clone());
+        assert_eq!(app_dirs_for(Some(&package)), (data.clone(), data));
+        assert_eq!(runtime_dir_for(Some(&package)), package.cache);
+
+        let (config, data) = app_dirs_for(None);
+        assert_ne!(config, Some(package.data.clone()));
+        assert_ne!(data, Some(package.data));
+        assert_ne!(runtime_dir_for(None), package.cache);
+    }
+
+    #[test]
+    fn a_store_copy_has_its_own_endpoint() {
+        let default = InstanceName::default_instance();
+        assert_eq!(endpoint_for(&default, Some(STORE_SCOPE)), "default.store");
+        // A portable copy's tag is eight hex digits, so the two can't meet.
+        assert_ne!(scope_for(Path::new("data")).len(), STORE_SCOPE.len());
     }
 
     #[test]

@@ -1200,9 +1200,12 @@ place the theme doesn't reach.
 socket name and registry entry. Any instance with a data folder of its own,
 portable or under `POLYMINE_DATA_DIR`, skips the one-per-user lock and keeps its
 webview data in that folder. Named instances keep theirs in the runtime folder.
-Only the player's own instance uses the lock and Tauri's default webview folder.
-A debug build is the `dev` instance unless named, so development never touches
-the player's data.
+Only the player's own instance uses the lock, and only an installed one uses
+Tauri's default webview folder. A Microsoft Store copy keeps its data in its
+package's `LocalState` folder and the rest in `LocalCache`, tags its socket name
+and registry entry `store`, and runs under the identifier
+`dev.uvw.polymine.store`, which names its own lock. A debug build is the `dev`
+instance unless named, so development never touches the player's data.
 
 **Why:** a portable copy shared the installed app's lock, pipe, registry entry,
 and webview folder, so opening it brought the installed window forward, on
@@ -1213,8 +1216,18 @@ even when another Rust version built it. `POLYMINE_DATA_DIR` adds no tag,
 because tests and agents start a named instance with it and then call the CLI
 without it.
 
+A Store copy can't use `%APPDATA%\Polymine` safely. In a test on Windows 11, a
+packaged program shared that kind of folder with an installed one when the
+folder already existed. With no folder yet, Windows gave the package a private
+one that the installed program never saw. The two then drifted apart, and a file
+deleted in the package came back as the installed program's older copy.
+`LocalState` is never redirected, and Explorer opens it at the same path, so the
+themes folder works as it does elsewhere.
+
 **Alternatives:** a portable copy that refuses to start while the installed one
-runs; and leaving the identity shared and saying so in the docs.
+runs; leaving the identity shared and saying so in the docs; and turning the
+redirection off in the Store package, which needs a restricted capability that
+Microsoft keeps for certain games.
 
 ## 57. The player's own copy updates itself from signed GitHub releases
 

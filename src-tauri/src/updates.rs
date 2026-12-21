@@ -43,8 +43,8 @@ pub struct RunningCopy {
     /// The default instance, not one named by `--instance` or
     /// `POLYMINE_INSTANCE`.
     pub default_instance: bool,
-    /// Data kept in a folder of its own: `POLYMINE_DATA_DIR`, or a portable
-    /// copy's `data` folder.
+    /// Data kept in a folder of its own: `POLYMINE_DATA_DIR`, a portable copy's
+    /// `data` folder, or the Microsoft Store edition's, which the Store updates.
     pub own_data_dir: bool,
     /// A debug build, such as `npm run app` or a test.
     pub debug_build: bool,
@@ -62,8 +62,9 @@ impl RunningCopy {
 }
 
 /// Whether `copy` checks for and installs updates. Only the player's own
-/// installed copy does: a named instance, a portable copy, a copy with its own
-/// data folder, or a debug build never contacts GitHub on its own.
+/// installed copy does: a named instance, a portable or Microsoft Store copy, a
+/// copy with its own data folder, or a debug build never contacts GitHub on its
+/// own.
 pub fn updates_itself(copy: RunningCopy) -> bool {
     copy.default_instance && !copy.own_data_dir && !copy.debug_build
 }

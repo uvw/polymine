@@ -35,7 +35,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 const AUTOSAVE_INTERVAL: Duration = Duration::from_secs(5);
 
 use polymine_ipc::instance::{self, INSTANCE_ENV};
-use polymine_ipc::{InstanceName, Registration, Registry, Request, Response, transport};
+use polymine_ipc::{InstanceName, Registration, Registry, Request, Response, package, transport};
 use tauri::{Emitter, Manager};
 use tauri_plugin_log::{RotationStrategy, Target, TargetKind};
 
@@ -70,7 +70,13 @@ pub fn run() {
     // too and keeps the window position out of the platform's folders.
     let own_data = instance::data_dir_override();
     let player_profile = instance.is_default() && own_data.is_none();
-    let updates = updates::updates_itself(updates::RunningCopy::new(&instance, own_data.is_some()));
+    let packaged = package::current().is_some();
+    let mut context = tauri::generate_context!();
+    if packaged {
+        instance::STORE_APP_ID.clone_into(&mut context.config_mut().identifier);
+    }
+    let own_folder = own_data.is_some() || packaged;
+    let updates = updates::updates_itself(updates::RunningCopy::new(&instance, own_folder));
     let mut builder = tauri::Builder::default();
     if player_profile {
         // Must come first so a second launch hands off before anything else
@@ -84,12 +90,12 @@ pub fn run() {
             }
         }));
     }
-    let webview_dir = webview_dir(&instance, own_data.as_deref());
+    let webview_dir = webview_dir(&instance, own_data.as_deref(), packaged);
     let (app_config, app_data) = instance::app_dirs();
     let (config_dir, data_dir) = instance::instance_dirs(&instance, app_config, app_data);
     // Named instances are for tests and must not move the player's window.
     let window_dir = config_dir.clone().filter(|_| player_profile);
-    builder = builder.plugin(log_plugin(&instance, own_data.is_some()));
+    builder = builder.plugin(log_plugin(&instance, own_folder));
     if updates {
         builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
     }
@@ -143,7 +149,7 @@ pub fn run() {
             }
         })
         .invoke_handler(specta.invoke_handler())
-        .build(tauri::generate_context!())
+        .build(context)
         .unwrap_or_else(|e| fatal::start_failed(&e));
     app.run(move |handle, event| {
         if let tauri::RunEvent::Exit = event {
@@ -153,11 +159,12 @@ pub fn run() {
     });
 }
 
-/// Logs to stdout and to the instance's log file, which sits in the data
-/// folder when the instance has one of its own.
-fn log_plugin(instance: &InstanceName, own_data: bool) -> tauri::plugin::TauriPlugin<tauri::Wry> {
+/// Logs to stdout and to the instance's log file. With `own_folder` it goes
+/// where [`instance::log_dir`] says, since Tauri knows only the installed
+/// copy's log folder.
+fn log_plugin(instance: &InstanceName, own_folder: bool) -> tauri::plugin::TauriPlugin<tauri::Wry> {
     let file_name = Some(instance::log_file_stem(instance));
-    let log_target = match instance::log_dir().filter(|_| own_data) {
+    let log_target = match instance::log_dir().filter(|_| own_folder) {
         Some(path) => TargetKind::Folder { path, file_name },
         None => TargetKind::LogDir { file_name },
     };
@@ -361,15 +368,17 @@ fn pause_for_sleep(handle: &tauri::AppHandle, at: Instant) {
 
 /// Where the window's webview keeps its data, or `None` for Tauri's default.
 /// The Windows webview refuses to share one folder between instances started with
-/// different browser options, and a portable copy keeps everything in its own
-/// folder, so only the player's own instance uses the default.
+/// different browser options, and a portable or Microsoft Store copy keeps
+/// everything in its own folders, so only the player's own installed instance
+/// uses the default.
 fn webview_dir(
     instance: &InstanceName,
     own_data: Option<&std::path::Path>,
+    packaged: bool,
 ) -> Option<std::path::PathBuf> {
     let base = match own_data {
         Some(dir) => dir.join("webview"),
-        None if instance.is_default() => return None,
+        None if instance.is_default() && !packaged => return None,
         None => instance::runtime_dir().join("webview"),
     };
     Some(base.join(instance.as_str()))
@@ -449,7 +458,29 @@ fn start_remote(handle: &tauri::AppHandle, info: remote::InstanceInfo) {
 
 #[cfg(test)]
 mod tests {
-    use super::{panic_message, serialized_names};
+    use std::path::Path;
+
+    use polymine_ipc::{InstanceName, instance};
+
+    use super::{panic_message, serialized_names, webview_dir};
+
+    #[test]
+    fn only_the_players_installed_copy_uses_the_default_webview_folder() {
+        let player = InstanceName::default_instance();
+        let lab = InstanceName::new("lab").unwrap();
+        let own = Path::new("own");
+        let runtime = instance::runtime_dir().join("webview");
+        assert_eq!(webview_dir(&player, None, false), None);
+        assert_eq!(
+            webview_dir(&player, None, true),
+            Some(runtime.join("default"))
+        );
+        assert_eq!(webview_dir(&lab, None, false), Some(runtime.join("lab")));
+        assert_eq!(
+            webview_dir(&player, Some(own), false),
+            Some(own.join("webview").join("default"))
+        );
+    }
 
     #[test]
     fn panic_messages_come_from_text_payloads() {

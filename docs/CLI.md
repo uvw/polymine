@@ -16,6 +16,12 @@ and an update leaves it in place. `link` and `unlink` edit the user's `PATH` in
 the registry and keep its type, so `%VARIABLES%` in it stay unexpanded. They
 ignore `--dir` on Windows.
 
+In the Microsoft Store edition, Windows puts `polymine-cli` on `PATH` with the
+app, through an app execution alias. `link` and `unlink` change nothing there
+and answer with a `hint` that says where Windows Settings turns the alias on or
+off. This `polymine-cli` drives the Store edition's window, never an installed
+copy's.
+
 On macOS and Linux, `link` links the executable into `~/.local/bin`, or the
 folder `--dir` names, and `unlink` removes that link. Its reply's `onPath` says
 whether that folder is on `PATH` already. A stock macOS `PATH` lacks
