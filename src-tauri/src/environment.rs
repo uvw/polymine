@@ -82,7 +82,6 @@ pub fn apply_material(window: &WebviewWindow) -> bool {
 /// under-window material on macOS, the clearest `AppKit` offers. Returns
 /// whether the platform took it.
 #[tauri::command]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri injects command arguments by value"
@@ -125,7 +124,6 @@ pub fn set_material(window: WebviewWindow, frosted: bool) -> Result<bool, AppErr
 /// The platform, the backdrop material, the instance, and the accent color
 /// as they were at startup.
 #[tauri::command]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri injects command arguments by value"

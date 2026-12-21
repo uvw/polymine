@@ -15,7 +15,6 @@ pub const TRANSLATIONS_ISSUE: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/iss
 
 /// Opens the issue for translation corrections in the browser.
 #[tauri::command]
-#[specta::specta]
 pub fn open_translations_issue() -> Result<(), AppError> {
     guard::command("open_translations_issue", || {
         open_url(TRANSLATIONS_ISSUE).map_err(AppError::OpenLink)
@@ -24,7 +23,6 @@ pub fn open_translations_issue() -> Result<(), AppError> {
 
 /// Opens the project's repository in the browser.
 #[tauri::command]
-#[specta::specta]
 pub fn open_repository() -> Result<(), AppError> {
     guard::command("open_repository", || {
         open_url(REPOSITORY).map_err(AppError::OpenLink)
