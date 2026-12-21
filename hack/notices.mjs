@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { build } from "vite";
+import { bundledPackages } from "./ui-packages.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const output = join(root, "ui/src/lib/notices/THIRD-PARTY-NOTICES.txt");
@@ -27,50 +27,9 @@ const LICENSE_OVERRIDES = {
   ],
 };
 
-// Bundler runtime helpers have virtual ids; they come from these packages.
-const VIRTUAL_PACKAGES = { "\0vite/": "vite", "\0rolldown/": "rolldown" };
-
 function fail(message) {
   console.error(message);
   process.exit(1);
-}
-
-/** The package directories behind every module that reaches the bundle. */
-async function bundledPackages() {
-  // The UI imports this file, so it has to exist before the first build.
-  writeFileSync(output, "", { flag: "a" });
-  const result = await build({
-    configFile: join(root, "vite.config.ts"),
-    root: join(root, "ui"),
-    logLevel: "warn",
-    build: { write: false, emptyOutDir: false },
-  });
-  const dirs = new Set();
-  for (const { output: files } of [result].flat()) {
-    for (const file of files) {
-      if (file.type !== "chunk") continue;
-      for (const id of file.moduleIds) {
-        if (!file.modules[id]?.renderedLength) continue;
-        const dir = packageDir(id);
-        if (dir) dirs.add(dir);
-      }
-    }
-  }
-  return [...dirs];
-}
-
-function packageDir(id) {
-  if (id.startsWith("\0")) {
-    const prefix = Object.keys(VIRTUAL_PACKAGES).find((p) => id.startsWith(p));
-    if (!prefix) fail(`No package known for the virtual module ${JSON.stringify(id)}.`);
-    return join(root, "node_modules", VIRTUAL_PACKAGES[prefix]);
-  }
-  const path = id.split("?")[0].replaceAll("\\", "/");
-  const at = path.lastIndexOf("/node_modules/");
-  if (at < 0) return null;
-  const rest = path.slice(at + "/node_modules/".length).split("/");
-  const name = rest[0].startsWith("@") ? rest.slice(0, 2).join("/") : rest[0];
-  return `${path.slice(0, at)}/node_modules/${name}`;
 }
 
 function repositoryUrl(repository) {
@@ -127,6 +86,8 @@ function licenseAccepted(expression) {
 }
 
 async function npmNotices() {
+  // The UI imports this file, so it has to exist before the first build.
+  writeFileSync(output, "", { flag: "a" });
   const packages = (await bundledPackages()).map((dir) => {
     const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
     return { ...pkg, dir };
