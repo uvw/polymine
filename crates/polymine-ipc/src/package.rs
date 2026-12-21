@@ -9,6 +9,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
+use crate::instance::DIR_NAME;
+
 /// The package this process runs from.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Package {
@@ -24,8 +26,8 @@ impl Package {
     pub fn new(local: &Path, family: &str) -> Self {
         let own = local.join("Packages").join(family);
         Self {
-            data: own.join("LocalState"),
-            cache: own.join("LocalCache").join(crate::instance::DIR_NAME),
+            data: own.join("LocalState").join(DIR_NAME),
+            cache: own.join("LocalCache").join(DIR_NAME),
         }
     }
 }
@@ -61,7 +63,7 @@ mod tests {
     fn a_package_keeps_its_files_in_its_own_folders() {
         let package = Package::new(Path::new("local"), "Some.App_abc123");
         let own = Path::new("local").join("Packages").join("Some.App_abc123");
-        assert_eq!(package.data, own.join("LocalState"));
+        assert_eq!(package.data, own.join("LocalState").join("Polymine"));
         assert_eq!(package.cache, own.join("LocalCache").join("Polymine"));
     }
 
