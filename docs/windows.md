@@ -2,9 +2,10 @@
 
 ## Summary
 
-Testing the NSIS installer and building a release's Windows files by hand need a
-Windows machine. Both need the Rust toolchain and Node.js from
-[Prerequisites](../CONTRIBUTING.md#prerequisites) in CONTRIBUTING.md.
+Testing the NSIS installer, building a release's Windows files by hand, and
+building the Microsoft Store package need a Windows machine. All need the Rust
+toolchain and Node.js from [Prerequisites](../CONTRIBUTING.md#prerequisites) in
+CONTRIBUTING.md.
 
 ## Testing the installer
 
@@ -51,3 +52,36 @@ pwsh hack/release-windows.ps1 -Tag v0.0.3 -InstallerTest
 
 1. `-Tag` checks the tag against every version file first.
 2. `-InstallerTest` runs the installer test above on the new installer.
+
+## Microsoft Store package
+
+`hack/store-package.ps1` packs a release build into the unsigned MSIX that goes
+to Partner Center
+([decision 60](decisions.md#60-the-microsoft-store-edition-is-an-msix-package)).
+It needs the Windows SDK, and installs nothing:
+
+```powershell
+cargo build --release -p polymine-cli
+npx tauri build --no-bundle
+pwsh hack/store-package.ps1
+```
+
+1. `-IdentityName`, `-Publisher`, and `-PublisherDisplayName` must match Partner
+   Center's `Product identity` page. The defaults are placeholders.
+2. `-RaiseMajor` adds one to the version's first number, for when Partner Center
+   refuses a 0 there.
+3. The manifest is `src-tauri/msix/AppxManifest.xml`. The script fills in its
+   languages from `ui/src/lib/i18n`. `node hack/app-icon.mjs` draws the logos.
+
+The `Store package` workflow, `.github/workflows/store.yml`, builds the package
+on a GitHub runner for each pull request that changes it. The workflow tests the
+package in two ways, which both install it, so neither belongs on a machine
+someone plays on:
+
+1. `hack/store-install-test.ps1` starts an ordinary copy with a game in play,
+   installs the package beside it, updates it in place, and uninstalls it. It
+   checks the import, the folders, the lock, the pipe, and `polymine-cli`. It
+   refuses to run anywhere but a GitHub-hosted runner.
+2. `hack/store-certify.ps1` runs the Windows App Certification Kit, which Store
+   certification resembles. The `certification-report` artifact holds the full
+   report.

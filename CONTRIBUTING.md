@@ -311,8 +311,9 @@ explains the format and the code, and
 `ui/public/icon-small.svg` is its simpler form for 16 and 24 pixels, where the
 full mine blurs. The favicon and the About dialog use `icon.svg` as is. After
 changing either, run `node hack/app-icon.mjs` to regenerate the window,
-installer, and store icons in `src-tauri/icons` and the website's icons in
-`site/public/assets`, and commit them with the SVGs.
+installer, and store icons in `src-tauri/icons`, the Store package's logos in
+`src-tauri/msix/Assets`, and the website's icons in `site/public/assets`, and
+commit them with the SVGs.
 
 ## Docs
 
@@ -332,8 +333,8 @@ Update a doc in the same change as the code it describes.
 5. `docs/architecture/overview.html` maps the components and the flows between
    them, and the website serves it at `/design/`. Update it when a component is
    added, removed, or wired differently.
-6. `docs/windows.md` holds the Windows installer test and the Windows release
-   steps.
+6. `docs/windows.md` holds the Windows installer test, the Windows release
+   steps, and the Microsoft Store package.
 7. `docs/releasing.md` describes how a release is made: release-please, the
    release workflow, and the repository settings they need.
 8. The website publishes the player docs `site/src/pages.ts` lists, so a change
