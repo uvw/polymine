@@ -242,19 +242,19 @@ These live in GitHub's settings, not in the repository.
 
 1. **Immutable releases:** Settings, General, Releases. Turn on "Enable release
    immutability", so nobody can swap a published release's files.
-1. **The `release` environment:** Settings, Environments. Limit its deployment
+2. **The `release` environment:** Settings, Environments. Limit its deployment
    branches and tags to `main` and `v*`, so a run from any other branch can't
    publish or read its secrets.
-2. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
+3. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
    fine-grained personal access token for this repository with Contents and Pull
    requests set to read and write. A pull request opened with the workflow's own
    token starts no workflows, so without it the release pull request's checks
    never run: a maintainer then has to approve them, or close and reopen the
    pull request. [Tokens](#tokens) covers it and the other release secrets.
-3. **Actions, General:** allow GitHub Actions to create and approve pull
+4. **Actions, General:** allow GitHub Actions to create and approve pull
    requests, which release-please needs when it falls back to the workflow's
    token.
-4. **Rulesets:** import `.github/rulesets/main.json` and
+5. **Rulesets:** import `.github/rulesets/main.json` and
    `.github/rulesets/tags.json` under Settings, Rules, Rulesets. The first
    requires a pull request, squash merges, the `CI (all green)` check, and no
    CodeQL errors for `main`; the second protects `v*` tags. GitHub offers
