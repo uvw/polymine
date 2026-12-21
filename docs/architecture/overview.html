@@ -2189,8 +2189,8 @@
           rules: [
             "Web job on Ubuntu: version check, Prettier, ESLint, svelte-check, coverage, and the build.",
             "Rust jobs on Windows and macOS: fmt, clippy with `-D warnings`, tests, and the CLI smoke test. They fail when the bindings drift.",
-            "Two more Ubuntu jobs: one fails when the notices drift, and cargo-deny checks licenses and advisories.",
-            "zizmor audits the workflows, gitleaks scans the history, and one all-green job is the check to require. A weekly Security workflow runs CodeQL, zizmor's online audits, and cargo-deny's advisories.",
+            "Two more Ubuntu jobs: one fails when the notices drift, and cargo-deny checks licenses, bans, and sources.",
+            "zizmor audits the workflows, gitleaks scans the history, and one all-green job is the check to require. The Security workflow runs CodeQL on pushes and pull requests, zizmor's online audits weekly, and cargo-deny's advisories daily.",
           ],
         },
         "b-release": {
