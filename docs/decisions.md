@@ -68,6 +68,7 @@ file current.
 | [57](#57-the-players-own-copy-updates-itself-from-signed-github-releases)        | The player's own copy updates itself from signed GitHub releases        |
 | [58](#58-a-command-that-panics-answers-with-an-error)                            | A command that panics answers with an error                             |
 | [59](#59-the-cli-picks-themes-from-the-shells-copy-of-the-catalog)               | The CLI picks themes from the shell's copy of the catalog               |
+| [60](#60-the-microsoft-store-edition-is-an-msix-package)                         | The Microsoft Store edition is an MSIX package                          |
 
 ## 1. Rust engine with a Tauri and Svelte shell
 
@@ -1155,11 +1156,9 @@ release adds the portable ZIP. No MSI ships.
 **Why:** Tauri's installer hooks run only in the NSIS installer, so an MSI
 installs Polymine without putting `polymine-cli` on `PATH` and without offering
 to remove the player's data on uninstall. NSIS installs per user with no admin
-prompt, and winget takes its `.exe`. The Microsoft Store doesn't: its
-[policies](https://learn.microsoft.com/windows/apps/publish/store-policies)
-allow EXE and MSI downloads for non-gaming products only (10.2.9) and make games
-use the Store's own package types (10.2.5). For Polymine that means MSIX, which
-is still to evaluate ([#15](https://github.com/uvw/polymine/issues/15)).
+prompt, and winget takes its `.exe`. The Microsoft Store takes neither, so its
+edition is a package of its own
+([decision 60](#60-the-microsoft-store-edition-is-an-msix-package)).
 
 **Alternatives:** shipping the MSI beside the NSIS installer as an equal choice,
 which hands some players an install without the CLI on `PATH`.
@@ -1224,10 +1223,26 @@ folder already existed. With no folder yet, Windows gave the package a private
 one that the installed program never saw. The two then drifted apart, and a file
 deleted in the package came back as the installed program's older copy.
 `LocalState` is never redirected, and Explorer opens it at the same path, so the
-themes folder works as it does elsewhere. The copy happens once, with no
-question asked, since nothing is lost either way. The files are gathered in a
-folder beside the new one and renamed into place together, so an import cut
-short starts over instead of looking complete.
+themes folder works as it does elsewhere. The copy asks no question, since
+nothing is lost either way. Each file arrives whole and never replaces one the
+Store copy already has. `imported.json` lists what couldn't be copied, and later
+starts try only that, so a full disk or a locked file costs the player no games.
+By then the player may have used the Store copy:
+
+1. The history there gains the games it lacks.
+2. A game in play comes along as the save "Imported game" when another one is
+   already in play. Like any loaded save, it then counts as assisted.
+3. A save whose name is taken gets a number after its name.
+4. Settings and theme files that are already there stay, and the installed
+   copy's are left behind. The first start writes default settings, so settings
+   that couldn't be copied then don't come along later.
+5. Nothing that was already copied comes back, such as a save the player
+   deleted.
+
+A packaged program can pass its package on to the programs it starts, so an
+installed copy opened from one would take that package's folders. A copy counts
+as packaged only with an `AppxManifest.xml` beside its executable, which every
+package has.
 
 **Alternatives:** a portable copy that refuses to start while the installed one
 runs; leaving the identity shared and saying so in the docs; keeping the two
@@ -1329,3 +1344,41 @@ CLI reported success.
 misses folders made since its last read; accepting any id, which hides typos;
 and a separate `theme reload` command, which `theme use` with the current id
 already covers.
+
+## 60. The Microsoft Store edition is an MSIX package
+
+**Date:** 2026-12-21
+
+**Decision:** `hack/store-package.ps1` packs the same `Polymine.exe` and
+`polymine-cli.exe` a release ships into an unsigned MSIX for x64, which the
+Store signs. In Partner Center the product is an "MSIX or PWA game". The package
+declares `runFullTrust` and no other capability, and lists every language the
+app has. An app execution alias puts `polymine-cli` on `PATH`. The app finds out
+at runtime that it runs from a package, and then keeps to its own folders, lock,
+and pipe ([decision 56](#56-each-data-folder-is-an-instance-of-its-own)) and
+leaves updates to the Store.
+
+1. **Windows 11 only.** Every Windows 11 has the WebView2 runtime, which a
+   package can't install. A way to make sure Windows 10 has it, and a test
+   there, would lift this.
+2. **The app's own version.** Microsoft's
+   [package rules](https://learn.microsoft.com/windows/apps/publish/publish-your-app/msix/app-package-requirements)
+   say the first number can't be 0, but the Store lists packages whose first
+   number is 0. If Partner Center refuses one, `-RaiseMajor` adds one to the
+   first number. Once a raised version is out, every later package needs the
+   switch, since the Store only offers players a higher version. Version 1.0.0
+   ends the question if no raised version was published.
+
+**Why:** the Store's
+[policies](https://learn.microsoft.com/windows/apps/publish/store-policies) make
+games use its own package types (10.2.5), take EXE and MSI downloads for
+non-gaming products only (10.2.9), and require a game to be listed as one
+(10.1). A Store install shows no SmartScreen warning and costs nothing. One
+executable for every edition means the Store gets the build the tests ran on.
+
+**Alternatives:** the Microsoft Game Development Kit's MSIXVC package, which
+Microsoft recommends for Win32 games. Its public license doesn't cover
+publishing to the Store without another agreement, players would also get
+Microsoft's Gaming Services, and its one application per package leaves
+`polymine-cli` in doubt. The Store lists full-trust MSIX games without it. Also
+a separate build of the app for the Store, which doubles what has to be tested.

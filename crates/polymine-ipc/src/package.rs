@@ -11,6 +11,9 @@ use std::sync::OnceLock;
 
 use crate::instance::DIR_NAME;
 
+/// Every package has this file beside its programs.
+const MANIFEST: &str = "AppxManifest.xml";
+
 /// The package this process runs from.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Package {
@@ -37,10 +40,20 @@ pub fn current() -> Option<&'static Package> {
     static CURRENT: OnceLock<Option<Package>> = OnceLock::new();
     CURRENT
         .get_or_init(|| {
+            // A packaged program, such as a terminal, can pass its own package on
+            // to the programs it starts, an installed Polymine included.
+            if !is_packaged(&std::env::current_exe().ok()?) {
+                return None;
+            }
             let local = dirs::data_local_dir().unwrap_or_else(std::env::temp_dir);
             family().map(|family| Package::new(&local, &family))
         })
         .as_ref()
+}
+
+/// Whether `exe` is one of a package's own files.
+fn is_packaged(exe: &Path) -> bool {
+    exe.parent().is_some_and(|dir| dir.join(MANIFEST).is_file())
 }
 
 #[cfg(windows)]
@@ -65,6 +78,15 @@ mod tests {
         let own = Path::new("local").join("Packages").join("Some.App_abc123");
         assert_eq!(package.data, own.join("LocalState").join("Polymine"));
         assert_eq!(package.cache, own.join("LocalCache").join("Polymine"));
+    }
+
+    #[test]
+    fn a_manifest_beside_the_executable_makes_it_packaged() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = dir.path().join("polymine-cli.exe");
+        assert!(!is_packaged(&exe));
+        std::fs::write(dir.path().join(MANIFEST), "").unwrap();
+        assert!(is_packaged(&exe));
     }
 
     #[test]

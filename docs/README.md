@@ -40,9 +40,9 @@ once, under the reader it's written for.
 
 ## Maintainers
 
-| Document                  | What it covers                                                  |
-| ------------------------- | --------------------------------------------------------------- |
-| [Releasing](releasing.md) | How release-please and the release workflow make a release      |
-| [Windows](windows.md)     | Testing the installer and building the release files on Windows |
-| [Handoffs](handoffs.md)   | Work one machine leaves for another                             |
-| [To do](todo.md)          | Open work and ideas                                             |
+| Document                  | What it covers                                                              |
+| ------------------------- | --------------------------------------------------------------------------- |
+| [Releasing](releasing.md) | How release-please and the release workflow make a release                  |
+| [Windows](windows.md)     | Testing the installer, and building the release files and the Store package |
+| [Handoffs](handoffs.md)   | Work one machine leaves for another                                         |
+| [To do](todo.md)          | Open work and ideas                                                         |

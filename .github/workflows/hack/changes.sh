@@ -31,9 +31,9 @@ engine_data='^site/src/generated/'
 # Read by no job this script gates, but for engine_data.
 docs='^(docs/|site/|\.github/|\.idea/|\.run/|[^/]+\.md$|LICENSE|deny\.toml$|\.gitignore$|\.editorconfig$|\.markdownlint|\.prettier|eslint\.config\.js$)'
 # Housekeeping scripts and notices data the Rust jobs don't run.
-not_rust='^(about\.toml$|hack/(notices|app-icon|check-versions|release-|windows-installer-test))'
+not_rust='^(about\.toml$|hack/(notices|app-icon|check-versions|release-|store-|windows-installer-test)|src-tauri/msix/)'
 # The notices name packages and crates, never the workspace's own code.
-not_notices='(\.rs$|^skills/|^hack/(app-icon|check-versions|cli-smoke|release-|windows-installer-test))'
+not_notices='(\.rs$|^skills/|^hack/(app-icon|check-versions|cli-smoke|release-|store-|windows-installer-test)|^src-tauri/msix/)'
 
 # What release-please's pull request changes.
 release='^(CHANGELOG\.md|Cargo\.(toml|lock)|package(-lock)?\.json|src-tauri/tauri\.conf\.json|docs/release-notes/.*|\.github/release-please-manifest\.json)$'
