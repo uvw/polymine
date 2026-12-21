@@ -133,6 +133,15 @@ impl Response {
     }
 }
 
+#[expect(
+    deprecated,
+    reason = "rustls deprecates ring for its lack of post-quantum key exchange; \
+              the alternative, aws-lc-rs, needs a C build and brings OpenSSL-licensed code"
+)]
+fn ring_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
+}
+
 /// Sends requests under a [`Policy`]. Cloning is cheap and clones share
 /// connections.
 #[derive(Clone, Debug)]
@@ -146,7 +155,7 @@ impl Client {
         let tls = TlsConfig::builder()
             .provider(TlsProvider::Rustls)
             .root_certs(RootCerts::PlatformVerifier)
-            .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
+            .unversioned_rustls_crypto_provider(Arc::new(ring_provider()))
             .build();
         // Redirects are followed by hand so each hop meets the policy, and
         // the proxy is off because ureq would otherwise read one from the

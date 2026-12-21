@@ -508,8 +508,7 @@ impl<'a> Entries<'a> {
     fn check(dir: &'a Path) -> Result<Self, ThemeError> {
         let id = dir
             .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|n| n.to_string_lossy().into_owned());
         let io_error = |name: &str| {
             let name = name.to_owned();
             move |source| ThemeError::Io { name, source }

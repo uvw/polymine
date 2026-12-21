@@ -486,12 +486,14 @@ plain `std::net` server. Tokio ships in the app already, but reqwest would add
 hyper, tower, and their helpers. On the same TLS stack, a minimal HTTPS GET
 built stripped for macOS measured 2.3 MB and 33 crates with ureq, against 3.2 MB
 and 114 crates with reqwest. reqwest's default TLS also uses aws-lc-rs, whose C
-build and OpenSSL-licensed code ring avoids. The platform verifier checks
-certificates against the system's trust store on Windows and macOS, including
-roots an administrator adds, so no bundled root list goes stale. It also keeps
-webpki-roots and its CDLA license out. ISC grants the same rights as MIT;
-rustls-webpki, untrusted, and ring use it. `polymine-cli` depends on the crate
-for `sync`, so `npm run notices` lists these crates.
+build and OpenSSL-licensed code ring avoids. rustls deprecates its ring provider
+because ring has no post-quantum key exchange, a trade accepted here. The
+platform verifier checks certificates against the system's trust store on
+Windows and macOS, including roots an administrator adds, so no bundled root
+list goes stale. It also keeps webpki-roots and its CDLA license out. ISC grants
+the same rights as MIT; rustls-webpki, untrusted, and ring use it.
+`polymine-cli` depends on the crate for `sync`, so `npm run notices` lists these
+crates.
 
 [d57]: #57-the-players-own-copy-updates-itself-from-signed-github-releases
 
