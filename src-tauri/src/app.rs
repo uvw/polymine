@@ -301,10 +301,7 @@ impl App {
 
     /// The named saves, newest first.
     pub fn list_saves(&self) -> Vec<crate::saves::SaveInfo> {
-        self.saves_dir
-            .as_deref()
-            .map(crate::saves::list)
-            .unwrap_or_default()
+        self.saves_dir.as_deref().map_or_default(crate::saves::list)
     }
 
     /// Keeps the game in play as `name`, replacing a save of that name.
