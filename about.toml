@@ -23,6 +23,3 @@ ignore-build-dependencies = true
 ignore-dev-dependencies = true
 # Our own crates are not third-party.
 private = { ignore = true }
-# License texts come only from the crate sources, so every machine renders the
-# same file.
-no-clearly-defined = true

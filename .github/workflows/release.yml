@@ -25,7 +25,7 @@ concurrency:
 jobs:
   eligibility:
     name: Release eligibility
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -39,7 +39,7 @@ jobs:
           ref: ${{ inputs.tag }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -76,6 +76,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # macOS stays on 15: macos-26 builds with an SDK that restyles window
+          # chrome, which a Mac has to check first (docs/handoffs.md).
           - name: macOS Apple silicon
             os: macos-15
             target: aarch64-apple-darwin
@@ -88,7 +90,7 @@ jobs:
             arch: x64
             bundles: app,dmg
           - name: Windows x64
-            os: windows-2025
+            os: windows-2025-vs2026
             target: x86_64-pc-windows-msvc
             arch: x64
             bundles: nsis
@@ -106,7 +108,7 @@ jobs:
           rustup target add ${{ matrix.target }}
       # No Rust or npm cache: releases build from scratch, so nothing a pull
       # request wrote to a cache reaches a published build.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -183,7 +185,7 @@ jobs:
     name: Sign updates
     needs: [eligibility, build]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -192,7 +194,7 @@ jobs:
         with:
           ref: ${{ needs.eligibility.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -241,7 +243,7 @@ jobs:
   attest:
     name: Attest provenance
     needs: [build, sign]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -276,7 +278,7 @@ jobs:
     name: Publish
     needs: [eligibility, attest]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write
@@ -371,7 +373,7 @@ jobs:
     name: Homebrew tap
     needs: [eligibility, publish]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -394,7 +396,7 @@ jobs:
     name: winget
     needs: [eligibility, publish]
     environment: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read

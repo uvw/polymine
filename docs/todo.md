@@ -8,8 +8,12 @@ when it's done. When an item settles a question, record the choice in
 
 1. **Tune Frost, Pride, and Spectrum** by play. Frost and Pride already got a
    measured pass; what's left is taste.
-2. **TypeScript 7.** Dependabot ignores TypeScript majors until `svelte-check`
-   supports TypeScript 7; lift the ignore in `.github/dependabot.yml` then.
+2. **TypeScript 7.** TypeScript stays at 6, in `package.json` for
+   `typescript-eslint` and in `site/package.json` for `@astrojs/check`. Neither
+   supports 7 yet. When one does, update that package and lift its ignore in
+   `.github/dependabot.yml`.
+3. **The `css-what` override** in `site/package.json` forces the patched 8.1.0,
+   because svgo still asks for 7. Drop it when svgo accepts 8.
 
 ## Look and feel
 

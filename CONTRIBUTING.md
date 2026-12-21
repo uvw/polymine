@@ -12,14 +12,14 @@ You need:
 
 1. [rustup](https://rustup.rs). Run `rustup install` in the repository to get
    the Rust version `rust-toolchain.toml` pins.
-2. Node.js 24. With nvm, `nvm use` reads the version from `.nvmrc`.
+2. Node.js 26. With nvm, `nvm use` reads the version from `.nvmrc`.
 3. The [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your
    platform: Microsoft C++ Build Tools and WebView2 on Windows, Xcode command
    line tools on macOS.
 4. [`cargo-deny`](https://github.com/EmbarkStudios/cargo-deny) for the license
    and advisory check: `cargo install --locked cargo-deny`, or the prebuilt
    binary from its releases page.
-5. [`cargo-about`](https://github.com/EmbarkStudios/cargo-about) 0.8.4 for the
+5. [`cargo-about`](https://github.com/EmbarkStudios/cargo-about) 0.9.3 for the
    third-party notices: the prebuilt binary from its releases page. CI pins the
    same version, so a different one can render a different file.
 

@@ -189,6 +189,24 @@ message. If you find a bug, fix it in the same change or leave a new item.
         as Services, follow it.
    - **Added:** 2026-11-28, Windows.
 
+9. **Building with the macOS 26 SDK.**
+   - **What:** `ci.yml` and `release.yml` stay on the `macos-15` runner. The
+     `macos-26` image builds with Xcode 26, and an app linked against its SDK
+     gets the new system look for window chrome. Polymine relies on the current
+     metrics: `src-tauri/src/traffic_lights.rs` adds an empty compact
+     `NSToolbar` so the title bar is 40 pt tall, matching `--toolbar-height` in
+     `ui/src/app.css`, and AppKit centers the traffic lights in it.
+   - **Verify:**
+     1. On macOS 26 with Xcode 26, make a release build and run it as a named
+        instance.
+     2. The traffic lights sit centered on the toolbar, clear of its first
+        button, and stay there through a live resize, full screen, and back.
+     3. The window's corners, the vibrancy, Frost's blur, and the native menus
+        look right in light and dark mode.
+     4. If they do, change `macos-15` to `macos-26` in both workflows, and drop
+        the comments beside the pins. If not, fix the chrome first.
+   - **Added:** 2026-12-21, Windows.
+
 ## Linux only
 
 None yet.
