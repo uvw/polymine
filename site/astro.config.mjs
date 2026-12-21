@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import { satteri } from "@astrojs/markdown-satteri";
 import { docsForSite } from "./src/markdown/docs-for-site.ts";
@@ -27,6 +28,9 @@ export default defineConfig({
     tsconfig: "tsconfig.json",
   },
   integrations: [
+    // Starlight would add its own, which lists only Astro pages, and the design diagram is an
+    // endpoint.
+    sitemap({ customPages: [`${SITE}${BASE}design/`] }),
     starlight({
       title: "Polymine",
       description:

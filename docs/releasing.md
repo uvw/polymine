@@ -218,17 +218,9 @@ installer, `Polymine_X.Y.Z_x64-setup.exe`, a `nullsoft` installer to winget.
 3. A failed winget job doesn't touch the release, which is already out. Rerun
    the job, or submit the version by hand as below.
 
-The first version goes in by hand, on any machine with komac:
-
-```sh
-GITHUB_TOKEN=<the winget token> komac new uvw.Polymine --version X.Y.Z \
-  --urls https://github.com/uvw/polymine/releases/download/vX.Y.Z/Polymine_X.Y.Z_x64-setup.exe
-```
-
-komac asks for the rest: publisher `uvw`, package name `Polymine`, license
-`MIT OR Apache-2.0`, and installer type `nullsoft`, installed per user. The
-winget-pkgs maintainers review the first pull request of a new package by hand.
-Once it merges, the release job handles every version after it.
+The first version goes in by hand: three manifests, checked with
+`winget validate`, in a pull request from the uvw/winget-pkgs fork. Once it
+merges, the release job handles every version after it.
 
 ## Repository settings
 
