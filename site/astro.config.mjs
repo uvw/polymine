@@ -8,7 +8,7 @@ import { BASE, REPO, SITE } from "./src/pages.ts";
 
 const card = `${SITE}${BASE}assets/social-preview.png`;
 const cardAlt =
-  "The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons.";
+  "The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a minesweeper board of hexagons.";
 
 export default defineConfig({
   site: SITE,
