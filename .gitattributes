@@ -38,3 +38,7 @@
 *.zip binary
 *.gz binary
 *.dmg binary
+
+# Google's and Bing's proofs of ownership. They have to stay as downloaded.
+site/public/google*.html -text
+site/public/BingSiteAuth.xml -text
