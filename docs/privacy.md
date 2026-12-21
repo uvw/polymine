@@ -76,8 +76,9 @@ Microsoft Store.
 1. **Windows, from the setup program:** uninstalling keeps your files unless you
    tick "Delete the application data". Ticking it removes both folders above.
 2. **Windows, portable:** delete the folder you unzipped.
-3. **Windows, from the Microsoft Store:** delete the two `Polymine` folders
-   above. The files an installed copy left in `%APPDATA%\Polymine` are separate.
+3. **Windows, from the Microsoft Store:** uninstalling Polymine deletes both
+   folders above. The files an installed copy left in `%APPDATA%\Polymine` are
+   separate.
 4. **macOS:** moving the app to the Trash keeps your files. Delete the folders
    above, or run `brew uninstall --zap polymine` if you installed it with
    Homebrew.
