@@ -1,16 +1,17 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { featurePages } from "../../featurePages.ts";
-import { BASE } from "../../pages.ts";
+import { BASE, frontmatter } from "../../pages.ts";
 import "../../styles/features.css";
 ---
 
 <StarlightPage
-  frontmatter={{
+  frontmatter={frontmatter({
     title: "Features",
+    searchTitle: "Minesweeper features",
     description:
-      "Everything Polymine does: its tilings, four levels and custom boards, an assistant that hints or plays, built-in themes, statistics, accessibility, languages, and a command line.",
-  }}
+      "Everything the Polymine minesweeper does: its tilings, four levels and custom boards, an assistant that hints or plays, built-in themes, statistics, accessibility, languages, and a command line.",
+  })}
 >
   <p>
     Polymine is minesweeper on hexagons, kites, florets, and other tilings, with an assistant that can

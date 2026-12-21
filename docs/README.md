@@ -11,6 +11,7 @@ once, under the reader it's written for.
 | [README](../README.md)                     | Downloads, features, keys, where your data lives, and the CLI   |
 | [Command line](CLI.md)                     | `polymine-cli` commands, replies, exit codes, and `sync`        |
 | [Changelog](../CHANGELOG.md)               | What changed in each release                                    |
+| [Privacy](privacy.md)                      | What Polymine stores, when it goes online, and how to delete it |
 | [Security](../SECURITY.md)                 | How to report a problem, and how to check a download            |
 
 ## Theme makers

@@ -1,7 +1,7 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { featurePages } from "../featurePages.ts";
-import { headingSlug } from "../pages.ts";
+import { frontmatter, headingSlug } from "../pages.ts";
 import "../styles/features.css";
 
 interface Props {
@@ -17,6 +17,6 @@ if (!page) throw new Error(`featurePages has no ${slug}`);
 const headings = sections.map((text) => ({ depth: 2, slug: headingSlug(text), text }));
 ---
 
-<StarlightPage frontmatter={{ title: page.title, description: page.description }} headings={headings}>
+<StarlightPage frontmatter={frontmatter(page)} headings={headings}>
   <slot />
 </StarlightPage>

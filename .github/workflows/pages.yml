@@ -18,6 +18,7 @@ on:
       - "docs/design.md"
       - "docs/architecture/overview.html"
       - "docs/media/**"
+      - "docs/privacy.md"
       - "docs/themes/creating-a-theme.md"
       - ".github/release-body.md"
       - ".github/workflows/pages.yml"

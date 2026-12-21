@@ -35,7 +35,31 @@ export function releaseFile(name: string): string {
   return `${REPO}/releases/download/v${version}/${name.replaceAll("VERSION", version)}`;
 }
 
-export interface DocPage {
+/** What a page tells search engines, where the page's own heading would say too little. */
+export interface SearchText {
+  /** Replaces the page's title in the browser tab and in search results. The heading stays. */
+  searchTitle?: string;
+  /** Replaces the page's description for search engines. The cards keep the shorter one. */
+  searchDescription?: string;
+}
+
+/** Starlight's frontmatter for a page: its heading, and what search engines read. */
+export function frontmatter(page: SearchText & { title: string; description: string }) {
+  const { title, searchTitle } = page;
+  const tabTitle = searchTitle?.includes("Polymine") ? searchTitle : `${searchTitle} · Polymine`;
+  return {
+    title,
+    description: page.searchDescription ?? page.description,
+    head: searchTitle
+      ? [
+          { tag: "title" as const, content: tabTitle },
+          { tag: "meta" as const, attrs: { property: "og:title", content: searchTitle } },
+        ]
+      : [],
+  };
+}
+
+export interface DocPage extends SearchText {
   /** The page's path under the base, without slashes. */
   slug: string;
   /** Replaces the title taken from the file's first heading. */
@@ -47,6 +71,8 @@ export interface DocPage {
   versioned?: boolean;
   /** Drops the changelog entries above the released version's. */
   releasedOnly?: boolean;
+  /** Only the footer links to the page, not the home page's Docs. */
+  footerOnly?: boolean;
 }
 
 /**
@@ -57,6 +83,9 @@ export const docPages: Record<string, DocPage> = {
   ".github/release-body.md": {
     slug: "download",
     title: "Download and install",
+    searchTitle: "Download Polymine minesweeper",
+    searchDescription:
+      "Download Polymine, free minesweeper on hexagons, kites, and other tilings, and open the unsigned build on first launch.",
     description:
       "Download and install Polymine, from the release files or with Homebrew, and open the unsigned build on first launch.",
     intro: `Get the files from the [latest release](${LATEST_RELEASE}). Polymine ${version} is the current version.`,
@@ -65,11 +94,15 @@ export const docPages: Record<string, DocPage> = {
   "docs/CLI.md": {
     slug: "cli",
     title: "Command line",
+    searchTitle: "polymine-cli, the minesweeper command line",
+    searchDescription:
+      "polymine-cli plays minesweeper from a terminal or a coding agent and prints JSON: its commands, instances, gist sync, output contract, and exit codes.",
     description:
       "polymine-cli plays Polymine from a terminal or a coding agent and prints JSON: its commands, instances, gist sync, output contract, and exit codes.",
   },
   "docs/themes/creating-a-theme.md": {
     slug: "creating-a-theme",
+    searchTitle: "Creating a minesweeper theme",
     description:
       "Make a Polymine theme: a folder with a theme.css of CSS variables. A minimal theme, a built-in one to copy, and every variable.",
   },
@@ -77,7 +110,15 @@ export const docPages: Record<string, DocPage> = {
     slug: "whats-new",
     title: "What's new",
     description: "What changed in each Polymine release.",
+    searchDescription:
+      "What changed in each release of Polymine, free minesweeper on hexagons, kites, and other tilings.",
     releasedOnly: true,
+  },
+  "docs/privacy.md": {
+    slug: "privacy",
+    description:
+      "What Polymine, a minesweeper game, stores on your computer, when it goes online, and how to delete your data.",
+    footerOnly: true,
   },
 };
 
