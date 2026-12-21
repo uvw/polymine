@@ -159,6 +159,16 @@ the tag itself can't reach the environments. If release-please made the draft
 release without its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or
 expired, create the tag as an admin on the release commit first.
 
+When only `release.yml` needs a fix, merge it and run the workflow from `main`
+with the same tag: the tag and the draft stay as they are. The scripts it runs,
+such as those in `.github/workflows/hack`, come from the tag's commit, so a fix
+to one of those needs a new version.
+
+GitHub cancels a job that no runner picks up within 15 minutes, which stops the
+release. Rerunning the failed jobs picks up from there:
+`gh run rerun <run> --failed -R uvw/polymine`. Keep the macOS builds on
+`macos-15`, since `macos-26` runners can be scarce.
+
 ### Dry run
 
 A dry run builds and bundles a branch on all three targets, then signs the
