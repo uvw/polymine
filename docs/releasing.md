@@ -112,11 +112,13 @@ updates it weekly.
 token that can write.
 
 1. **Release eligibility:** the tag must be `vX.Y.Z`, on `main`, and match every
-   version file. Later jobs check out the commit it found, not the tag.
+   version file, and its release must not be published yet. Later jobs check out
+   the commit it found, not the tag.
 2. **CI:** the whole CI workflow, on that commit.
 3. **Build:** the macOS DMGs and app archives for Apple silicon and Intel, the
    Windows NSIS installer, and the portable Windows ZIP, built from scratch with
-   no caches.
+   no caches. Each build runs its `polymine-cli --version`, which must print the
+   tag's version.
 4. **Sign updates:** signs the [updater artifacts](#updates) with the release
    key and writes `latest.json`.
 5. **Attest provenance:** `checksums.txt` and a build provenance attestation for
@@ -136,7 +138,14 @@ token that can write.
    it names the new version only once its files are up. A push to `main` that
    changes the site or a doc it publishes also runs the Pages workflow.
 
-Running the Release workflow by hand with an existing tag (re)publishes it.
+A published release is immutable: GitHub refuses any change to its files or its
+tag, though its notes stay editable. The workflow refuses a tag whose release is
+already published, so a bad file, `latest.json` included, needs a new version.
+
+When a run stops before Publish, rerun its failed jobs, or run the Release
+workflow by hand with the tag. If release-please made the draft release without
+its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or expired, create
+the tag as an admin on the release commit first.
 
 Publish only what the workflow builds. A build made on a developer's machine
 records that machine's home folder in the binaries, and nothing attests it.
@@ -231,6 +240,8 @@ Once it merges, the release job handles every version after it.
 
 These live in GitHub's settings, not in the repository.
 
+1. **Immutable releases:** Settings, General, Releases. Turn on "Enable release
+   immutability", so nobody can swap a published release's files.
 1. **The `release` environment:** Settings, Environments. Limit its deployment
    branches and tags to `main` and `v*`, so a run from any other branch can't
    publish or read its secrets.
