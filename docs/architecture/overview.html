@@ -2208,6 +2208,7 @@
           rules: [
             "No release from a commit that hasn't passed CI.",
             "The tag must be on main and match every version file release-please bumps.",
+            "A maintainer approves each release before the update key signs it.",
             "Build jobs hold no token that can write; publishing comes last, after the attestations (docs/releasing.md).",
             "After Publish it updates the Homebrew cask and runs the Pages workflow, so the site names the new version.",
           ],

@@ -122,8 +122,8 @@ token that can write.
    Windows NSIS installer, and the portable Windows ZIP, built from scratch with
    no caches. Each build runs its `polymine-cli --version`, which must print the
    tag's version.
-4. **Sign updates:** signs the [updater artifacts](#updates) with the release
-   key and writes `latest.json`.
+4. **Sign updates:** waits for a maintainer's approval, then signs the
+   [updater artifacts](#updates) with the release key and writes `latest.json`.
 5. **Attest provenance:** `checksums.txt` and a build provenance attestation for
    every file, the signatures and `latest.json` included.
 6. **Publish:** uploads the files and `checksums.txt` to the draft, puts the
@@ -140,6 +140,11 @@ token that can write.
    names, and its newest changelog entry from the latest published release, so
    it names the new version only once its files are up. A push to `main` that
    changes the site or a doc it publishes also runs the Pages workflow.
+
+Each release waits once for approval, at Sign updates. GitHub notifies the
+reviewer once the builds finish; open the run, choose Review deployments, and
+approve `update-signing`. Until then the release stays a draft. Rejecting it, or
+leaving it for 30 days, fails the run and publishes nothing.
 
 A published release is immutable: GitHub refuses any change to its files or its
 tag, though its notes stay editable. The workflow refuses a tag whose release is
@@ -174,9 +179,9 @@ Installed copies update themselves from the latest release
 The build jobs hold no signing key. Tauri writes the updater artifacts only when
 it can sign them, so each build signs with a key made for the run and deletes
 it. The Sign updates job then signs each artifact again with
-`TAURI_SIGNING_PRIVATE_KEY`, a secret of the `release` environment, and
-`.github/workflows/hack/updater-manifest.sh` writes `latest.json`. The script
-refuses a signature from any key other than the one in
+`TAURI_SIGNING_PRIVATE_KEY`, the one secret of the `update-signing` environment,
+and `.github/workflows/hack/updater-manifest.sh` writes `latest.json`. The
+script refuses a signature from any key other than the one in
 `src-tauri/tauri.conf.json`, or one that doesn't name the version, so a missing
 or wrong secret fails the release instead of the players' updates. Its `test`
 mode runs in CI.
@@ -264,8 +269,9 @@ These live in GitHub's settings, not in the repository.
 
 ## Tokens
 
-The release workflows read four tokens and a signing key, all secrets of the
-`release` environment, not of the repository:
+The release workflows read four tokens, secrets of the `release` environment,
+and a signing key, the one secret of `update-signing`. None belong to the
+repository:
 
 1. `RELEASE_PLEASE_TOKEN` opens and updates the release pull request, so its
    checks start without a maintainer's approval.
