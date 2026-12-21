@@ -44,8 +44,9 @@ merging, if it needs it.
 ## Release notes
 
 Copilot CLI writes notes for players above the changelog list: a TL;DR, what the
-release is about, and what changed in the game. It runs on every push to `main`
-while a release pull request is open, so a release needs no step of its own.
+release is about, and what changed in the game. It runs whenever release-please
+opens or rewrites the release pull request, so a release needs no step of its
+own.
 
 1. The "Write the release notes" job in `release-please.yml` gathers the release
    pull request's changelog entry and the title and body of each pull request
@@ -61,8 +62,9 @@ while a release pull request is open, so a release needs no step of its own.
    `.github/release-body.md`.
 
 Read the notes in the release pull request before merging it. Edit them there,
-or delete the file to release with the list alone. Each push to `main` writes
-them again, so edit them just before you merge.
+or delete the file to release with the list alone. The next `feat` or `fix` on
+`main` writes them again, so edit them just before you merge. To write them
+again without one, run the Release Please workflow by hand.
 
 `.github/workflows/hack/release-notes.sh` does each step, and
 `release-notes.sh test` runs them on the fixtures in
@@ -91,10 +93,11 @@ the tag, or with one that fails its check, the release keeps release-please's
 list alone.
 
 Each run spends Copilot AI credits from the account that owns `COPILOT_TOKEN`,
-about 10 to 15 a run, with one run on each push to `main`. Copilot CLI makes no
-more model calls once a run has used 30 credits (`--max-ai-credits`), the least
-it accepts. The job log shows what a run used. `COPILOT_TOKEN` is a fine-grained
-token with the account permission "Copilot Requests" and no repository access.
+about 10 to 15 a run, with one run each time the release pull request changes.
+Copilot CLI makes no more model calls once a run has used 30 credits
+(`--max-ai-credits`), the least it accepts. The job log shows what a run used.
+`COPILOT_TOKEN` is a fine-grained token with the account permission "Copilot
+Requests" and no repository access.
 
 The model is `claude-sonnet-5.5` unless the repository variable
 `RELEASE_NOTES_MODEL` names another, so changing it needs no code change:

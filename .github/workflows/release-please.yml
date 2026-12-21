@@ -28,6 +28,10 @@ jobs:
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
+      # Whether this run opened or rewrote the release pull request. A push of
+      # docs, ci, or chore commits alone leaves it as it was, formatted and with
+      # its notes. A run by hand formats and writes them again anyway.
+      changed: ${{ steps.release.outputs.prs_created == 'true' || github.event_name == 'workflow_dispatch' }}
     steps:
       - id: release
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
@@ -45,7 +49,7 @@ jobs:
   format-changelog:
     name: Format the changelog
     needs: release-please
-    if: needs.release-please.outputs.created != 'true'
+    if: needs.release-please.outputs.created != 'true' && needs.release-please.outputs.changed == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -88,7 +92,7 @@ jobs:
   release-notes:
     name: Write the release notes
     needs: release-please
-    if: needs.release-please.outputs.created != 'true'
+    if: needs.release-please.outputs.created != 'true' && needs.release-please.outputs.changed == 'true'
     # COPILOT_TOKEN is a secret of the release environment.
     environment: release
     continue-on-error: true
