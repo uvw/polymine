@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.5.0](https://github.com/uvw/polymine/compare/v0.4.0...v0.5.0) (2026-12-21)
+
+### Features
+
+- **windows:** import an installed copy's data into the store edition
+  ([#117](https://github.com/uvw/polymine/issues/117))
+  ([a4fc34f](https://github.com/uvw/polymine/commit/a4fc34f6bd3527bb7c63d4dce5347ad5089a8473))
+- **windows:** keep a microsoft store copy apart from an installed one
+  ([#113](https://github.com/uvw/polymine/issues/113))
+  ([064f882](https://github.com/uvw/polymine/commit/064f8823b911d8db61ac52ddb0913389ecd8e6f3))
+
+### Bug fixes
+
+- **deps:** update every npm package, svelte 5.63 and astro 7.5 included
+  ([#101](https://github.com/uvw/polymine/issues/101))
+  ([40224e7](https://github.com/uvw/polymine/commit/40224e74a2165462ede6d8210208d920cbfbefaf))
+- **deps:** update every rust crate, tauri to 2.13, and rust to 1.100.1
+  ([#99](https://github.com/uvw/polymine/issues/99))
+  ([8abc4b7](https://github.com/uvw/polymine/commit/8abc4b7798786662e2e3f306745b7caa2f86edda))
+- **deps:** update specta to rc.29 and tauri-specta to rc.30
+  ([#107](https://github.com/uvw/polymine/issues/107))
+  ([98c3c11](https://github.com/uvw/polymine/commit/98c3c11a54d81f27bfbbf273c776a2081fc5915b))
+- **windows:** finish an interrupted store import, and build the store package
+  ([#122](https://github.com/uvw/polymine/issues/122))
+  ([3aa297b](https://github.com/uvw/polymine/commit/3aa297b2a46385b718393bd568f610e83f69393b))
+
 ## [0.4.0](https://github.com/uvw/polymine/compare/v0.3.0...v0.4.0) (2026-11-29)
 
 ### Features
