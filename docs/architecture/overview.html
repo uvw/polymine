@@ -2192,7 +2192,7 @@
             "Rust jobs on Windows and macOS: fmt, clippy with `-D warnings`, tests, and the CLI smoke test. They fail when the bindings drift.",
             "The Rust and notices jobs skip themselves when no file they read changed; `hack/changes.sh` under .github/workflows lists the paths that can't matter.",
             "Two more Ubuntu jobs: one fails when the notices drift, and cargo-deny checks licenses, bans, and sources.",
-            "zizmor audits the workflows, gitleaks scans the history, and one all-green job is the check to require. The Security workflow runs CodeQL on pushes and pull requests, Rust only when a Rust file changed, zizmor's online audits weekly, and cargo-deny's advisories daily.",
+            "zizmor audits the workflows, gitleaks scans the history, and one all-green job is the check to require. The Security workflow runs CodeQL on pushes and pull requests, on a push to main reading Rust only when a Rust file changed, zizmor's online audits weekly, and cargo-deny's advisories daily.",
           ],
         },
         "b-release": {
