@@ -122,7 +122,7 @@ fn copy(installed: &Path, own: &Path, file: &Path) -> io::Result<bool> {
         contents => contents?,
     };
     let target = own.join(file);
-    if target.exists() {
+    if target.try_exists()? {
         return if file == Path::new(HISTORY_FILE) {
             add_games(&target, &contents)
         } else {
@@ -407,6 +407,39 @@ mod tests {
         let before = tree(&folders.installed());
         assert!(run(&folders.installed(), &folders.own()).is_err());
         assert_eq!(tree(&folders.installed()), before);
+    }
+
+    #[test]
+    fn a_retry_keeps_the_game_played_here_since() {
+        let folders = Folders::new();
+        let load = |dir: &Path| App::load(Some(dir), Some(dir));
+        let play = |app: &App, tiling| {
+            let request = NewGameRequest {
+                tiling,
+                level: Level::Amateur,
+                custom: None,
+            };
+            app.new_game(request).unwrap();
+            app.assist(true).unwrap();
+            app.save_as("kept").unwrap();
+            app.save_game().unwrap();
+        };
+        // A folder can't be read as a file, so the game and the saves wait.
+        folders.write("game.json/in the way", "");
+        folders.write("saves", "in the way");
+        assert_eq!(folders.import().1.len(), 2);
+        fs::remove_dir_all(folders.installed().join("game.json")).unwrap();
+        fs::remove_file(folders.installed().join("saves")).unwrap();
+        play(&load(&folders.installed()), TilingId::Square);
+
+        play(&load(&folders.own()), TilingId::Kite);
+        let before = folders.own_tree();
+        assert_eq!(folders.import(), (0, Vec::new()));
+
+        assert_eq!(folders.own_tree(), before);
+        let own = load(&folders.own());
+        assert_eq!(own.snapshot().config.tiling, TilingId::Kite);
+        assert_eq!(own.list_saves()[0].tiling, TilingId::Kite);
     }
 
     #[cfg(windows)]
