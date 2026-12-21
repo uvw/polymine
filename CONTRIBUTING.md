@@ -85,21 +85,21 @@ CI runs it with `--check` and fails when the committed files are out of date.
 
 ## Project layout
 
-| Path                   | Contents                                                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `crates/polymine-core` | Game engine: tilings, board, rules, solver, and statistics. No I/O, no UI.                                              |
-| `src-tauri`            | Desktop shell: session, clock, settings, history, named saves, player themes, the CLI server, and Tauri commands        |
-| `ui`                   | Svelte UI. The board is drawn with PixiJS in `ui/src/lib/board`.                                                        |
-| `crates/polymine-ipc`  | What the app and the CLI share: instances, protocol, move checks, board views, theme folders, and history reads         |
-| `crates/polymine-net`  | Network layer: HTTPS policy, response cache, GitHub downloads, and JSON APIs                                            |
-| `crates/polymine-cli`  | `polymine-cli`, the command line for people and coding agents                                                           |
-| `skills/polymine-cli`  | The agent guide `polymine-cli skill` prints                                                                             |
-| `ui/src/lib/bindings`  | TypeScript types generated from the Rust types by `cargo test`                                                          |
-| `ui/src/themes`        | The built-in themes, one folder each                                                                                    |
-| `docs`                 | The documents the [docs index](docs/README.md) lists                                                                    |
-| `site`                 | The website: an Astro Starlight project that publishes the player docs, with `site/src/pages.ts` listing them           |
-| `hack`                 | Housekeeping scripts: notices, versions, the CLI smoke test, the app icon, release tokens, and Windows builds and tests |
-| `.github`              | CI, release, and security workflows, their helpers in `workflows/hack`, release settings, rulesets, and Dependabot      |
+| Path                   | Contents                                                                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `crates/polymine-core` | Game engine: tilings, board, rules, solver, and statistics. No I/O, no UI.                                                                                 |
+| `src-tauri`            | Desktop shell: session, clock, settings, history, named saves, player themes, the CLI server, and Tauri commands                                           |
+| `ui`                   | Svelte UI. The board is drawn with PixiJS in `ui/src/lib/board`.                                                                                           |
+| `crates/polymine-ipc`  | What the app and the CLI share: instances, protocol, move checks, board views, theme folders, and history reads                                            |
+| `crates/polymine-net`  | Network layer: HTTPS policy, response cache, GitHub downloads, and JSON APIs                                                                               |
+| `crates/polymine-cli`  | `polymine-cli`, the command line for people and coding agents                                                                                              |
+| `skills/polymine-cli`  | The agent guide `polymine-cli skill` prints                                                                                                                |
+| `ui/src/lib/bindings`  | TypeScript types generated from the Rust types by `cargo test`                                                                                             |
+| `ui/src/themes`        | The built-in themes, one folder each                                                                                                                       |
+| `docs`                 | The documents the [docs index](docs/README.md) lists                                                                                                       |
+| `site`                 | The website: an Astro Starlight project that publishes the player docs, with `site/src/pages.ts` listing them                                              |
+| `hack`                 | Housekeeping scripts: notices, versions, the CLI smoke test, the app icon, release tokens, the release SBOM and install test, and Windows builds and tests |
+| `.github`              | CI, release, and security workflows, their helpers in `workflows/hack`, release settings, rulesets, and Dependabot                                         |
 
 ## Checks
 

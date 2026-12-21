@@ -31,7 +31,7 @@ engine_data='^site/src/generated/'
 # Read by no job this script gates, but for engine_data.
 docs='^(docs/|site/|\.github/|\.idea/|\.run/|[^/]+\.md$|LICENSE|deny\.toml$|\.gitignore$|\.editorconfig$|\.markdownlint|\.prettier|eslint\.config\.js$)'
 # Housekeeping scripts and notices data the Rust jobs don't run.
-not_rust='^(about\.toml$|hack/(notices|app-icon|check-versions|release-|store-|windows-installer-test)|src-tauri/msix/)'
+not_rust='^(about\.toml$|hack/(notices|ui-packages|sbom|app-icon|check-versions|release-|store-|windows-installer-test)|src-tauri/msix/)'
 # The notices name packages and crates, never the workspace's own code.
 not_notices='(\.rs$|^skills/|^hack/(app-icon|check-versions|cli-smoke|release-|store-|windows-installer-test)|^src-tauri/msix/)'
 
@@ -109,6 +109,8 @@ selftest() {
     "a crate update|pull_request|Cargo.lock|$pr_some"
     "an npm update|pull_request|package-lock.json|$pr_some"
     "the notices script|pull_request|hack/notices.mjs|false true rust"
+    "the SBOM script|pull_request|hack/sbom.mjs hack/ui-packages.mjs|false true rust"
+    "the release install test|pull_request|hack/release-install-test.mjs|false false rust"
     "the licenses the notices accept|pull_request|about.toml|false true rust"
     "the smoke test|pull_request|hack/cli-smoke.mjs|true false rust"
     "a file nobody listed|pull_request|something/new.txt|$pr_some"
