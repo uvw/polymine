@@ -389,8 +389,11 @@ app identifier `dev.uvw.polymine` as their folder name
    files, logs, and webview data in `LocalCache\Polymine` beside it. Windows
    never redirects these folders and removes them with the app. The copy adds
    the tag `store` to its pipe name and registry entry and has a one-per-user
-   lock of its own, so it runs beside an installed copy.
-   `crates/polymine-ipc/src/package.rs` finds the package
+   lock of its own, so it runs beside an installed copy. On its first start it
+   copies the settings, history, game in play, named saves, and player themes of
+   an installed copy, in `src-tauri/src/import.rs`. The originals stay as they
+   are, and later starts copy nothing. `crates/polymine-ipc/src/package.rs`
+   finds the package
    ([decision 56](decisions.md#56-each-data-folder-is-an-instance-of-its-own)).
 8. On Windows, the NSIS uninstaller also removes `%APPDATA%\Polymine` when the
    player ticks "Delete the application data", through
