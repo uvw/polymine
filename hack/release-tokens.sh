@@ -95,7 +95,7 @@ today=$(date +%Y-%m-%d)
 gh auth status >/dev/null 2>&1 || die "gh is not signed in: run gh auth login"
 existing=$(gh secret list -R "$repo" --env "$env" --json name -q '.[].name') ||
   die "cannot list the secrets of the $env environment on $repo; create it first (docs/releasing.md)"
-# The key counts as set only in its own environment, not when release has a copy.
+# The key counts as set only in its own environment.
 existing=$(grep -vx TAURI_SIGNING_PRIVATE_KEY <<<"$existing" || true)
 signing=$(gh secret list -R "$repo" --env "$signing_env" --json name -q '.[].name') ||
   die "cannot list the secrets of the $signing_env environment on $repo; create it first (docs/releasing.md)"
