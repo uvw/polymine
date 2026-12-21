@@ -247,8 +247,8 @@ These live in GitHub's settings, not in the repository.
    Rulesets. GitHub offers rulesets on private repositories only with a paid
    plan.
    - `main.json` requires a pull request, squash merges, no CodeQL errors, and
-     the `CI (all green)` check for `main`. The check counts only when GitHub
-     Actions (app 15368) reports it.
+     the `CI (all green)` and `Pull request title` checks for `main`. The checks
+     count only when GitHub Actions (app 15368) reports them.
    - `tags.json` lets only an admin create, move, or delete a `v*` tag.
      release-please's token acts as one, but the workflow's own token doesn't.
    - `gh-pages.json` refuses to delete or force-push the website's branch.
