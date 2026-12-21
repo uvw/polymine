@@ -7,7 +7,6 @@
 /// Sets the window's big icon to `rgba`, a `size` by `size` image. A failure
 /// is logged and leaves the icon as it was. Other platforms have no such icon.
 #[tauri::command]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri hands commands the window and buffers by value"
@@ -42,7 +41,6 @@ const DOCK_ICON_MAX: u32 = 1024;
 /// A failure is logged and leaves the icon as it was. Other platforms have no
 /// Dock.
 #[tauri::command]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri hands commands the app and buffers by value"

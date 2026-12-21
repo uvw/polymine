@@ -11,6 +11,9 @@ Cargo.lock
 site/.astro
 site/src/generated
 
+# Google Search Console's proof of ownership. It has to stay as Google wrote it.
+site/public/google*.html
+
 # Vendored license text, copied verbatim into the third-party notices
 hack/notices
 

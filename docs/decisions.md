@@ -1155,9 +1155,11 @@ release adds the portable ZIP. No MSI ships.
 **Why:** Tauri's installer hooks run only in the NSIS installer, so an MSI
 installs Polymine without putting `polymine-cli` on `PATH` and without offering
 to remove the player's data on uninstall. NSIS installs per user with no admin
-prompt, and winget and the Microsoft Store both take its `.exe`. MSIX, the
-Store's own format, is still to evaluate
-([#15](https://github.com/uvw/polymine/issues/15)).
+prompt, and winget takes its `.exe`. The Microsoft Store doesn't: its
+[policies](https://learn.microsoft.com/windows/apps/publish/store-policies)
+allow EXE and MSI downloads for non-gaming products only (10.2.9) and make games
+use the Store's own package types (10.2.5). For Polymine that means MSIX, which
+is still to evaluate ([#15](https://github.com/uvw/polymine/issues/15)).
 
 **Alternatives:** shipping the MSI beside the NSIS installer as an equal choice,
 which hands some players an install without the CLI on `PATH`.

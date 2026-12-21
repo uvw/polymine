@@ -4,7 +4,6 @@
 /// webview, and moving or resizing the window takes focus from the webview
 /// while the window stays in front, so the UI asks before it pauses.
 #[tauri::command]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri hands commands the window by value"

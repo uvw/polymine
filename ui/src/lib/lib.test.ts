@@ -47,16 +47,16 @@ describe("api", () => {
     await api.getSettings();
     await api.getStats("cairo", "crazy", "ann");
     expect(invoke.mock.calls).toEqual([
-      ["get_environment"],
-      ["snapshot"],
-      ["new_game", { request: { tiling: "square", level: "beginner", custom: null } }],
-      ["primary", { cell: 3 }],
-      ["secondary", { cell: 4 }],
-      ["hint"],
-      ["assist", { allowGuess: true }],
-      ["set_paused", { paused: true }],
-      ["get_settings"],
-      ["get_stats", { tiling: "cairo", level: "crazy", player: "ann" }],
+      ["get_environment", undefined, undefined],
+      ["snapshot", undefined, undefined],
+      ["new_game", { request: { tiling: "square", level: "beginner", custom: null } }, undefined],
+      ["primary", { cell: 3 }, undefined],
+      ["secondary", { cell: 4 }, undefined],
+      ["hint", undefined, undefined],
+      ["assist", { allowGuess: true }, undefined],
+      ["set_paused", { paused: true }, undefined],
+      ["get_settings", undefined, undefined],
+      ["get_stats", { tiling: "cairo", level: "crazy", player: "ann" }, undefined],
     ]);
   });
 });

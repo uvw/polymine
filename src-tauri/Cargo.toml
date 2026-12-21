@@ -24,7 +24,7 @@ serde_json.workspace = true
 thiserror.workspace = true
 rand.workspace = true
 specta.workspace = true
-specta-typescript = "=0.0.13"
+specta-typescript = "=0.0.16"
 # Transparent webviews on macOS need private AppKit API, which rules out the
 # Mac App Store (not a target). The feature does nothing on other platforms.
 tauri = { version = "2", features = ["macos-private-api"] }
@@ -34,7 +34,7 @@ tauri-plugin-single-instance = "2"
 tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls", "system-proxy"] }
 log = "0.4"
 window-vibrancy = "0.8"
-tauri-specta = { version = "=2.0.0-rc.26", features = ["derive", "typescript"] }
+tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 # Tauri's own version: it hands us its window handles, so a newer major would be

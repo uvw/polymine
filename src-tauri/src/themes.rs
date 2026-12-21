@@ -172,7 +172,6 @@ fn base64(bytes: &[u8]) -> String {
 /// Lists the player's themes. Folders that break the rules come back in
 /// `skipped`, and the log says why once.
 #[tauri::command(async)]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri injects command arguments by value"
@@ -183,7 +182,6 @@ pub fn list_themes(themes: State<'_, Themes>) -> Result<ThemeList, AppError> {
 
 /// Every file of the player theme `id`.
 #[tauri::command(async)]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri injects command arguments by value"
@@ -198,7 +196,6 @@ pub fn read_theme(themes: State<'_, Themes>, id: String) -> Result<ThemeFiles, A
 /// Opens the themes folder in Finder, Explorer, or the desktop's file
 /// manager, creating it first.
 #[tauri::command]
-#[specta::specta]
 #[allow(
     clippy::needless_pass_by_value,
     reason = "Tauri injects command arguments by value"

@@ -44,8 +44,9 @@ merging, if it needs it.
 ## Release notes
 
 Copilot CLI writes notes for players above the changelog list: a TL;DR, what the
-release is about, and what changed in the game. It runs on every push to `main`
-while a release pull request is open, so a release needs no step of its own.
+release is about, and what changed in the game. It runs whenever release-please
+opens or rewrites the release pull request, so a release needs no step of its
+own.
 
 1. The "Write the release notes" job in `release-please.yml` gathers the release
    pull request's changelog entry and the title and body of each pull request
@@ -61,8 +62,9 @@ while a release pull request is open, so a release needs no step of its own.
    `.github/release-body.md`.
 
 Read the notes in the release pull request before merging it. Edit them there,
-or delete the file to release with the list alone. Each push to `main` writes
-them again, so edit them just before you merge.
+or delete the file to release with the list alone. The next `feat` or `fix` on
+`main` writes them again, so edit them just before you merge. To write them
+again without one, run the Release Please workflow by hand.
 
 `.github/workflows/hack/release-notes.sh` does each step, and
 `release-notes.sh test` runs them on the fixtures in
@@ -91,10 +93,11 @@ the tag, or with one that fails its check, the release keeps release-please's
 list alone.
 
 Each run spends Copilot AI credits from the account that owns `COPILOT_TOKEN`,
-about 10 to 15 a run, with one run on each push to `main`. Copilot CLI makes no
-more model calls once a run has used 30 credits (`--max-ai-credits`), the least
-it accepts. The job log shows what a run used. `COPILOT_TOKEN` is a fine-grained
-token with the account permission "Copilot Requests" and no repository access.
+about 10 to 15 a run, with one run each time the release pull request changes.
+Copilot CLI makes no more model calls once a run has used 30 credits
+(`--max-ai-credits`), the least it accepts. The job log shows what a run used.
+`COPILOT_TOKEN` is a fine-grained token with the account permission "Copilot
+Requests" and no repository access.
 
 The model is `claude-sonnet-5.5` unless the repository variable
 `RELEASE_NOTES_MODEL` names another, so changing it needs no code change:
@@ -112,11 +115,13 @@ updates it weekly.
 token that can write.
 
 1. **Release eligibility:** the tag must be `vX.Y.Z`, on `main`, and match every
-   version file. Later jobs check out the commit it found, not the tag.
+   version file, and its release must not be published yet. Later jobs check out
+   the commit it found, not the tag.
 2. **CI:** the whole CI workflow, on that commit.
 3. **Build:** the macOS DMGs and app archives for Apple silicon and Intel, the
    Windows NSIS installer, and the portable Windows ZIP, built from scratch with
-   no caches.
+   no caches. Each build runs its `polymine-cli --version`, which must print the
+   tag's version.
 4. **Sign updates:** signs the [updater artifacts](#updates) with the release
    key and writes `latest.json`.
 5. **Attest provenance:** `checksums.txt` and a build provenance attestation for
@@ -136,7 +141,14 @@ token that can write.
    it names the new version only once its files are up. A push to `main` that
    changes the site or a doc it publishes also runs the Pages workflow.
 
-Running the Release workflow by hand with an existing tag (re)publishes it.
+A published release is immutable: GitHub refuses any change to its files or its
+tag, though its notes stay editable. The workflow refuses a tag whose release is
+already published, so a bad file, `latest.json` included, needs a new version.
+
+When a run stops before Publish, rerun its failed jobs, or run the Release
+workflow by hand with the tag. If release-please made the draft release without
+its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or expired, create
+the tag as an admin on the release commit first.
 
 Publish only what the workflow builds. A build made on a developer's machine
 records that machine's home folder in the binaries, and nothing attests it.
@@ -215,42 +227,40 @@ installer, `Polymine_X.Y.Z_x64-setup.exe`, a `nullsoft` installer to winget.
 3. A failed winget job doesn't touch the release, which is already out. Rerun
    the job, or submit the version by hand as below.
 
-The first version goes in by hand, on any machine with komac:
-
-```sh
-GITHUB_TOKEN=<the winget token> komac new uvw.Polymine --version X.Y.Z \
-  --urls https://github.com/uvw/polymine/releases/download/vX.Y.Z/Polymine_X.Y.Z_x64-setup.exe
-```
-
-komac asks for the rest: publisher `uvw`, package name `Polymine`, license
-`MIT OR Apache-2.0`, and installer type `nullsoft`, installed per user. The
-winget-pkgs maintainers review the first pull request of a new package by hand.
-Once it merges, the release job handles every version after it.
+The first version goes in by hand: three manifests, checked with
+`winget validate`, in a pull request from the uvw/winget-pkgs fork. Once it
+merges, the release job handles every version after it.
 
 ## Repository settings
 
 These live in GitHub's settings, not in the repository.
 
-1. **The `release` environment:** Settings, Environments. Limit its deployment
+1. **Immutable releases:** Settings, General, Releases. Turn on "Enable release
+   immutability", so nobody can swap a published release's files.
+2. **The `release` environment:** Settings, Environments. Limit its deployment
    branches and tags to `main` and `v*`, so a run from any other branch can't
    publish or read its secrets.
-2. **The `update-signing` environment:** the same branches and tags, with a
+3. **The `update-signing` environment:** the same branches and tags, with a
    maintainer as required reviewer. It holds only `TAURI_SIGNING_PRIVATE_KEY`,
    which GitHub hands to a job only after the reviewer approves it.
-3. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
+4. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
    fine-grained personal access token for this repository with Contents and Pull
    requests set to read and write. A pull request opened with the workflow's own
    token starts no workflows, so without it the release pull request's checks
    never run: a maintainer then has to approve them, or close and reopen the
    pull request. [Tokens](#tokens) covers it and the other release secrets.
-4. **Actions, General:** allow GitHub Actions to create and approve pull
+5. **Actions, General:** allow GitHub Actions to create and approve pull
    requests, which release-please needs when it falls back to the workflow's
-   token.
-5. **Rulesets:** import `.github/rulesets/main.json` and
-   `.github/rulesets/tags.json` under Settings, Rules, Rulesets. The first
-   requires a pull request, squash merges, the `CI (all green)` check, and no
-   CodeQL errors for `main`; the second protects `v*` tags. GitHub offers
-   rulesets on private repositories only with a paid plan.
+   token. Require actions to be pinned to a full-length commit SHA.
+6. **Rulesets:** import each file in `.github/rulesets` under Settings, Rules,
+   Rulesets. GitHub offers rulesets on private repositories only with a paid
+   plan.
+   - `main.json` requires a pull request, squash merges, no CodeQL errors, and
+     the `CI (all green)` check for `main`. The check counts only when GitHub
+     Actions (app 15368) reports it.
+   - `tags.json` lets only an admin create, move, or delete a `v*` tag.
+     release-please's token acts as one, but the workflow's own token doesn't.
+   - `gh-pages.json` refuses to delete or force-push the website's branch.
 
 ## Tokens
 

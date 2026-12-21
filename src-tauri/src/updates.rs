@@ -251,7 +251,6 @@ fn updater(app: &AppHandle) -> tauri_plugin_updater::Result<Updater> {
 /// the setting is on and a day has passed since the last one, and otherwise
 /// returns `None` without a request. A check by hand always runs.
 #[tauri::command]
-#[specta::specta]
 pub async fn check_for_update(
     app: AppHandle,
     updates: State<'_, Updates>,
@@ -298,7 +297,6 @@ pub async fn check_for_update(
 /// it, and restarts into it. Progress arrives as [`PROGRESS_EVENT`]. On
 /// Windows the installer runs in passive mode and starts the new version.
 #[tauri::command]
-#[specta::specta]
 pub async fn install_update(app: AppHandle, updates: State<'_, Updates>) -> Result<(), AppError> {
     let update = updates.found().ok_or(AppError::NoUpdate)?;
     if updates.installing.swap(true, Ordering::SeqCst) {
@@ -341,7 +339,6 @@ async fn download_and_install(
 
 /// Opens the notes of the release the last check found in the browser.
 #[tauri::command]
-#[specta::specta]
 pub fn open_release_notes(updates: State<'_, Updates>) -> Result<(), AppError> {
     guard::command("open_release_notes", || {
         let update = updates.found().ok_or(AppError::NoUpdate)?;
