@@ -1225,10 +1225,19 @@ deleted in the package came back as the installed program's older copy.
 `LocalState` is never redirected, and Explorer opens it at the same path, so the
 themes folder works as it does elsewhere. The copy asks no question, since
 nothing is lost either way. Each file arrives whole and never replaces one the
-Store copy already has, except that a history there gains the games it lacks.
-`imported.json` lists what couldn't be copied, and later starts try only that.
-So a full disk or a locked file doesn't cost the player a history, and a save
-they delete doesn't come back.
+Store copy already has. `imported.json` lists what couldn't be copied, and later
+starts try only that, so a full disk or a locked file costs the player no games.
+By then the player may have used the Store copy:
+
+1. The history there gains the games it lacks.
+2. A game in play comes along as the save "Imported game" when another one is
+   already in play. Like any loaded save, it then counts as assisted.
+3. A save whose name is taken gets a number after its name.
+4. Settings and theme files that are already there stay, and the installed
+   copy's are left behind. The first start writes default settings, so settings
+   that couldn't be copied then don't come along later.
+5. Nothing that was already copied comes back, such as a save the player
+   deleted.
 
 A packaged program can pass its package on to the programs it starts, so an
 installed copy opened from one would take that package's folders. A copy counts

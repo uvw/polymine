@@ -13,6 +13,17 @@ use crate::session::SavedGame;
 
 const MAX_NAME: usize = 40;
 
+/// `name` for the first save that wants it, and `name 2`, `name 3`, and so on
+/// for the others, cut to fit the longest name a save may have.
+pub fn numbered(name: &str, n: u32) -> String {
+    if n < 2 {
+        return name.to_owned();
+    }
+    let suffix = format!(" {n}");
+    let start: String = name.chars().take(MAX_NAME - suffix.len()).collect();
+    format!("{}{suffix}", start.trim_end())
+}
+
 /// One save, as the Saves dialog lists it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]
@@ -126,6 +137,16 @@ pub fn delete(dir: &Path, name: &str) -> Result<(), AppError> {
 mod tests {
     use super::*;
     use polymine_core::{GameConfig, Rules};
+
+    #[test]
+    fn numbered_names_stay_valid() {
+        assert_eq!(numbered("kept", 1), "kept");
+        assert_eq!(numbered("kept", 2), "kept 2");
+        let longest = "\u{e9}".repeat(MAX_NAME);
+        let name = numbered(&longest, 12);
+        assert_eq!(name.chars().count(), MAX_NAME);
+        assert_eq!(valid_name(&name).unwrap(), name);
+    }
 
     fn game() -> SavedGame {
         SavedGame {

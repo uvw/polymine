@@ -392,7 +392,8 @@ app identifier `dev.uvw.polymine` as their folder name
    lock of its own, so it runs beside an installed copy. On its first start it
    copies the settings, history, game in play, named saves, and player themes of
    an installed copy, in `src-tauri/src/import.rs`. The originals stay as they
-   are. Later starts copy only what `imported.json` lists as missing.
+   are. Later starts copy only what `imported.json` lists as missing, and never
+   over a file the Store copy has. Decision 56 says what comes along then.
    `crates/polymine-ipc/src/package.rs` finds the package
    ([decision 56](decisions.md#56-each-data-folder-is-an-instance-of-its-own)).
 8. On Windows, the NSIS uninstaller also removes `%APPDATA%\Polymine` when the

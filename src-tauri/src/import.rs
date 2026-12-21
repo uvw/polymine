@@ -2,7 +2,8 @@
 //! installed Polymine, since the two editions keep their data apart.
 //!
 //! The installed copy's files are only read, and may be in use. Each file
-//! arrives whole or not at all, and never replaces one already here.
+//! arrives whole or not at all, and never replaces one already here. A game or
+//! save that finds its place taken comes along as a save under another name.
 //! `imported.json` lists what couldn't be copied, so a later start tries only
 //! that, and a save the player deletes here doesn't come back.
 
@@ -17,13 +18,16 @@ use polymine_ipc::themes::{MAX_THEME_BYTES, THEMES_DIR};
 use serde::{Deserialize, Serialize};
 
 const RECORD_FILE: &str = "imported.json";
+const GAME_FILE: &str = "game.json";
 const SAVES_DIR: &str = "saves";
+/// The save a game in play becomes when another is already in play here.
+const GAME_SAVE_NAME: &str = "Imported game";
 /// What the first start copies. The window's place, the logs, and named
 /// instances stay behind.
 const EVERYTHING: [&str; 5] = [
     "settings.json",
     HISTORY_FILE,
-    "game.json",
+    GAME_FILE,
     SAVES_DIR,
     THEMES_DIR,
 ];
@@ -114,7 +118,8 @@ fn files_in(installed: &Path, folder: &Path) -> io::Result<Vec<PathBuf>> {
     Ok(found)
 }
 
-/// Copies `file` unless `own` has one, and says whether anything was written.
+/// Copies `file`, and says whether anything was written. When `own` has that
+/// file, it stays, and only games are added beside it.
 fn copy(installed: &Path, own: &Path, file: &Path) -> io::Result<bool> {
     let source = installed.join(file);
     let contents = match fs::read(&source) {
@@ -122,27 +127,52 @@ fn copy(installed: &Path, own: &Path, file: &Path) -> io::Result<bool> {
         contents => contents?,
     };
     let target = own.join(file);
-    if target.try_exists()? {
-        return if file == Path::new(HISTORY_FILE) {
-            add_games(&target, &contents)
-        } else {
-            Ok(false)
-        };
+    let saves = own.join(SAVES_DIR);
+    if !target.try_exists()? {
+        write_dated(&source, &contents, &target)?;
+        Ok(true)
+    } else if file == Path::new(HISTORY_FILE) {
+        add_games(&target, &contents)
+    } else if file == Path::new(GAME_FILE) {
+        // An import cut short may have copied this very game already.
+        Ok(fs::read(&target)? != contents && add_save(&source, &contents, &saves, GAME_SAVE_NAME)?)
+    } else if file.parent() == Some(Path::new(SAVES_DIR)) {
+        let name = file.file_stem().unwrap_or_default().to_string_lossy();
+        add_save(&source, &contents, &saves, &name)
+    } else {
+        Ok(false)
     }
-    crate::files::replace(&target, &contents)?;
-    // The Saves dialog sorts by this time.
-    let dated = fs::metadata(&source)
+}
+
+/// Writes `contents` to `target` with the time of `source`, which the Saves
+/// dialog sorts by.
+fn write_dated(source: &Path, contents: &[u8], target: &Path) -> io::Result<()> {
+    crate::files::replace(target, contents)?;
+    let dated = fs::metadata(source)
         .and_then(|m| m.modified())
-        .and_then(|time| {
-            File::options()
-                .write(true)
-                .open(&target)?
-                .set_modified(time)
-        });
+        .and_then(|time| File::options().write(true).open(target)?.set_modified(time));
     if let Err(e) = dated {
         log::warn!("could not keep the time of {}: {e}", target.display());
     }
-    Ok(true)
+    Ok(())
+}
+
+/// Adds the game `contents` to `saves` under the first free name `name` leads
+/// to, unless one of the saves it passes is the same game.
+fn add_save(source: &Path, contents: &[u8], saves: &Path, name: &str) -> io::Result<bool> {
+    let mut n = 1;
+    loop {
+        let target = saves.join(format!("{}.json", crate::saves::numbered(name, n)));
+        match fs::read(&target) {
+            Ok(here) if here == contents => return Ok(false),
+            Ok(_) => n += 1,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                write_dated(source, contents, &target)?;
+                return Ok(true);
+            }
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 /// One line of a history file, for telling whether another file has it too.
@@ -344,11 +374,13 @@ mod tests {
         folders.write("game.json", "installed");
         folders.write_own("game.json", "own");
         folders.write_own("instances/lab/settings.json", "own");
-        assert_eq!(folders.import(), (1, Vec::new()));
+        assert_eq!(folders.import(), (2, Vec::new()));
         let own = folders.own_tree();
-        assert_eq!(own.len(), 3);
+        assert_eq!(own.len(), 4);
         assert_eq!(own[Path::new("settings.json")].0, b"installed");
         assert_eq!(own[Path::new("game.json")].0, b"own");
+        let save = Path::new(SAVES_DIR).join("Imported game.json");
+        assert_eq!(own[&save].0, b"installed");
     }
 
     #[test]
@@ -410,7 +442,7 @@ mod tests {
     }
 
     #[test]
-    fn a_retry_keeps_the_game_played_here_since() {
+    fn a_retry_brings_games_whose_place_is_taken_as_saves() {
         let folders = Folders::new();
         let load = |dir: &Path| App::load(Some(dir), Some(dir));
         let play = |app: &App, tiling| {
@@ -434,12 +466,40 @@ mod tests {
 
         play(&load(&folders.own()), TilingId::Kite);
         let before = folders.own_tree();
-        assert_eq!(folders.import(), (0, Vec::new()));
+        assert_eq!(folders.import(), (2, Vec::new()));
 
-        assert_eq!(folders.own_tree(), before);
+        let after = folders.own_tree();
+        assert!(before.iter().all(|(file, held)| after[file] == *held));
         let own = load(&folders.own());
         assert_eq!(own.snapshot().config.tiling, TilingId::Kite);
-        assert_eq!(own.list_saves()[0].tiling, TilingId::Kite);
+        let mut saves: Vec<_> = own
+            .list_saves()
+            .into_iter()
+            .map(|save| (save.name, save.tiling))
+            .collect();
+        saves.sort_by(|a, b| a.0.cmp(&b.0));
+        assert_eq!(
+            saves,
+            [
+                ("Imported game".to_owned(), TilingId::Square),
+                ("kept".to_owned(), TilingId::Kite),
+                ("kept 2".to_owned(), TilingId::Square),
+            ]
+        );
+        let game = own.load_save("Imported game").unwrap();
+        assert_eq!(game.config.tiling, TilingId::Square);
+    }
+
+    #[test]
+    fn an_import_cut_short_adds_no_game_twice() {
+        let folders = Folders::new();
+        folders.write("game.json", "playing");
+        folders.write("saves/one.json", "one");
+        assert_eq!(folders.import(), (2, Vec::new()));
+        // Without its record, the import starts over.
+        fs::remove_file(folders.own().join(RECORD_FILE)).unwrap();
+        assert_eq!(folders.import(), (0, Vec::new()));
+        assert_eq!(folders.own_tree().len(), 2);
     }
 
     #[cfg(windows)]
