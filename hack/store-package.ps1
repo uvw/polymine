@@ -14,7 +14,7 @@
   number one more than the app's: 0.5.0 becomes 1.5.0.0. Once a raised version is published,
   every later one needs the switch, since the Store offers players only higher versions.
 
-  The identity comes from Partner Center's Product identity page. Needs makeappx.exe and
+  The identity's defaults come from Partner Center's Product identity page. Needs makeappx.exe and
   makepri.exe from the Windows SDK.
 
 .EXAMPLE
@@ -29,9 +29,9 @@ param(
   # The app's version, by default the one in tauri.conf.json.
   [string]$Version = "",
   [switch]$RaiseMajor,
-  [string]$IdentityName = "Polymine.Placeholder",
-  [string]$Publisher = "CN=Polymine Placeholder",
-  [string]$PublisherDisplayName = "Polymine Placeholder",
+  [string]$IdentityName = "MaxKostovetski.Polymine",
+  [string]$Publisher = "CN=D088CE40-2C5C-41C3-85D3-5AE181366F34",
+  [string]$PublisherDisplayName = "Max Kostovetski",
   [string]$DisplayName = "Polymine"
 )
 

@@ -11,6 +11,10 @@
   GitHub-hosted runner. Windows installs only signed packages, so the test signs copies of
   the two packages with a certificate it makes and trusts, which needs an elevated shell.
 
+  A GitHub runner's job runs elevated, and Windows can block one program from another's
+  windows when their levels differ. So a failed window check says whether the app still
+  runs, and at which level.
+
   Run it with Windows PowerShell, whose Appx cmdlets work without a compatibility session.
 
 .EXAMPLE
@@ -43,6 +47,38 @@ $installedData = Join-Path $env:APPDATA "Polymine"
 $identity = ([xml](Get-Content -Raw (Join-Path (Split-Path $Package) "layout\AppxManifest.xml"))).Package.Identity
 $name = $identity.Name
 $failures = 0
+$cliError = ""
+
+Add-Type -Namespace Polymine -Name Native -MemberDefinition @'
+[DllImport("user32")] public static extern bool ShowWindow(IntPtr window, int command);
+[DllImport("user32")] public static extern bool IsIconic(IntPtr window);
+[DllImport("kernel32")] static extern IntPtr OpenProcess(uint access, bool inherit, int id);
+[DllImport("kernel32")] static extern bool CloseHandle(IntPtr handle);
+[DllImport("advapi32")] static extern bool OpenProcessToken(IntPtr process, uint access, out IntPtr token);
+[DllImport("advapi32")] static extern bool GetTokenInformation(IntPtr token, int kind, IntPtr buffer, int size, out int needed);
+[DllImport("advapi32")] static extern IntPtr GetSidSubAuthorityCount(IntPtr sid);
+[DllImport("advapi32")] static extern IntPtr GetSidSubAuthority(IntPtr sid, uint index);
+
+// The integrity level of a process, such as 0x2000 for medium, or -1 when Windows won't say.
+public static int Integrity(int id) {
+  IntPtr process = OpenProcess(0x1000, false, id);
+  if (process == IntPtr.Zero) return -1;
+  IntPtr token = IntPtr.Zero;
+  IntPtr buffer = Marshal.AllocHGlobal(256);
+  try {
+    int needed;
+    if (!OpenProcessToken(process, 8, out token)) return -1;
+    if (!GetTokenInformation(token, 25, buffer, 256, out needed)) return -1;
+    IntPtr sid = Marshal.ReadIntPtr(buffer);
+    byte count = Marshal.ReadByte(GetSidSubAuthorityCount(sid));
+    return Marshal.ReadInt32(GetSidSubAuthority(sid, (uint)(count - 1)));
+  } finally {
+    Marshal.FreeHGlobal(buffer);
+    if (token != IntPtr.Zero) CloseHandle(token);
+    CloseHandle(process);
+  }
+}
+'@
 
 function Check([string]$what, [bool]$ok, $detail) {
   if ($ok) { Write-Host "ok   $what"; return }
@@ -50,12 +86,33 @@ function Check([string]$what, [bool]$ok, $detail) {
   $script:failures++
 }
 
-# Runs a CLI and returns its reply, or null when it fails.
+# Runs a CLI and returns its reply, or null when it fails, with the reason in $cliError.
 function Invoke-Cli([string]$cli, [string[]]$arguments) {
   # Windows PowerShell turns a program's stderr into an error, which Stop would throw.
   $ErrorActionPreference = "Continue"
-  $reply = & $cli --compact @arguments 2>$null
-  if ($LASTEXITCODE -eq 0) { $reply | ConvertFrom-Json }
+  $output = & $cli --compact @arguments 2>&1
+  if ($LASTEXITCODE -eq 0) {
+    $output | Where-Object { $_ -is [string] } | ConvertFrom-Json
+  } else {
+    $script:cliError = "polymine-cli exited with $LASTEXITCODE`: $output"
+  }
+}
+
+function Get-Level([int]$id) {
+  $level = [Polymine.Native]::Integrity($id)
+  if ($level -eq 0x2000) { "medium" } elseif ($level -eq 0x3000) { "high" } else { "$level" }
+}
+
+# The running copies of the app whose program is in a folder.
+function Get-Copies([string]$folder) {
+  Get-Process polymine -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$folder\*" }
+}
+
+# Says for a failed check whether the app in a folder runs at all, and at which level.
+function Show-Copies([string]$folder) {
+  $found = @(Get-Copies $folder | ForEach-Object { "process $($_.Id) runs at $(Get-Level $_.Id) level" })
+  if (-not $found) { $found = @("no copy of the app is running") }
+  "$($found -join ', '); this shell runs at $(Get-Level $PID) level"
 }
 
 function Wait-Until([int]$seconds, [scriptblock]$condition) {
@@ -126,7 +183,9 @@ try {
   Set-Content "$installedData\history.jsonl" '{"test":"from the installed copy"}' -Encoding ASCII
   Copy-Item "$repo\ui\src\themes\graphite\theme.css" "$installedData\themes\from-installed"
   $installedApp = Start-Process "$Bin\polymine.exe" -PassThru
-  if (-not (Wait-Until 90 { Invoke-Cli $installedCli @("status") })) { throw "The ordinary copy didn't start." }
+  if (-not (Wait-Until 90 { Invoke-Cli $installedCli @("status") })) {
+    throw "The ordinary copy didn't answer: $(Show-Copies $Bin). $cliError"
+  }
   Invoke-Cli $installedCli @("new", "--tiling", "kite", "--level", "amateur", "--seed", "7") | Out-Null
   Invoke-Cli $installedCli @("open", "100") | Out-Null
   if (-not (Wait-Until 30 { Test-Path "$installedData\game.json" })) { throw "The ordinary copy saved no game." }
@@ -139,10 +198,14 @@ try {
   $installed = Get-AppxPackage -Name $name
   Write-Host "$($installed.PackageFullName) in $($installed.InstallLocation)"
   $family = $installed.PackageFamilyName
+  Check "its family name is the one in Partner Center" ($family -eq "MaxKostovetski.Polymine_ze7n70vv5w8nm") $family
   $own = Join-Path $env:LOCALAPPDATA "Packages\$family"
   $data = Join-Path $own "LocalState\Polymine"
   Start-StoreApp
-  Check "polymine-cli reaches the Store edition" (Wait-Until 90 { Invoke-Cli $storeCli @("status") }) "no answer"
+  Check "polymine-cli reaches the Store edition" (Wait-Until 90 { Invoke-Cli $storeCli @("status") }) "$(Show-Copies $installed.InstallLocation). $cliError"
+  $levels = @($Bin, $installed.InstallLocation | ForEach-Object { Get-Copies $_ } | ForEach-Object { Get-Level $_.Id })
+  Write-Host "Levels: this shell $(Get-Level $PID), the ordinary copy and the Store edition $($levels -join ' and ')"
+  Check "both copies run at one level" ($levels.Count -eq 2 -and $levels[0] -eq $levels[1]) ($levels -join ", ")
   $paths = Invoke-Cli $storeCli @("paths")
   $paths | ConvertTo-Json | Write-Host
   Check "its data is in LocalState" ($paths.dataDir -eq $data) $paths.dataDir
@@ -189,15 +252,15 @@ try {
   # The manifest lets Windows start the app more than once, so the app's own lock has to
   # end the second copy and bring back the first one's window.
   $running = (Invoke-Cli $storeCli @("status")).pid
-  Add-Type -Name Window -Namespace Win32 -MemberDefinition '[DllImport("user32")] public static extern bool ShowWindow(IntPtr window, int command); [DllImport("user32")] public static extern bool IsIconic(IntPtr window);'
   $window = (Get-Process -Id $running).MainWindowHandle
-  [Win32.Window]::ShowWindow($window, 6) | Out-Null
-  Check "its window minimizes" (Wait-Until 10 { [Win32.Window]::IsIconic($window) }) "it stayed open"
+  Check "it has a window" ($window -ne [IntPtr]::Zero) (Show-Copies $installed.InstallLocation)
+  [Polymine.Native]::ShowWindow($window, 6) | Out-Null
+  Check "its window minimizes" (Wait-Until 10 { [Polymine.Native]::IsIconic($window) }) "it stayed open: $(Show-Copies $installed.InstallLocation)"
   Start-StoreApp
-  Check "a second launch brings the window back" (Wait-Until 20 { -not [Win32.Window]::IsIconic($window) }) "still minimized"
-  $copies = { @(Get-Process polymine | Where-Object { $_.Path -like "$($installed.InstallLocation)\*" }) }
-  Check "the second copy ends" (Wait-Until 20 { (& $copies).Count -eq 1 }) "$((& $copies).Count) running"
-  Check "the first copy is the one left" ((& $copies)[0].Id -eq $running) "process $((& $copies)[0].Id), not $running"
+  Check "a second launch brings the window back" (Wait-Until 20 { -not [Polymine.Native]::IsIconic($window) }) "still minimized: $(Show-Copies $installed.InstallLocation)"
+  Check "the second copy ends" (Wait-Until 20 { @(Get-Copies $installed.InstallLocation).Count -eq 1 }) (Show-Copies $installed.InstallLocation)
+  $left = @(Get-Copies $installed.InstallLocation).Id
+  Check "the first copy is the one left" ("$left" -eq "$running") "process $left, not $running"
   $link = Invoke-Cli $storeCli @("link")
   Check "link changes nothing and explains" ($link.changed -eq $false -and $link.hint) ($link | ConvertTo-Json)
   Check "PATH is unchanged" ((Get-ItemProperty "HKCU:\Environment").Path -eq $userPath) "it changed"
@@ -214,9 +277,9 @@ try {
   $updated = Get-AppxPackage -Name $name
   Check "the version went up" ([version]$updated.Version -gt [version]$installed.Version) $updated.Version
   Start-StoreApp
-  Check "the updated copy starts" (Wait-Until 90 { Invoke-Cli $storeCli @("status") }) "no answer"
+  Check "the updated copy starts" (Wait-Until 90 { Invoke-Cli $storeCli @("status") }) "$(Show-Copies $updated.InstallLocation). $cliError"
   $game = (Invoke-Cli $storeCli @("status")).game
-  Check "its own game is still there, with nothing imported over it" ($game.tiling -eq "cairo") ($game | ConvertTo-Json)
+  Check "its own game is still there, with nothing imported over it" ($game.tiling -eq "cairo" -and $game.status -eq "playing") ($game | ConvertTo-Json)
   $kept = Get-PlayerFiles $data
   Check "its files are unchanged, and the deleted save stays deleted" (($kept -join "`n") -eq ($before -join "`n")) ($kept -join "; ")
 

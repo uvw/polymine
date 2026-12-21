@@ -66,8 +66,9 @@ npx tauri build --no-bundle
 pwsh hack/store-package.ps1
 ```
 
-1. `-IdentityName`, `-Publisher`, and `-PublisherDisplayName` must match Partner
-   Center's `Product identity` page. The defaults are placeholders.
+1. `-IdentityName`, `-Publisher`, and `-PublisherDisplayName` default to the
+   values on Partner Center's `Product identity` page, which the package must
+   match.
 2. `-RaiseMajor` adds one to the version's first number, for when Partner Center
    refuses a 0 there.
 3. The manifest is `src-tauri/msix/AppxManifest.xml`. The script fills in its
