@@ -159,6 +159,24 @@ the tag itself can't reach the environments. If release-please made the draft
 release without its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or
 expired, create the tag as an admin on the release commit first.
 
+### Dry run
+
+A dry run builds and bundles a branch on all three targets, then signs the
+updater artifacts with a key made for the run and writes `latest.json`. Run one
+before merging a change to `release.yml`, its scripts, or the runner images, on
+that change's branch:
+
+```sh
+gh workflow run release.yml -R uvw/polymine --ref <branch> -f dry-run=true
+```
+
+It creates no tag or release, reads no secret, uses no environment, and skips
+attestation, publishing, Homebrew, winget, and the website. It also skips CI,
+since the branch's pull request runs that. The files carry the branch's version
+and stay in the run's artifacts. Never hand them to a player.
+
+### Local builds
+
 Publish only what the workflow builds. A build made on a developer's machine
 records that machine's home folder in the binaries, and nothing attests it.
 `hack/release-windows.ps1` (docs/windows.md) is for testing the Windows files.
