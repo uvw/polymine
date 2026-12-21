@@ -1,0 +1,72 @@
+name: Store package
+
+# Builds the Microsoft Store package, runs Microsoft's certification kit on it, and
+# installs, updates, and uninstalls it on the runner. It submits nothing. The Store signs
+# the package, so the artifact is unsigned.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/store.yml
+      - crates/polymine-ipc/src/instance.rs
+      - crates/polymine-ipc/src/package.rs
+      - hack/store-*.ps1
+      - src-tauri/msix/**
+      - src-tauri/src/import.rs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  store:
+    name: Build, certify, and install
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the toolchain rust-toolchain.toml pins.
+      - run: rustup toolchain install
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - name: Build the app and polymine-cli
+        run: |
+          cargo build --release --locked -p polymine-cli
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx tauri build --no-bundle -- --locked
+      # The second package differs only in its version, to test an update.
+      - name: Build the package
+        run: |
+          ./hack/store-package.ps1
+          ./hack/store-package.ps1 -OutDir target/store-next -Version 999.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-package
+          path: target/store/*.msix
+          if-no-files-found: error
+          retention-days: 14
+      # Developer Mode lets the runner install an unsigned package from its folder.
+      - name: Install, update, and uninstall it
+        shell: powershell
+        run: |
+          reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
+          ./hack/store-install-test.ps1 -Bin target/release -Layout target/store/layout -NextLayout target/store-next/layout
+      - name: Run the Windows App Certification Kit
+        if: success() || failure()
+        run: ./hack/store-certify.ps1 -Package (Get-Item target/store/*.msix).FullName -Report target/store/certification.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success() || failure()
+        with:
+          name: certification-report
+          path: target/store/certification.xml
+          if-no-files-found: ignore
+          retention-days: 14

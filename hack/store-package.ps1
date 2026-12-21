@@ -8,9 +8,11 @@
   -OutDir\Polymine_<version>_x64.msix. The package is unsigned: the Store signs it, and
   Windows won't install it before that. The logos come from node hack/app-icon.mjs.
 
-  The Store refuses a version that starts with 0, so the package's first number is one more
-  than the app's: 0.5.0 is packaged as 1.5.0.0, and 1.0.0 as 2.0.0.0. The Store keeps the
-  fourth number for itself, and it stays 0.
+  The package carries the app's version with a fourth number of 0, which the Store keeps for
+  itself. Microsoft's documentation says the first number can't be 0, but the Store lists
+  packages whose first number is. If Partner Center refuses one, -RaiseMajor makes the first
+  number one more than the app's: 0.5.0 becomes 1.5.0.0. Once a raised version is published,
+  every later one needs the switch, since the Store offers players only higher versions.
 
   The identity comes from Partner Center's Product identity page. Needs makeappx.exe and
   makepri.exe from the Windows SDK.
@@ -26,6 +28,7 @@ param(
   [string]$OutDir = "target/store",
   # The app's version, by default the one in tauri.conf.json.
   [string]$Version = "",
+  [switch]$RaiseMajor,
   [string]$IdentityName = "Polymine.Placeholder",
   [string]$Publisher = "CN=Polymine Placeholder",
   [string]$PublisherDisplayName = "Polymine Placeholder",
@@ -42,7 +45,9 @@ function In-Repo([string]$path) {
 $config = Get-Content -Raw (In-Repo "src-tauri/tauri.conf.json") | ConvertFrom-Json
 if (-not $Version) { $Version = $config.version }
 if ($Version -notmatch '^(\d+)\.(\d+)\.(\d+)$') { throw "$Version isn't a MAJOR.MINOR.PATCH version" }
-$packageVersion = "$([int]$Matches[1] + 1).$($Matches[2]).$($Matches[3]).0"
+$major = [int]$Matches[1]
+if ($RaiseMajor) { $major++ }
+$packageVersion = "$major.$($Matches[2]).$($Matches[3]).0"
 
 $makeAppx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue |
   Sort-Object FullName | Select-Object -Last 1
@@ -85,4 +90,6 @@ Move-Item "$OutDir/resources.pri" $layout -Force
 $package = Join-Path $OutDir "Polymine_${Version}_x64.msix"
 $log = & $makeAppx.FullName pack /o /h SHA256 /d $layout /p $package
 if ($LASTEXITCODE -ne 0) { throw "makeappx failed:`n$($log -join "`n")" }
-Write-Host "Built $package, version $packageVersion"
+Write-Host "Built $package, $([math]::Round((Get-Item $package).Length / 1MB, 1)) MB"
+Write-Host "Identity: Name=$IdentityName Publisher=$Publisher Version=$packageVersion"
+Write-Host "Languages: en-us, $($languages -join ', ')"

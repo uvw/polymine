@@ -27,7 +27,12 @@
     {Languages}
   </Resources>
   <Applications>
-    <Application Id="Polymine" Executable="Polymine.exe" EntryPoint="Windows.FullTrustApplication">
+    <!--
+      A console alias requires SupportsMultipleInstances. The app's own one-per-user lock
+      still ends a second copy and brings the first one's window forward.
+    -->
+    <Application Id="Polymine" Executable="Polymine.exe" EntryPoint="Windows.FullTrustApplication"
+                 desktop4:SupportsMultipleInstances="true">
       <uap:VisualElements DisplayName="{DisplayName}" Description="{Description}"
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" />
