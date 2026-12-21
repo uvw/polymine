@@ -73,15 +73,29 @@ pwsh hack/store-package.ps1
 3. The manifest is `src-tauri/msix/AppxManifest.xml`. The script fills in its
    languages from `ui/src/lib/i18n`. `node hack/app-icon.mjs` draws the logos.
 
+For a submission, pack the two programs from the published release's portable
+ZIP, so the Store gets the files the release attests. Check out the release's
+tag first, since the script takes the version, languages, and logos from the
+checkout:
+
+```powershell
+gh release download v<version> --pattern "*_portable.zip" --dir target/store-release
+gh attestation verify target/store-release/Polymine_<version>_x64_portable.zip --repo uvw/polymine
+Expand-Archive target/store-release/Polymine_<version>_x64_portable.zip target/store-release
+pwsh hack/store-package.ps1 -Bin target/store-release/Polymine
+```
+
+The script copies only the two programs, so the ZIP's `portable` marker stays
+out of the package.
+
 The `Store package` workflow, `.github/workflows/store.yml`, builds the package
 on a GitHub runner for each pull request that changes it. The workflow tests the
-package in two ways, which both install it, so neither belongs on a machine
-someone plays on:
+package in two ways, which both install it, so both refuse to run anywhere but a
+GitHub-hosted runner:
 
 1. `hack/store-install-test.ps1` starts an ordinary copy with a game in play,
    installs the package beside it, updates it in place, and uninstalls it. It
-   checks the import, the folders, the lock, the pipe, and `polymine-cli`. It
-   refuses to run anywhere but a GitHub-hosted runner.
+   checks the import, the folders, the lock, the pipe, and `polymine-cli`.
 2. `hack/store-certify.ps1` runs the Windows App Certification Kit, which Store
    certification resembles. The `certification-report` artifact holds the full
    report.

@@ -8,7 +8,7 @@
   only prints a warning, since the Store doesn't judge a package by those.
 
   Needs an elevated shell and the kit, which comes with the Windows SDK. The kit installs
-  the package while it runs, so this belongs on a CI runner.
+  the package while it runs, so this refuses to run anywhere but a GitHub-hosted runner.
 
 .EXAMPLE
   pwsh hack/store-certify.ps1 -Package target/store/Polymine_0.5.0_x64.msix -Report target/store/certification.xml
@@ -19,6 +19,9 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if ($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hosted") {
+  throw "The kit installs the package, so this runs only on a GitHub-hosted runner."
+}
 $appcert = Join-Path ${env:ProgramFiles(x86)} "Windows Kits\10\App Certification Kit\appcert.exe"
 if (-not (Test-Path $appcert)) { throw "No appcert.exe; install the Windows SDK's App Certification Kit." }
 $Package = (Resolve-Path $Package).Path
