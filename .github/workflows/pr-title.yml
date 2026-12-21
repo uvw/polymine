@@ -4,15 +4,15 @@ name: Pull request title
 # it follows Conventional Commits (CONTRIBUTING.md). This lives apart from CI so
 # that editing the title checks it again, and reruns nothing else. The ruleset
 # on main requires it beside CI.
+#
+# It has no concurrency group on purpose. A push and an edit at the same moment
+# start two runs, and if one cancels the other, the cancelled result can be the
+# one the ruleset counts, which blocks the merge.
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions: {}
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 
 jobs:
   pr-title:
