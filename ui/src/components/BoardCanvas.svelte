@@ -139,9 +139,7 @@
 </script>
 
 <div
-  class="plate"
-  class:tray={plate !== null}
-  class:keyed={key.length > 0}
+  class={["plate", { tray: plate !== null, keyed: key.length > 0 }]}
   style:--plate={`color-mix(in srgb, ${cssColor(plate)} ${board.plateAlpha * 100}%, transparent)`}
 >
   <!-- Keyboard play: the host is one focusable widget; arrow keys move between cells.
@@ -162,17 +160,20 @@
   {#if key.length > 0}
     <!-- Screen readers hear each count as the focus reaches it, so the key is visual only. -->
     <div
-      class="key"
-      class:inspecting={inspected !== null}
+      class={["key", { inspecting: inspected !== null }]}
       style:--key-open={cssColor(board.open)}
       style:--key-focus={cssColor(board.focus)}
       aria-hidden="true"
     >
       {#each key as entry (entry.from)}
         <span
-          class="chip"
-          class:ring={entry.ring}
-          class:on={inspected !== null && inspected >= entry.from && inspected <= entry.to}
+          class={[
+            "chip",
+            {
+              ring: entry.ring,
+              on: inspected !== null && inspected >= entry.from && inspected <= entry.to,
+            },
+          ]}
           style:--chip={cssColor(entry.color)}
           style:color={ink(entry.ring ? board.open : entry.color)}
         >
@@ -187,8 +188,7 @@
   <!-- The Paused card covers only the middle, and a paused board hides the cell. -->
   {#if game.hint && hintStyle && !game.paused}
     <div
-      class="hint"
-      class:below={hintStyle.below}
+      class={["hint", { below: hintStyle.below }]}
       style:left={hintStyle.left}
       style:top={hintStyle.top}
       transition:fade={{ duration: 120 }}

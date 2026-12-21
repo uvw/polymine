@@ -105,7 +105,7 @@
       spellcheck="false"
       autofocus
     />
-    <small id="save-help" class:invalid={problemText !== null}>
+    <small id="save-help" class={{ invalid: problemText !== null }}>
       {#if !canSave}
         {t("saves.nothingToSave")}
       {:else if problemText}
@@ -127,7 +127,7 @@
   {:else}
     <ul aria-labelledby="saves-heading">
       {#each saves as save (save.name)}
-        {@const preview = game.previews.find((p) => p.tiling === save.tiling)}
+        {const preview = $derived(game.previews.find((p) => p.tiling === save.tiling))}
         <li>
           {#if preview}
             <TilingThumb

@@ -167,7 +167,7 @@
       <Icon name="chevron" size={14} />
       {#snippet tile(id)}
         {#if id.startsWith(LEVEL_PREFIX)}
-          {@const level = id.slice(LEVEL_PREFIX.length)}
+          {const level = $derived(id.slice(LEVEL_PREFIX.length))}
           <LevelTile mines={level === "custom" ? null : LEVELS.indexOf(level as never) + 1} />
         {:else}
           <TilingTile {id} />
@@ -244,8 +244,7 @@
       <Icon name="bulb" size={18} />
     </button>
     <button
-      class="icon"
-      class:active={game.autoplay}
+      class={["icon", { active: game.autoplay }]}
       title={t("bar.withShortcut", { label: t("bar.autoplay"), shortcut: "B" })}
       aria-label={t("bar.autoplay")}
       aria-pressed={game.autoplay}

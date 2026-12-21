@@ -15,7 +15,7 @@
 
 <div class="segmented" role="radiogroup" aria-label={label}>
   {#each options as option (option.value)}
-    <label class:on={value === option.value}>
+    <label class={{ on: value === option.value }}>
       <input type="radio" {name} value={option.value} bind:group={value} />
       {option.label}
     </label>
