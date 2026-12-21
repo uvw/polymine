@@ -448,6 +448,11 @@ the user’s <code dir="auto">PATH</code>. The uninstaller runs <code dir="auto"
 and an update leaves it in place. <code dir="auto">link</code> and <code dir="auto">unlink</code> edit the user’s <code dir="auto">PATH</code> in
 the registry and keep its type, so <code dir="auto">%VARIABLES%</code> in it stay unexpanded. They
 ignore <code dir="auto">--dir</code> on Windows.</p>
+<p>In the Microsoft Store edition, Windows puts <code dir="auto">polymine-cli</code> on <code dir="auto">PATH</code> with the
+app, through an app execution alias. <code dir="auto">link</code> and <code dir="auto">unlink</code> change nothing there
+and answer with a <code dir="auto">hint</code> that says where Windows Settings turns the alias on or
+off. This <code dir="auto">polymine-cli</code> drives the Store edition’s window, never an installed
+copy’s.</p>
 <p>On macOS and Linux, <code dir="auto">link</code> links the executable into <code dir="auto">~/.local/bin</code>, or the
 folder <code dir="auto">--dir</code> names, and <code dir="auto">unlink</code> removes that link. Its reply’s <code dir="auto">onPath</code> says
 whether that folder is on <code dir="auto">PATH</code> already. A stock macOS <code dir="auto">PATH</code> lacks
