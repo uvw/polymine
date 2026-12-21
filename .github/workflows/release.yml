@@ -316,7 +316,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.eligibility.outputs.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -331,12 +330,13 @@ jobs:
       - name: Sign the updater artifacts and write latest.json
         env:
           TAG: ${{ needs.eligibility.outputs.tag }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         run: |
           key=$RUNNER_TEMP/throwaway.key
           npx tauri signer generate --ci -p "" -w "$key" >/dev/null
           # `signer sign` takes the key itself here, not its path.
           TAURI_SIGNING_PRIVATE_KEY=$(<"$key") UPDATER_PUBKEY=$(<"$key.pub")
-          export TAURI_SIGNING_PRIVATE_KEY UPDATER_PUBKEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD=
+          export TAURI_SIGNING_PRIVATE_KEY UPDATER_PUBKEY
           bash .github/workflows/hack/updater-manifest.sh files dist "${TAG#v}" >"$RUNNER_TEMP/updater-files"
           while read -r file; do
             npx tauri signer sign --app-version "${TAG#v}" "$file" >/dev/null
