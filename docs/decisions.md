@@ -1223,10 +1223,17 @@ folder already existed. With no folder yet, Windows gave the package a private
 one that the installed program never saw. The two then drifted apart, and a file
 deleted in the package came back as the installed program's older copy.
 `LocalState` is never redirected, and Explorer opens it at the same path, so the
-themes folder works as it does elsewhere. The copy happens once, with no
-question asked, since nothing is lost either way. The files are gathered in a
-folder beside the new one and renamed into place together, so an import cut
-short starts over instead of looking complete.
+themes folder works as it does elsewhere. The copy asks no question, since
+nothing is lost either way. Each file arrives whole and never replaces one the
+Store copy already has, except that a history there gains the games it lacks.
+`imported.json` lists what couldn't be copied, and later starts try only that.
+So a full disk or a locked file doesn't cost the player a history, and a save
+they delete doesn't come back.
+
+A packaged program can pass its package on to the programs it starts, so an
+installed copy opened from one would take that package's folders. A copy counts
+as packaged only with an `AppxManifest.xml` beside its executable, which every
+package has.
 
 **Alternatives:** a portable copy that refuses to start while the installed one
 runs; leaving the identity shared and saying so in the docs; keeping the two

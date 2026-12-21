@@ -370,22 +370,33 @@ fn pause_for_sleep(handle: &tauri::AppHandle, at: Instant) {
     save_game(handle);
 }
 
-/// Brings an installed copy's files into the Microsoft Store edition's empty
-/// data folder. A failed import costs the player nothing they had: the installed
-/// copy's files stay, and this one starts fresh.
+/// Brings an installed copy's files into the Microsoft Store edition's data
+/// folder. A failed import costs the player nothing: the installed copy's files
+/// stay, and the next start tries again.
 fn import_installed_data(own: Option<&std::path::Path>) {
     let (Some(installed), Some(own)) = (instance::installed_data_dir(), own) else {
         return;
     };
-    match import::on_first_start(&installed, own) {
-        Ok(import::Outcome::Imported { files, skipped }) => {
-            log::info!("imported {files} files from {}", installed.display());
-            for file in skipped {
-                log::warn!("could not read {}, so it stayed behind", file.display());
+    match import::run(&installed, own) {
+        Ok(imported) => {
+            if imported.copied > 0 {
+                log::info!(
+                    "imported {} files from {}",
+                    imported.copied,
+                    installed.display()
+                );
+            }
+            for (item, e) in imported.missing {
+                log::warn!(
+                    "could not import {}, so the next start tries again: {e}",
+                    item.display()
+                );
             }
         }
-        Ok(import::Outcome::NotFirstStart | import::Outcome::NothingToImport) => {}
-        Err(e) => log::warn!("could not import from {}: {e}", installed.display()),
+        Err(e) => log::warn!(
+            "could not finish the import from {}: {e}",
+            installed.display()
+        ),
     }
 }
 
