@@ -32,7 +32,7 @@ fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 archive=komac-$komac_version-x86_64-unknown-linux-gnu.tar.gz
-curl -fsSL --proto '=https' -o "$work/$archive" \
+curl -fsSL --retry 5 --retry-all-errors --proto '=https' -o "$work/$archive" \
   "https://github.com/russellbanks/Komac/releases/download/v$komac_version/$archive"
 echo "$komac_sha256  $work/$archive" | sha256sum --check --strict
 tar -xzf "$work/$archive" -C "$work"

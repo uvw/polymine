@@ -23,13 +23,36 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release-please--') }}
 
 jobs:
+  # Decides whether the change needs CodeQL's Rust analysis (hack/changes.sh). A
+  # push and a pull request leave it out when no Rust file changed; the weekly
+  # run reads every language.
+  changes:
+    name: Changed files
+    if: github.event_name != 'schedule' || github.event.schedule == '17 6 * * 1'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      languages: ${{ steps.filter.outputs.codeql }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit and the one it's compared with.
+          fetch-depth: 2
+          persist-credentials: false
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          RELEASE_REF: ""
+        run: bash .github/workflows/hack/changes.sh
+
   codeql:
     name: CodeQL (${{ matrix.language }})
-    if: github.event_name != 'schedule' || github.event.schedule == '17 6 * * 1'
+    needs: changes
     strategy:
       fail-fast: false
       matrix:
-        language: [rust, javascript-typescript, actions]
+        language: ${{ fromJSON(needs.changes.outputs.languages) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:

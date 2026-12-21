@@ -148,6 +148,10 @@ Prettier.
     with the engine data in `site/src/generated`.
 18. **Never edit the `gh-pages` branch.** The Pages workflow replaces its whole
     tree on each publish. Change `site/` or the docs instead.
+19. **CI skips the Rust and notices jobs when only certain paths changed.**
+    `.github/workflows/hack/changes.sh` lists them. When a Rust test or
+    `npm run notices` starts to read a file on those lists, take its path off
+    them in the same change, or a later edit to that file goes untested.
 
 ## Maintaining this file
 
