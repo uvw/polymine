@@ -1,0 +1,88 @@
+<#
+.SYNOPSIS
+  Builds the Microsoft Store package from a release build of Polymine.
+
+.DESCRIPTION
+  Stages polymine.exe, polymine-cli.exe, the licenses, and the logos in -OutDir\layout with
+  a manifest that lists every language of the app, then packs them into
+  -OutDir\Polymine_<version>_x64.msix. The package is unsigned: the Store signs it, and
+  Windows won't install it before that. The logos come from node hack/app-icon.mjs.
+
+  The Store refuses a version that starts with 0, so the package's first number is one more
+  than the app's: 0.5.0 is packaged as 1.5.0.0, and 1.0.0 as 2.0.0.0. The Store keeps the
+  fourth number for itself, and it stays 0.
+
+  The identity comes from Partner Center's Product identity page. Needs makeappx.exe and
+  makepri.exe from the Windows SDK.
+
+.EXAMPLE
+  cargo build --release -p polymine-cli
+  npx tauri build --no-bundle
+  pwsh hack/store-package.ps1
+#>
+param(
+  # The folder with polymine.exe and polymine-cli.exe.
+  [string]$Bin = "target/release",
+  [string]$OutDir = "target/store",
+  # The app's version, by default the one in tauri.conf.json.
+  [string]$Version = "",
+  [string]$IdentityName = "Polymine.Placeholder",
+  [string]$Publisher = "CN=Polymine Placeholder",
+  [string]$PublisherDisplayName = "Polymine Placeholder",
+  [string]$DisplayName = "Polymine"
+)
+
+$ErrorActionPreference = "Stop"
+$repo = Split-Path -Parent $PSScriptRoot
+function In-Repo([string]$path) {
+  if ([IO.Path]::IsPathRooted($path)) { return $path }
+  Join-Path $repo $path
+}
+
+$config = Get-Content -Raw (In-Repo "src-tauri/tauri.conf.json") | ConvertFrom-Json
+if (-not $Version) { $Version = $config.version }
+if ($Version -notmatch '^(\d+)\.(\d+)\.(\d+)$') { throw "$Version isn't a MAJOR.MINOR.PATCH version" }
+$packageVersion = "$([int]$Matches[1] + 1).$($Matches[2]).$($Matches[3]).0"
+
+$makeAppx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue |
+  Sort-Object FullName | Select-Object -Last 1
+if (-not $makeAppx) { throw "No makeappx.exe; install the Windows SDK." }
+$makePri = Join-Path $makeAppx.DirectoryName "makepri.exe"
+
+$OutDir = In-Repo $OutDir
+$Bin = In-Repo $Bin
+$layout = Join-Path $OutDir "layout"
+if (Test-Path $layout) { Remove-Item -Recurse -Force $layout }
+New-Item -ItemType Directory -Force "$layout/Assets" | Out-Null
+Copy-Item "$Bin/polymine.exe" "$layout/Polymine.exe"
+Copy-Item "$Bin/polymine-cli.exe" "$layout/polymine-cli.exe"
+Copy-Item (In-Repo "LICENSE-APACHE"), (In-Repo "LICENSE-MIT") $layout
+Copy-Item (In-Repo "src-tauri/msix/Assets/*.png") "$layout/Assets"
+
+# English comes first, which makes it the default.
+$languages = Get-ChildItem (In-Repo "ui/src/lib/i18n/*.json") | ForEach-Object BaseName | Where-Object { $_ -ne "en" } | Sort-Object
+$resources = @("en-us") + $languages | ForEach-Object { "<Resource Language=`"$_`" />" }
+
+$manifest = Get-Content -Raw (In-Repo "src-tauri/msix/AppxManifest.xml")
+$values = @{
+  IdentityName         = $IdentityName
+  Publisher            = $Publisher
+  PublisherDisplayName = $PublisherDisplayName
+  DisplayName          = $DisplayName
+  Description          = $config.bundle.shortDescription
+  Version              = $packageVersion
+}
+foreach ($token in $values.Keys) {
+  $manifest = $manifest.Replace("{$token}", [Security.SecurityElement]::Escape($values[$token]))
+}
+$manifest = $manifest.Replace("{Languages}", $resources -join "`n    ")
+Set-Content "$layout/AppxManifest.xml" $manifest -Encoding utf8
+
+& $makePri new /pr $layout /cf (In-Repo "src-tauri/msix/priconfig.xml") /mn "$layout/AppxManifest.xml" /of "$OutDir/resources.pri" /o | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "makepri failed with exit code $LASTEXITCODE" }
+Move-Item "$OutDir/resources.pri" $layout -Force
+
+$package = Join-Path $OutDir "Polymine_${Version}_x64.msix"
+$log = & $makeAppx.FullName pack /o /h SHA256 /d $layout /p $package
+if ($LASTEXITCODE -ne 0) { throw "makeappx failed:`n$($log -join "`n")" }
+Write-Host "Built $package, version $packageVersion"
