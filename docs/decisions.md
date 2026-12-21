@@ -1204,8 +1204,10 @@ Only the player's own instance uses the lock, and only an installed one uses
 Tauri's default webview folder. A Microsoft Store copy keeps its data in its
 package's `LocalState` folder and the rest in `LocalCache`, tags its socket name
 and registry entry `store`, and runs under the identifier
-`dev.uvw.polymine.store`, which names its own lock. A debug build is the `dev`
-instance unless named, so development never touches the player's data.
+`dev.uvw.polymine.store`, which names its own lock. On its first start it copies
+an installed copy's settings, history, game in play, named saves, and player
+themes, and never changes the originals. A debug build is the `dev` instance
+unless named, so development never touches the player's data.
 
 **Why:** a portable copy shared the installed app's lock, pipe, registry entry,
 and webview folder, so opening it brought the installed window forward, on
@@ -1222,12 +1224,17 @@ folder already existed. With no folder yet, Windows gave the package a private
 one that the installed program never saw. The two then drifted apart, and a file
 deleted in the package came back as the installed program's older copy.
 `LocalState` is never redirected, and Explorer opens it at the same path, so the
-themes folder works as it does elsewhere.
+themes folder works as it does elsewhere. The copy happens once, with no
+question asked, since nothing is lost either way. The files are gathered in a
+folder beside the new one and renamed into place together, so an import cut
+short starts over instead of looking complete.
 
 **Alternatives:** a portable copy that refuses to start while the installed one
-runs; leaving the identity shared and saying so in the docs; and turning the
-redirection off in the Store package, which needs a restricted capability that
-Microsoft keeps for certain games.
+runs; leaving the identity shared and saying so in the docs; keeping the two
+editions in step after the import, which means merging games, saves, and
+settings that both may have changed; and turning the redirection off in the
+Store package, which needs a restricted capability that Microsoft keeps for
+certain games.
 
 ## 57. The player's own copy updates itself from signed GitHub releases
 

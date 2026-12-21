@@ -13,6 +13,7 @@ mod files;
 mod foreground;
 mod guard;
 mod history;
+mod import;
 mod links;
 mod remote;
 mod saves;
@@ -135,6 +136,9 @@ pub fn run() {
                     .is_some_and(|w| prepare_window(w, window_dir.as_deref()));
                 let named = (!instance.is_default()).then(|| instance.to_string());
                 app.manage(environment::Environment::current(material, named, updates));
+                if packaged && player_profile {
+                    import_installed_data(data_dir.as_deref());
+                }
                 app.manage(app::App::load(config_dir.as_deref(), data_dir.as_deref()));
                 app.manage(themes::Themes::new(data_dir.as_deref()));
                 app.manage(updates::Updates::new(updates, data_dir.as_deref()));
@@ -364,6 +368,25 @@ fn pause_for_sleep(handle: &tauri::AppHandle, at: Instant) {
         log::warn!("could not tell the window about the pause: {e}");
     }
     save_game(handle);
+}
+
+/// Brings an installed copy's files into the Microsoft Store edition's empty
+/// data folder. A failed import costs the player nothing they had: the installed
+/// copy's files stay, and this one starts fresh.
+fn import_installed_data(own: Option<&std::path::Path>) {
+    let (Some(installed), Some(own)) = (instance::installed_data_dir(), own) else {
+        return;
+    };
+    match import::on_first_start(&installed, own) {
+        Ok(import::Outcome::Imported { files, skipped }) => {
+            log::info!("imported {files} files from {}", installed.display());
+            for file in skipped {
+                log::warn!("could not read {}, so it stayed behind", file.display());
+            }
+        }
+        Ok(import::Outcome::NotFirstStart | import::Outcome::NothingToImport) => {}
+        Err(e) => log::warn!("could not import from {}: {e}", installed.display()),
+    }
 }
 
 /// Where the window's webview keeps its data, or `None` for Tauri's default.

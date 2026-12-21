@@ -130,6 +130,12 @@ fn app_dirs_for(package: Option<&Package>) -> (Option<PathBuf>, Option<PathBuf>)
     )
 }
 
+/// The data folder an installed copy uses, whatever copy asks. The Microsoft
+/// Store edition imports from it.
+pub fn installed_data_dir() -> Option<PathBuf> {
+    app_dirs_for(None).1
+}
+
 /// `~/.local/bin`, where `polymine-cli link` puts its link on macOS and Linux.
 pub fn home_bin_dir() -> Option<PathBuf> {
     dirs::home_dir().map(|h| h.join(".local").join("bin"))
