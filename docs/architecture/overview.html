@@ -2185,13 +2185,14 @@
         "b-ci": {
           t: "CI",
           m: ".github/workflows/ci.yml",
-          owns: "Runs on pushes to main, on pull requests, and from the release workflow.",
+          owns: "Runs on pushes to main, on pull requests, and from the release workflow, which always runs every job.",
           files: [".github/workflows/ci.yml", "deny.toml", "hack/check-versions.mjs"],
           rules: [
             "Web job on Ubuntu: version check, Prettier, ESLint, svelte-check, coverage, and the build.",
             "Rust jobs on Windows and macOS: fmt, clippy with `-D warnings`, tests, and the CLI smoke test. They fail when the bindings drift.",
+            "The Rust and notices jobs skip themselves when no file they read changed; `hack/changes.sh` under .github/workflows lists the paths that can't matter.",
             "Two more Ubuntu jobs: one fails when the notices drift, and cargo-deny checks licenses, bans, and sources.",
-            "zizmor audits the workflows, gitleaks scans the history, and one all-green job is the check to require. The Security workflow runs CodeQL on pushes and pull requests, zizmor's online audits weekly, and cargo-deny's advisories daily.",
+            "zizmor audits the workflows, gitleaks scans the history, and one all-green job is the check to require. The Security workflow runs CodeQL on pushes and pull requests, Rust only when a Rust file changed, zizmor's online audits weekly, and cargo-deny's advisories daily.",
           ],
         },
         "b-release": {
@@ -2394,6 +2395,7 @@
             "history.jsonl is append-only. Unreadable lines are skipped on load.",
             "Named saves go in `saves/`, and player themes in `themes/`.",
             "A portable copy keeps everything in `data/` beside the executable. A Microsoft Store copy uses its package's `LocalState`. A named instance uses `instances/<name>`.",
+            "On its first start, a Microsoft Store copy copies an installed copy's files and leaves the originals alone.",
           ],
         },
         "sh-remote": {

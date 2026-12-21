@@ -8,6 +8,7 @@ import {
   type DocPage,
   README_SECTIONS,
   docPages,
+  frontmatter,
   headingSlug,
   pageTitle,
   readRepoFile,
@@ -52,7 +53,7 @@ function repoDocs(): Loader {
           const body = pageSource(path, page);
           const data = await parseData({
             id: page.slug,
-            data: { title: pageTitle(path), description: page.description },
+            data: frontmatter({ ...page, title: pageTitle(path) }),
           });
           const fileURL = pathToFileURL(join(repoRoot, path));
           const rendered = await renderMarkdown(body, { fileURL });

@@ -18,22 +18,25 @@ import "../styles/landing.css";
 const url = `${SITE}${BASE}`;
 const card = `${url}assets/social-preview.png`;
 const cardAlt =
-  "The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a professional game on hexagons.";
-const title = "Polymine: squares were just the beginning";
+  "The Polymine icon with the lines: Squares were just the beginning. Hexagons, kites, florets, and mines. Beside it, a minesweeper board of hexagons.";
+const title = "Polymine minesweeper: squares were just the beginning";
 const description =
   "Free minesweeper on hexagons, kites, florets, and other tilings, with an assistant that hints or plays the whole game.";
-const demoAlt = "The assistant clears a professional game on hexagons in the Rupture theme";
+const demoAlt = "The assistant clears a professional minesweeper board of hexagons in the Rupture theme";
 
 const softwareApplication = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Polymine",
+  alternateName: "Polymine minesweeper",
   description:
     "Minesweeper on hexagons, kites, florets, and other tilings, with an assistant that can hint or play the whole game.",
   url,
   image: card,
   screenshot: `${SITE}${demo.src}`,
   applicationCategory: "GameApplication",
+  genre: ["Minesweeper", "Puzzle"],
+  keywords: ["minesweeper", "hexagonal minesweeper", "logic puzzle", "tilings"],
   operatingSystem: "Windows, macOS",
   softwareVersion: version,
   downloadUrl: LATEST_RELEASE,
@@ -49,11 +52,13 @@ const docs = [
     href: `${BASE}features/`,
     description: featurePages.map((page) => page.title).join(", "),
   },
-  ...Object.entries(docPages).map(([path, page]) => ({
-    title: pageTitle(path),
-    href: `${BASE}${page.slug}/`,
-    description: page.description,
-  })),
+  ...Object.entries(docPages)
+    .filter(([, page]) => !page.footerOnly)
+    .map(([path, page]) => ({
+      title: pageTitle(path),
+      href: `${BASE}${page.slug}/`,
+      description: page.description,
+    })),
 ];
 ---
 
