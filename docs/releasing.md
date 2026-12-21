@@ -242,12 +242,16 @@ These live in GitHub's settings, not in the repository.
    pull request. [Tokens](#tokens) covers it and the other release secrets.
 3. **Actions, General:** allow GitHub Actions to create and approve pull
    requests, which release-please needs when it falls back to the workflow's
-   token.
-4. **Rulesets:** import `.github/rulesets/main.json` and
-   `.github/rulesets/tags.json` under Settings, Rules, Rulesets. The first
-   requires a pull request, squash merges, the `CI (all green)` check, and no
-   CodeQL errors for `main`; the second protects `v*` tags. GitHub offers
-   rulesets on private repositories only with a paid plan.
+   token. Require actions to be pinned to a full-length commit SHA.
+4. **Rulesets:** import each file in `.github/rulesets` under Settings, Rules,
+   Rulesets. GitHub offers rulesets on private repositories only with a paid
+   plan.
+   - `main.json` requires a pull request, squash merges, no CodeQL errors, and
+     the `CI (all green)` check for `main`. The check counts only when GitHub
+     Actions (app 15368) reports it.
+   - `tags.json` lets only an admin create, move, or delete a `v*` tag.
+     release-please's token acts as one, but the workflow's own token doesn't.
+   - `gh-pages.json` refuses to delete or force-push the website's branch.
 
 ## Tokens
 
