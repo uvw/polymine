@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sets up the secrets the release workflows use, on uvw/polymine. Only jobs on
-# main or a v* tag can read them. The tokens go in the release environment:
+# main can read them. The tokens go in the release environment:
 #
 #   RELEASE_PLEASE_TOKEN  opens and updates the release pull request, so its
 #                         checks start without a maintainer's approval
