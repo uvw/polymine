@@ -24,8 +24,8 @@ concurrency:
 
 jobs:
   # Decides whether the change needs CodeQL's Rust analysis (hack/changes.sh). A
-  # push and a pull request leave it out when no Rust file changed; the weekly
-  # run reads every language.
+  # push to main leaves it out when no Rust file changed. Pull requests and the
+  # weekly run read every language.
   changes:
     name: Changed files
     if: github.event_name != 'schedule' || github.event.schedule == '17 6 * * 1'
