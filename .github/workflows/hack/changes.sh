@@ -4,7 +4,10 @@
 #
 #   rust     CI's Rust jobs, on Windows and macOS
 #   notices  CI's third-party notices job
-#   codeql   the languages CodeQL reads in the Security workflow, as JSON
+#   codeql   the languages CodeQL reads in the Security workflow, as JSON. A
+#            pull request gets every one: the ruleset on main blocks a merge
+#            while any language main has results for has none for the pull
+#            request.
 #
 # A pull request compares with its base, and a push with the commit before it.
 # Anything else runs every job, and so do a release's checks and a commit that
@@ -48,9 +51,9 @@ decide() {
     out codeql "$every"
     return
   fi
-  # CodeQL's Rust analysis takes longer than every other check together. The
-  # rest always run: the ruleset on main waits for a CodeQL result.
-  if grep -qE '\.rs$' <<<"$files"; then
+  # CodeQL's Rust analysis takes longer than every other check together, so a
+  # push to main runs it only when a Rust file changed.
+  if [[ $1 != push ]] || grep -qE '\.rs$' <<<"$files"; then
     out codeql "$every"
   else
     out codeql '["javascript-typescript", "actions"]'
@@ -87,27 +90,29 @@ changes() {
 
 selftest() {
   local GITHUB_OUTPUT=/dev/null all='true true rust' some='true true -' none='false false -'
+  # A pull request always gets the Rust analysis, so these say rust.
+  local pr_some='true true rust' pr_none='false false rust'
   local c name event files want got
   local cases=(
-    "docs alone|pull_request|README.md docs/design.md docs/themes/creating-a-theme.md|$none"
+    "docs alone|pull_request|README.md docs/design.md docs/themes/creating-a-theme.md|false false rust"
     "the website alone|push|site/src/pages.ts site/package-lock.json site/astro.config.mjs|$none"
-    "the website's engine data|pull_request|site/src/generated/core.json|true false -"
-    "another workflow|pull_request|.github/workflows/pages.yml .github/dependabot.yml|$none"
+    "the website's engine data|pull_request|site/src/generated/core.json|true false rust"
+    "another workflow|push|.github/workflows/pages.yml .github/dependabot.yml|$none"
     "CI itself|pull_request|.github/workflows/ci.yml|$all"
     "the Security workflow|pull_request|.github/workflows/security.yml|$all"
     "this script|pull_request|docs/design.md .github/workflows/hack/changes.sh|$all"
     "Rust code|pull_request|crates/polymine-core/src/board.rs|true false rust"
     "Rust code with docs|push|docs/design.md src-tauri/src/app.rs|true false rust"
-    "the UI, which the app embeds|pull_request|ui/src/App.svelte|$some"
-    "a theme, which Rust tests read|pull_request|ui/src/themes/frost/theme.css|$some"
-    "the CLI's guide, which the CLI embeds|pull_request|skills/polymine-cli/SKILL.md|true false -"
-    "a crate update|pull_request|Cargo.lock|$some"
-    "an npm update|pull_request|package-lock.json|$some"
-    "the notices script|pull_request|hack/notices.mjs|false true -"
-    "the licenses the notices accept|pull_request|about.toml|false true -"
-    "the smoke test|pull_request|hack/cli-smoke.mjs|true false -"
-    "a file nobody listed|pull_request|something/new.txt|$some"
-    "release-please's pull request|pull_request|CHANGELOG.md Cargo.toml Cargo.lock .github/release-please-manifest.json|$some"
+    "the UI, which the app embeds|pull_request|ui/src/App.svelte|$pr_some"
+    "a theme, which Rust tests read|pull_request|ui/src/themes/frost/theme.css|$pr_some"
+    "the CLI's guide, which the CLI embeds|pull_request|skills/polymine-cli/SKILL.md|true false rust"
+    "a crate update|pull_request|Cargo.lock|$pr_some"
+    "an npm update|pull_request|package-lock.json|$pr_some"
+    "the notices script|pull_request|hack/notices.mjs|false true rust"
+    "the licenses the notices accept|pull_request|about.toml|false true rust"
+    "the smoke test|pull_request|hack/cli-smoke.mjs|true false rust"
+    "a file nobody listed|pull_request|something/new.txt|$pr_some"
+    "release-please's pull request|pull_request|CHANGELOG.md Cargo.toml Cargo.lock .github/release-please-manifest.json|$pr_some"
     "its merge|push|CHANGELOG.md Cargo.toml Cargo.lock package.json docs/release-notes/v1.0.0.md .github/release-please-manifest.json|$none"
     "its merge with code in it|push|CHANGELOG.md Cargo.toml crates/a/src/b.rs .github/release-please-manifest.json|true true rust"
     "no list of changes|workflow_dispatch||$all"
