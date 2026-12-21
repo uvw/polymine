@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Sets up the tokens the release workflows use, as secrets of the release
-# environment on uvw/polymine, which only jobs on main or a v* tag can read:
+# Sets up the secrets the release workflows use, on uvw/polymine. Only jobs on
+# main or a v* tag can read them. The tokens go in the release environment:
 #
 #   RELEASE_PLEASE_TOKEN  opens and updates the release pull request, so its
 #                         checks start without a maintainer's approval
 #   HOMEBREW_TAP_TOKEN    pushes the cask to uvw/homebrew-tap
 #   WINGET_TOKEN          opens winget-pkgs pull requests from uvw/winget-pkgs
 #   COPILOT_TOKEN         lets Copilot CLI write the release notes
+#
+# The update key goes in the update-signing environment, whose jobs wait for a
+# maintainer's approval:
+#
 #   TAURI_SIGNING_PRIVATE_KEY
 #                         signs the updates installed copies download, read
 #                         from --updater-key PATH or ~/.tauri/polymine-updater.key
@@ -22,6 +26,7 @@ set -euo pipefail
 
 repo=uvw/polymine
 env=release
+signing_env=update-signing
 tap=uvw/homebrew-tap
 fork=uvw/winget-pkgs
 
@@ -90,6 +95,11 @@ today=$(date +%Y-%m-%d)
 gh auth status >/dev/null 2>&1 || die "gh is not signed in: run gh auth login"
 existing=$(gh secret list -R "$repo" --env "$env" --json name -q '.[].name') ||
   die "cannot list the secrets of the $env environment on $repo; create it first (docs/releasing.md)"
+# The key counts as set only in its own environment, not when release has a copy.
+existing=$(grep -vx TAURI_SIGNING_PRIVATE_KEY <<<"$existing" || true)
+signing=$(gh secret list -R "$repo" --env "$signing_env" --json name -q '.[].name') ||
+  die "cannot list the secrets of the $signing_env environment on $repo; create it first (docs/releasing.md)"
+existing+=$'\n'$signing
 
 say "1. The winget-pkgs fork"
 if gh repo view "$fork" >/dev/null 2>&1; then
@@ -175,8 +185,8 @@ if wanted TAURI_SIGNING_PRIVATE_KEY; then
     say "   no $updater_key.pub to compare with src-tauri/tauri.conf.json; make sure it's the same key pair"
   fi
   # The workflow passes an empty password, since GitHub refuses an empty secret.
-  gh secret set TAURI_SIGNING_PRIVATE_KEY -R "$repo" --env "$env" <"$updater_key"
-  say "   saved TAURI_SIGNING_PRIVATE_KEY in the $env environment on $repo"
+  gh secret set TAURI_SIGNING_PRIVATE_KEY -R "$repo" --env "$signing_env" <"$updater_key"
+  say "   saved TAURI_SIGNING_PRIVATE_KEY in the $signing_env environment on $repo"
   say "   Back up $updater_key somewhere safe and offline. Without it, no release can be"
   say "   signed for the copies already installed, and their players must reinstall by hand."
 fi

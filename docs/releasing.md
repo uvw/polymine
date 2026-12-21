@@ -234,6 +234,9 @@ These live in GitHub's settings, not in the repository.
 1. **The `release` environment:** Settings, Environments. Limit its deployment
    branches and tags to `main` and `v*`, so a run from any other branch can't
    publish or read its secrets.
+1. **The `update-signing` environment:** the same branches and tags, with a
+   maintainer as required reviewer. It holds only `TAURI_SIGNING_PRIVATE_KEY`,
+   which GitHub hands to a job only after the reviewer approves it.
 2. **`RELEASE_PLEASE_TOKEN`,** a secret of the `release` environment: a
    fine-grained personal access token for this repository with Contents and Pull
    requests set to read and write. A pull request opened with the workflow's own
@@ -267,10 +270,10 @@ The release workflows read four tokens and a signing key, all secrets of the
 Each token is optional: without it, its step is skipped with a notice, or, for
 `RELEASE_PLEASE_TOKEN`, falls back to the workflow's own token.
 
-`hack/release-tokens.sh` sets them up. Run it once the `release` environment
-exists. It forks microsoft/winget-pkgs when the fork is missing, opens each
+`hack/release-tokens.sh` sets them up. Run it once both environments exist
+([Repository settings](#repository-settings)). It forks microsoft/winget-pkgs when the fork is missing, opens each
 token's page with its fields filled in, checks the token you paste, and saves it
-as a secret of the `release` environment. It never prints a token or passes one
+as a secret of its environment. It never prints a token or passes one
 on a command line, and skips any secret that's already set. For the signing key
 it reads `~/.tauri/polymine-updater.key`, or the file `--updater-key PATH`
 names, checks its `.pub` against `tauri.conf.json`, and reminds you to back it
