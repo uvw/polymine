@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/uvw/polymine/compare/v0.5.0...v0.5.1) (2026-12-22)
+
+
+### Bug fixes
+
+* **ui:** paint all eight spikes of the app icon ([#125](https://github.com/uvw/polymine/issues/125)) ([72c5b14](https://github.com/uvw/polymine/commit/72c5b14cf25b68ab8fd2dc15663d9161cb13e196))
+
 ## [0.5.0](https://github.com/uvw/polymine/compare/v0.4.0...v0.5.0) (2026-12-21)
 
 ### Features
