@@ -10,7 +10,7 @@
 // GitHub-hosted runner.
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -25,7 +25,8 @@ if (process.env.GITHUB_ACTIONS !== "true" || process.env.RUNNER_ENVIRONMENT !== 
   process.exit(2);
 }
 
-const smoke = join(dirname(fileURLToPath(import.meta.url)), "cli-smoke.mjs");
+const hack = dirname(fileURLToPath(import.meta.url));
+const smoke = join(hack, "cli-smoke.mjs");
 const scratch = mkdtempSync(join(process.env.RUNNER_TEMP, "polymine-release-"));
 const release = (name) => {
   const path = resolve(dir, `Polymine_${version}_${name}`);
@@ -67,6 +68,18 @@ function testCopy(what, folder, cli) {
   check(`${what}: the app starts and plays`, played.status === 0);
 }
 
+/** Whether a Windows program carries every image of Polymine's icon. */
+function hasIcon(program) {
+  const ico = readFileSync(join(hack, "../src-tauri/icons/icon.ico"));
+  const bytes = readFileSync(program);
+  // After a 6-byte header come 16-byte entries, each ending with its image's
+  // size and offset. Programs hold the images unchanged.
+  return Array.from({ length: ico.readUInt16LE(4) }, (_, i) => 6 + 16 * i).every((entry) => {
+    const offset = ico.readUInt32LE(entry + 12);
+    return bytes.includes(ico.subarray(offset, offset + ico.readUInt32LE(entry + 8)));
+  });
+}
+
 function testWindows() {
   const setup = release("x64-setup.exe");
   const zip = release("x64_portable.zip");
@@ -79,10 +92,15 @@ function testWindows() {
   if (existsSync(folder)) throw new Error(`Polymine is already in ${folder}`);
 
   console.log("Installer");
+  check("installer: it has Polymine's icon", hasIcon(setup));
   const installed = run(setup, ["/S"]);
   check("installer: installs silently", installed.ok, installed.why);
   for (const file of ["polymine.exe", "polymine-cli.exe", "uninstall.exe"]) {
-    check(`installer: ${file} is there`, existsSync(join(folder, file)));
+    const there = existsSync(join(folder, file));
+    check(`installer: ${file} is there`, there);
+    if (there && file !== "polymine-cli.exe") {
+      check(`installer: ${file} has Polymine's icon`, hasIcon(join(folder, file)));
+    }
   }
   const listed = run("reg", ["query", uninstallKey, "/v", "DisplayVersion"]);
   check(
