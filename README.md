@@ -15,12 +15,19 @@ Get the latest version from the
 1. **Windows:** the installer, `Polymine_<version>_x64-setup.exe`.
 2. **Windows, portable:** `Polymine_<version>_x64_portable.zip`. Unzip it
    anywhere and run `Polymine.exe`.
-3. **macOS, Apple silicon:** `Polymine_<version>_aarch64.dmg`.
-4. **macOS, Intel:** `Polymine_<version>_x64.dmg`.
-5. **macOS, with Homebrew:** `brew install --cask uvw/tap/polymine`.
+3. **Windows 11, from the Microsoft Store:**
+   [Polymine](https://apps.microsoft.com/detail/9P3TJGWF07BF).
+4. **macOS, Apple silicon:** `Polymine_<version>_aarch64.dmg`.
+5. **macOS, Intel:** `Polymine_<version>_x64.dmg`.
+6. **macOS, with Homebrew:** `brew install --cask uvw/tap/polymine`.
 
-The builds aren't signed yet, so Windows SmartScreen and macOS Gatekeeper warn
-on first launch. Each release page says how to open the app anyway.
+The Microsoft Store edition gets its updates from the Store. On its first start,
+it copies an installed copy's settings, history, saved games, and themes, and
+leaves that copy alone. Uninstalling it deletes its own settings and games.
+
+The release files aren't signed yet, so Windows SmartScreen and macOS Gatekeeper
+warn on first launch. Each release page says how to open the app anyway. The
+Store signs its edition, so it opens without the warning.
 
 ## Features
 
@@ -87,6 +94,9 @@ Settings, finished games (`history.jsonl`), the saved game, named saves (in
 `Polymine` folder: `%APPDATA%\Polymine` on Windows and
 `~/Library/Application Support/Polymine` on macOS. A portable copy, such as the
 Windows ZIP, keeps everything in a `data` folder beside the executable instead.
+The Microsoft Store edition keeps everything in its
+[package folder](docs/privacy.md#what-polymine-stores), which Windows deletes
+when you uninstall it.
 
 ## Themes
 
@@ -103,11 +113,12 @@ lists every variable.
 It drives a running window, where every move animates, or plays headless games
 with `--local`.
 
-The installers bundle it with the app:
+It comes with the app:
 
 1. On Windows, it sits next to `Polymine.exe` in the install folder. The
    installer puts it on your `PATH`, so open a new terminal afterwards.
-2. On macOS, it sits inside the app, at
+2. In the Microsoft Store edition, Windows puts it on your `PATH`.
+3. On macOS, it sits inside the app, at
    `/Applications/Polymine.app/Contents/MacOS/polymine-cli`. Run
    `polymine-cli link` once by that full path to link it into `~/.local/bin`.
    The Homebrew cask puts it on your `PATH` for you.
