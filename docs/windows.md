@@ -74,24 +74,22 @@ pwsh hack/store-package.ps1
 3. The manifest is `src-tauri/msix/AppxManifest.xml`. The script fills in its
    languages from `ui/src/lib/i18n`. `node hack/app-icon.mjs` draws the logos.
 
-For a submission, pack the two programs from the published release's portable
-ZIP, so the Store gets the files the release attests. Check out the release's
-tag first, since the script takes the version, languages, and logos from the
-checkout:
+For a submission, run the `Store package` workflow with the published release's
+tag. It packs the two programs from that release's portable ZIP, after checking
+the ZIP's attestation, so the Store gets the files the release attests:
 
-```powershell
-gh release download v<version> --pattern "*_portable.zip" --dir target/store-release
-gh attestation verify target/store-release/Polymine_<version>_x64_portable.zip --repo uvw/polymine
-Expand-Archive target/store-release/Polymine_<version>_x64_portable.zip target/store-release
-pwsh hack/store-package.ps1 -Bin target/store-release/Polymine
+```sh
+gh workflow run store.yml -f tag=v<version>
+gh run download <run id> --name store-submission-v<version>
 ```
 
-The script copies only the two programs, so the ZIP's `portable` marker stays
-out of the package.
+1. Add `-f raise-major=true` when Partner Center refuses the version.
+2. Submit the package only from a run that passed. The tests below run on that
+   very package, and the artifact is there before they finish.
 
-The `Store package` workflow, `.github/workflows/store.yml`, builds the package
-on a GitHub runner for each pull request that changes it. The workflow tests the
-package in two ways, which both install it, so both refuse to run anywhere but a
+The `Store package` workflow, `.github/workflows/store.yml`, also builds the
+package for each pull request that changes it. The workflow tests the package in
+two ways, which both install it, so both refuse to run anywhere but a
 GitHub-hosted runner:
 
 1. `hack/store-install-test.ps1` starts an ordinary copy with a game in play,
