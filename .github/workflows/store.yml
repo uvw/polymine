@@ -3,6 +3,9 @@ name: Store package
 # Builds the Microsoft Store package, runs Microsoft's certification kit on it, and
 # installs, updates, and uninstalls it on the runner. It submits nothing. The Store signs
 # the package, so the artifact is unsigned.
+#
+# Run by hand with a release's tag, it packs that release's own programs instead of
+# building them, for a submission (docs/windows.md).
 
 on:
   pull_request:
@@ -14,9 +17,19 @@ on:
       - src-tauri/msix/**
       - src-tauri/src/import.rs
   workflow_dispatch:
+    inputs:
+      tag:
+        description: A published release to pack for a submission, such as v0.5.0. Empty builds the branch.
+        required: false
+        type: string
+      raise-major:
+        description: Add one to the version's first number, when Partner Center refuses a 0 there.
+        required: false
+        type: boolean
 
 permissions:
   contents: read
+  attestations: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
@@ -30,27 +43,50 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The package takes its version, languages, and logos from the release too.
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
           persist-credentials: false
+      - name: Fetch the release's programs
+        if: inputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          $zip = "Polymine_$($env:TAG -replace '^v')_x64_portable.zip"
+          gh release download $env:TAG --pattern $zip --dir target/store-release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh attestation verify target/store-release/$zip --repo $env:GH_REPO --signer-workflow "$env:GH_REPO/.github/workflows/release.yml"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Expand-Archive target/store-release/$zip target/store-release
+          New-Item -ItemType Directory -Force target/release | Out-Null
+          Copy-Item target/store-release/Polymine/*.exe target/release
       # Installs the toolchain rust-toolchain.toml pins.
-      - run: rustup toolchain install
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - if: ${{ !inputs.tag }}
+        run: rustup toolchain install
+      - if: ${{ !inputs.tag }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - run: npm ci
+      - if: ${{ !inputs.tag }}
+        run: npm ci
       - name: Build the app and polymine-cli
+        if: ${{ !inputs.tag }}
         run: |
           cargo build --release --locked -p polymine-cli
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           npx tauri build --no-bundle -- --locked
       # The second package differs only in its version, to test an update.
       - name: Build the package
+        env:
+          RAISE_MAJOR: ${{ inputs.raise-major }}
         run: |
-          ./hack/store-package.ps1
+          ./hack/store-package.ps1 -RaiseMajor:($env:RAISE_MAJOR -eq "true")
           ./hack/store-package.ps1 -OutDir target/store-next -Version 999.0.0
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: store-package
+          name: ${{ inputs.tag && format('store-submission-{0}', inputs.tag) || 'store-package' }}
           path: target/store/*.msix
           if-no-files-found: error
           retention-days: 14
