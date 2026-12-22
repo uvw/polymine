@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2](https://github.com/uvw/polymine/compare/v0.5.1...v0.5.2) (2026-12-22)
+
+### Bug fixes
+
+- **windows:** give the setup program Polymine's icon
+  ([#128](https://github.com/uvw/polymine/issues/128))
+  ([b55a1e0](https://github.com/uvw/polymine/commit/b55a1e030c7872340bfb0f404de9670be7490a25))
+
 ## [0.5.1](https://github.com/uvw/polymine/compare/v0.5.0...v0.5.1) (2026-12-22)
 
 ### Bug fixes
