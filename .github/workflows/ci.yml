@@ -193,6 +193,8 @@ jobs:
           path: ui/src/lib/notices/THIRD-PARTY-NOTICES.txt
           if-no-files-found: error
           retention-days: 1
+      # A release's SBOM must name only packages the notices list.
+      - run: node hack/sbom.mjs test
 
   # New advisories arrive with no change here, so the Security workflow checks
   # them daily instead, where they can't turn an unrelated pull request red.

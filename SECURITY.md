@@ -47,3 +47,5 @@ gh attestation verify Polymine_0.1.0_x64-setup.exe --repo uvw/polymine
 
 `checksums.txt` in each release lists every file's SHA-256. It isn't attested
 itself, so check a file's attestation rather than only its checksum.
+
+`Polymine_<version>.spdx.json` lists the libraries in each file.

@@ -122,24 +122,29 @@ token that can write.
    Windows NSIS installer, and the portable Windows ZIP, built from scratch with
    no caches. Each build runs its `polymine-cli --version`, which must print the
    tag's version.
-4. **Sign updates:** waits for a maintainer's approval, then signs the
+4. **Install test:** `hack/release-install-test.mjs` installs the final files on
+   Windows and macOS runners that built none of them. It checks what they leave
+   behind, plays a game in each copy, and uninstalls the Windows one. Nothing is
+   signed, attested, or published until it passes.
+5. **SBOM:** writes the [software bill of materials](#the-sbom).
+6. **Sign updates:** waits for a maintainer's approval, then signs the
    [updater artifacts](#updates) with the release key and writes `latest.json`.
-5. **Attest provenance:** `checksums.txt` and a build provenance attestation for
-   every file, the signatures and `latest.json` included.
-6. **Publish:** uploads the files and `checksums.txt` to the draft, puts the
+7. **Attest provenance:** `checksums.txt` and a build provenance attestation for
+   every file, the signatures, the SBOM, and `latest.json` included.
+8. **Publish:** uploads the files and `checksums.txt` to the draft, puts the
    [release notes](#release-notes) above the changelog entry when there are any,
    adds `.github/release-body.md` (downloads and first-launch steps for unsigned
    builds) below it, checks the tag still names the commit that was built, and
    publishes the release as the latest.
-7. **Homebrew tap:** pushes the cask for the new version to `uvw/homebrew-tap`
+9. **Homebrew tap:** pushes the cask for the new version to `uvw/homebrew-tap`
    ([Homebrew](#homebrew)).
-8. **winget:** opens a pull request on microsoft/winget-pkgs for the new version
-   ([winget](#winget)).
-9. **Website:** runs the Pages workflow, which rebuilds the website from `main`
-   and pushes it to `gh-pages`. The site takes its version, its download file
-   names, and its newest changelog entry from the latest published release, so
-   it names the new version only once its files are up. A push to `main` that
-   changes the site or a doc it publishes also runs the Pages workflow.
+10. **winget:** opens a pull request on microsoft/winget-pkgs for the new
+    version ([winget](#winget)).
+11. **Website:** runs the Pages workflow, which rebuilds the website from `main`
+    and pushes it to `gh-pages`. The site takes its version, its download file
+    names, and its newest changelog entry from the latest published release, so
+    it names the new version only once its files are up. A push to `main` that
+    changes the site or a doc it publishes also runs the Pages workflow.
 
 Each release waits once for approval, at Sign updates. GitHub notifies the
 reviewer once the builds finish; open the run, choose Review deployments, and
@@ -152,29 +157,72 @@ A published release is immutable: GitHub refuses any change to its files or its
 tag, though its notes stay editable. The workflow refuses a tag whose release is
 already published, so a bad file, `latest.json` included, needs a new version.
 
-When a run stops before Publish, rerun its failed jobs, or run the Release
-workflow by hand from `main`, with the tag as its input:
-`gh workflow run release.yml -R uvw/polymine -f tag=vX.Y.Z`. A run started from
-the tag itself can't reach the environments. If release-please made the draft
-release without its tag, which happens when `RELEASE_PLEASE_TOKEN` is missing or
-expired, create the tag as an admin on the release commit first.
+### The SBOM
 
-When only `release.yml` needs a fix, merge it and run the workflow from `main`
-with the same tag: the tag and the draft stay as they are. The scripts it runs,
-such as those in `.github/workflows/hack`, come from the tag's commit, so a fix
-to one of those needs a new version.
+`Polymine_X.Y.Z.spdx.json` is the release's software bill of materials (SBOM),
+in SPDX 2.3 JSON. It names each file players download by its SHA-256, the app
+inside it, and the Rust crates and npm packages compiled into that app, for each
+target. `hack/sbom.mjs` writes it from `cargo tree` and the UI bundle, because a
+scan of the binaries finds no crates. It leaves out procedural macros, which run
+only in the compiler, and the installer's own code from NSIS. CI checks its
+packages against the third-party notices.
 
-GitHub cancels a job that no runner picks up within 15 minutes, which stops the
-release. Rerunning the failed jobs picks up from there:
-`gh run rerun <run> --failed -R uvw/polymine`. Keep the macOS builds on
-`macos-15`, since `macos-26` runners can be scarce.
+### When it fails
+
+Nothing is out until Publish finishes: until then the release is a draft, which
+only maintainers see. A release that release-please started runs inside the
+Release Please run, and one started by hand has a run of its own. Find the job
+that stopped, and whether the release is still a draft:
+
+```sh
+gh run list -R uvw/polymine --workflow release-please.yml -L 3
+gh run view <run> -R uvw/polymine --log-failed
+gh release view vX.Y.Z -R uvw/polymine --json isDraft,assets -q '.isDraft, .assets[].name'
+```
+
+| Where it stops                               | How it looks                                                                                                                 | Published                  | What to do                                                                                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Release pull request**                     | "The release's tag exists" fails: the draft is there and the tag isn't, because `RELEASE_PLEASE_TOKEN` is missing or expired | No                         | Renew the token ([Tokens](#tokens)), create the tag as an admin on the release commit, and [start a new run](#running-it-again) |
+| **Release eligibility**                      | The tag isn't `vX.Y.Z`, isn't on `main`, or doesn't match the version files                                                  | No                         | Start a new run with the right tag                                                                                              |
+| Any job                                      | It waits for a runner, and GitHub cancels it after 15 minutes                                                                | No, before Publish         | [Rerun the failed jobs](#running-it-again). The macOS jobs stay on `macos-15`, since `macos-26` runners can be scarce           |
+| **CI** or **Build**                          | A check or a build fails                                                                                                     | No                         | Rerun after an outage. When the code is at fault, fix it on `main` and release the next version                                 |
+| **Install test**                             | A line starting with `FAIL` names the check                                                                                  | No                         | Fix it on `main`, and release the next version                                                                                  |
+| **SBOM**                                     | A package has no license or checksum                                                                                         | No                         | Fix `hack/sbom.mjs` or the dependency on `main`, and release the next version                                                   |
+| **Sign updates**                             | Nobody approved it, or someone rejected it                                                                                   | No                         | Rerun the failed jobs, which asks again. A version rejected for a bad build is skipped                                          |
+| **Sign updates**, once approved              | The key is missing, or isn't the one in `tauri.conf.json`                                                                    | No                         | Store the key with `hack/release-tokens.sh TAURI_SIGNING_PRIVATE_KEY`, then rerun the failed jobs                               |
+| **Attest provenance**                        | GitHub's attestation service fails                                                                                           | No                         | Rerun the failed jobs                                                                                                           |
+| **Publish**                                  | An upload fails, or the tag moved after the build                                                                            | Only if `isDraft` is false | Rerun the failed jobs, which replaces the draft's files. If the tag moved, find out who moved it first                          |
+| **Website**, **Homebrew tap**, or **winget** | That job fails, and the others finish                                                                                        | Yes                        | Rerun the failed job, never the whole release: a published one is refused                                                       |
+| After Publish                                | The release itself is broken                                                                                                 | Yes                        | Leave it, since its files and tag can't change, and release the next version                                                    |
+
+### Running it again
+
+After an outage, a missing runner, or an expired secret, rerun only what failed.
+The jobs that passed keep their files:
+
+```sh
+gh run rerun <run> --failed -R uvw/polymine
+```
+
+A rerun uses the workflow as it was. When only `release.yml` needs a fix, merge
+it and start a new run from `main` with the same tag, which asks for a new
+approval. The tag and the draft stay as they are:
+
+```sh
+gh workflow run release.yml -R uvw/polymine --ref main -f tag=vX.Y.Z
+```
+
+Start it from `main`, since a run started from the tag can't reach the
+environments. The scripts it runs, such as those in `hack` and
+`.github/workflows/hack`, come from the tag's commit, so a fix to one of those
+needs a new version.
 
 ### Dry run
 
-A dry run builds and bundles a branch on all three targets, then signs the
-updater artifacts with a key made for the run and writes `latest.json`. Run one
-before merging a change to `release.yml`, its scripts, or the runner images, on
-that change's branch:
+A dry run builds and bundles a branch on all three targets, runs the install
+test, and writes the SBOM. It also signs the updater artifacts with a key made
+for the run and writes `latest.json`. Run one before merging a change to
+`release.yml`, its scripts, or the runner images, on that change's branch:
 
 ```sh
 gh workflow run release.yml -R uvw/polymine --ref <branch> -f dry-run=true

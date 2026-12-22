@@ -4,6 +4,7 @@
 // and exit codes. Build first: cargo build -p polymine -p polymine-cli
 //
 //   node hack/cli-smoke.mjs [debug|release]
+//   node hack/cli-smoke.mjs --bin FOLDER   checks the copy in FOLDER instead
 
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -11,9 +12,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
 
-const profile = process.argv[2] ?? "debug";
-const target = process.env.CARGO_TARGET_DIR ?? "target";
-const exe = (name) => join(target, profile, process.platform === "win32" ? `${name}.exe` : name);
+const [option, bin] = process.argv.slice(2);
+const folder =
+  option === "--bin" ? bin : join(process.env.CARGO_TARGET_DIR ?? "target", option ?? "debug");
+const exe = (name) => join(folder, process.platform === "win32" ? `${name}.exe` : name);
 const instance = `smoke-${process.pid}`;
 const data = mkdtempSync(join(tmpdir(), "polymine-smoke-"));
 
