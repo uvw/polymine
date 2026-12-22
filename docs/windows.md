@@ -69,8 +69,9 @@ pwsh hack/store-package.ps1
 1. `-IdentityName`, `-Publisher`, and `-PublisherDisplayName` default to the
    values on Partner Center's `Product identity` page, which the package must
    match.
-2. `-RaiseMajor` adds one to the version's first number, for when Partner Center
-   refuses a 0 there.
+2. `-RaiseMajor` adds one to the version's first number. Leave it off: Partner
+   Center accepts a version that starts with 0, and once a raised version is
+   published, every later one needs the switch.
 3. The manifest is `src-tauri/msix/AppxManifest.xml`. The script fills in its
    languages from `ui/src/lib/i18n`. `node hack/app-icon.mjs` draws the logos.
 
@@ -86,9 +87,8 @@ gh workflow run store.yml -f tag=v<version>
 gh run download <run id> --name store-submission-v<version>
 ```
 
-1. Add `-f raise-major=true` when Partner Center refuses the version.
-2. Submit the package only from a run that passed. The tests below run on that
-   very package, and the artifact is there before they finish.
+Submit the package only from a run that passed. The tests below run on that very
+package, and the artifact is there before they finish.
 
 The `Store package` workflow, `.github/workflows/store.yml`, also builds the
 package for each pull request that changes it. The workflow tests the package in

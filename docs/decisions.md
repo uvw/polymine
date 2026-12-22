@@ -1361,13 +1361,12 @@ leaves updates to the Store.
 1. **Windows 11 only.** Every Windows 11 has the WebView2 runtime, which a
    package can't install. A way to make sure Windows 10 has it, and a test
    there, would lift this.
-2. **The app's own version.** Microsoft's
+2. **The app's own version.** Partner Center accepts a version that starts with
+   0, although Microsoft's
    [package rules](https://learn.microsoft.com/windows/apps/publish/publish-your-app/msix/app-package-requirements)
-   say the first number can't be 0, but the Store lists packages whose first
-   number is 0. If Partner Center refuses one, `-RaiseMajor` adds one to the
-   first number. Once a raised version is out, every later package needs the
-   switch, since the Store only offers players a higher version. Version 1.0.0
-   ends the question if no raised version was published.
+   say the first number can't be 0. `-RaiseMajor` adds one to the first number,
+   and stays off. Once a raised version is out, every later package needs the
+   switch, since the Store only offers players a higher version.
 
 **Why:** the Store's
 [policies](https://learn.microsoft.com/windows/apps/publish/store-policies) make
