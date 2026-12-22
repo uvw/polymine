@@ -6,6 +6,7 @@ export const SITE = "https://uvw.github.io";
 export const BASE = "/polymine/";
 export const REPO = "https://github.com/uvw/polymine";
 export const LATEST_RELEASE = `${REPO}/releases/latest`;
+export const STORE_PAGE = "https://apps.microsoft.com/detail/9P3TJGWF07BF";
 
 // Found from the working directory, which Astro sets to site/, since the built pages run from
 // site/dist/ and import.meta.url would point there.
@@ -85,9 +86,9 @@ export const docPages: Record<string, DocPage> = {
     title: "Download and install",
     searchTitle: "Download Polymine minesweeper",
     searchDescription:
-      "Download Polymine, free minesweeper on hexagons, kites, and other tilings, and open the unsigned build on first launch.",
+      "Download Polymine, free minesweeper on hexagons, kites, and other tilings, from GitHub or the Microsoft Store, and open the unsigned build on first launch.",
     description:
-      "Download and install Polymine, from the release files or with Homebrew, and open the unsigned build on first launch.",
+      "Download and install Polymine, from the release files, the Microsoft Store, or Homebrew, and open the unsigned build on first launch.",
     intro: `Get the files from the [latest release](${LATEST_RELEASE}). Polymine ${version} is the current version.`,
     versioned: true,
   },

@@ -74,6 +74,9 @@ pwsh hack/store-package.ps1
 3. The manifest is `src-tauri/msix/AppxManifest.xml`. The script fills in its
    languages from `ui/src/lib/i18n`. `node hack/app-icon.mjs` draws the logos.
 
+The edition's page in the Store is
+<https://apps.microsoft.com/detail/9P3TJGWF07BF>.
+
 For a submission, run the `Store package` workflow with the published release's
 tag. It packs the two programs from that release's portable ZIP, after checking
 the ZIP's attestation, so the Store gets the files the release attests:
