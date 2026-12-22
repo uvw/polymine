@@ -59,14 +59,22 @@ export function iconSvg(c: IconColors, options: { lattice?: boolean } = {}): str
   const spikeTop = mix(0xc4cad4, c.metal, 0.35);
   const spikeBottom = mix(0x4a505b, c.metal, 0.35);
   const cap = mix(0x6a707b, c.metal, 0.35);
+  const gradients: string[] = [];
   const lines: string[] = [];
   const caps: string[] = [];
   for (let k = 0; k < 8; k++) {
     const a = (k * Math.PI) / 4;
     const [cos, sin] = [Math.cos(a), Math.sin(a)];
     const [x2, y2] = [50 + 33 * cos, 50 + 33 * sin];
+    // In the icon's units, since a gradient sized by its shape paints nothing on
+    // an upright or level line. Each runs from the spike's top left to its
+    // bottom right, as light from there would.
+    const [x, y] = [50 + 25.5 * cos, 50 + 25.5 * sin];
+    gradients.push(
+      `<linearGradient id="sp${k}" gradientUnits="userSpaceOnUse" x1="${f(x - 5.3)}" y1="${f(y - 5.3)}" x2="${f(x + 5.3)}" y2="${f(y + 5.3)}">${stop(0, spikeTop)}${stop(1, spikeBottom)}</linearGradient>`,
+    );
     lines.push(
-      `<line x1="${f(50 + 18 * cos)}" y1="${f(50 + 18 * sin)}" x2="${f(x2)}" y2="${f(y2)}" stroke="url(#sp)" stroke-width="7" stroke-linecap="round"/>`,
+      `<line x1="${f(50 + 18 * cos)}" y1="${f(50 + 18 * sin)}" x2="${f(x2)}" y2="${f(y2)}" stroke="url(#sp${k})" stroke-width="7" stroke-linecap="round"/>`,
     );
     // The spike toward the top right carries the spark.
     const lit = k === 7;
@@ -79,7 +87,7 @@ export function iconSvg(c: IconColors, options: { lattice?: boolean } = {}): str
 <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1">${stop(0, mix(c.plate, c.metal, 0.3))}${stop(1, c.plate)}</linearGradient>\
 <radialGradient id="ha" cx="0.5" cy="0.5" r="0.5">${stop(0, mix(c.metal, WHITE, 0.45), 0.4)}${stop(1, mix(c.metal, WHITE, 0.45), 0)}</radialGradient>\
 <radialGradient id="ba" cx="0.38" cy="0.35" r="0.75">${stop(0, mix(c.mine, WHITE, 0.55))}${stop(0.35, mix(c.mine, WHITE, 0.12))}${stop(1, c.mine)}</radialGradient>\
-<linearGradient id="sp" x1="0" y1="0" x2="1" y2="1">${stop(0, spikeTop)}${stop(1, spikeBottom)}</linearGradient>\
+${gradients.join("")}\
 <radialGradient id="sh" cx="0.5" cy="0.5" r="0.5">${stop(0, 0, 0.6)}${stop(1, 0, 0)}</radialGradient>\
 <radialGradient id="sk" cx="0.5" cy="0.5" r="0.5">${stop(0, c.spark, 0.9)}${stop(1, c.spark, 0)}</radialGradient>\
 <clipPath id="cl"><rect x="4" y="4" width="92" height="92" rx="20"/></clipPath></defs>\

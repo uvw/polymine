@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import smallIcon from "../../../public/icon-small.svg?raw";
+import appIcon from "../../../public/icon.svg?raw";
 import { themeEntry } from "./entry";
 import { iconColors, iconPixels, iconPng, iconSvg } from "./icon";
 import { resolveTheme, staticColors, type ThemeEnv } from "./resolve";
@@ -49,12 +51,45 @@ describe("iconColors", () => {
   });
 });
 
+/**
+ * The lines in `svg` that paint nothing. A gradient is sized by its shape unless
+ * it says otherwise, and an upright or level line has no width or no height.
+ */
+function unpainted(svg: string): string[] {
+  const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+  const at = (e: Element, name: string) => Number(e.getAttribute(name));
+  const same = (e: Element, axis: string) => at(e, `${axis}1`) === at(e, `${axis}2`);
+  const lines = [...doc.querySelectorAll("line")];
+  return lines
+    .filter((line) => {
+      const stroke = line.closest("[stroke]")?.getAttribute("stroke") ?? "none";
+      const id = /^url\(#(.+)\)$/.exec(stroke)?.[1];
+      if (!id) return stroke === "none";
+      const gradient = doc.querySelector(`linearGradient[id="${id}"]`);
+      if (!gradient) return true;
+      return gradient.getAttribute("gradientUnits") === "userSpaceOnUse"
+        ? same(gradient, "x") && same(gradient, "y")
+        : same(line, "x") || same(line, "y");
+    })
+    .map((line) => line.outerHTML);
+}
+
+describe("the app icon", () => {
+  it("paints every spike", () => {
+    expect(appIcon.match(/<line /g)).toHaveLength(8);
+    expect(unpainted(appIcon)).toEqual([]);
+    expect(smallIcon.match(/<line /g)).toHaveLength(2);
+    expect(unpainted(smallIcon)).toEqual([]);
+  });
+});
+
 describe("iconSvg", () => {
   const colors = { plate: 0x101010, metal: 0x667089, mine: 0, spark: 0xff0000 };
 
   it("draws eight spikes with one lit tip", () => {
     const svg = iconSvg(colors);
     expect(svg.match(/<line /g)).toHaveLength(8);
+    expect(unpainted(svg)).toEqual([]);
     expect(svg).toContain('fill="#ff0000"');
     expect(svg).not.toContain("<path");
   });
