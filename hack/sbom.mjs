@@ -136,7 +136,7 @@ async function npmPackages() {
       version,
       license,
       location: resolved,
-      purl: `pkg:npm/${name.replace("@", "%40")}@${version}`,
+      purl: `pkg:npm/${name.replace(/^@/, "%40")}@${version}`,
       checksum: {
         algorithm: "SHA512",
         checksumValue: Buffer.from(integrity.slice("sha512-".length), "base64").toString("hex"),
